@@ -31,7 +31,7 @@
 	<br>С шансом %CHANCE_TO_AOE% создаёт лужу кислоты.\
 	<br>При усилении, дальность рывка увеличивается до %RANGE_EMPOWER%, а атака будет нанесена только по одной цели.\
 	<br>Усиленная атака дополнительно наносит удар когтями, оглушает цель на %STUN_DURATION%, и накладывает усиленную кислоту."
-	replace_in_desc("%U_DAMAGE%", damage)
+	replace_in_desc("%U_DAMAGE%", base_damage)
 	replace_in_desc("%RANGE_EMPOWER%", empowered_distance, DESCRIPTION_REPLACEMENT_DISTANCE)
 	replace_in_desc("%STUN_DURATION%", convert_effect_time(weaken_duration, WEAKEN), DESCRIPTION_REPLACEMENT_TIME)
 	replace_in_desc("%CHANCE_TO_AOE%", "30%")

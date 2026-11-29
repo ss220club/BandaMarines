@@ -34,7 +34,7 @@
 
 /datum/action/xeno_action/activable/scissor_cut/apply_replaces_in_desc()
 	replace_in_desc("%RANGE%", 4, DESCRIPTION_REPLACEMENT_DISTANCE)
-	replace_in_desc("%DAMAGE%", damage)
+	replace_in_desc("%DAMAGE%", base_damage)
 	replace_in_desc("%SLOW%", superslow_duration / 10, DESCRIPTION_REPLACEMENT_TIME)
 
 /datum/action/xeno_action/onclick/apprehend
@@ -55,7 +55,7 @@
 /datum/action/xeno_action/activable/clothesline/apply_replaces_in_desc()
 	replace_in_desc("%BASE_HEAL%", base_heal)
 	replace_in_desc("%ADDITIONAL_HEAL%", additional_healing_enraged)
-	replace_in_desc("%DAMAGE%", damage)
+	replace_in_desc("%DAMAGE%", base_damage)
 	replace_in_desc("%FLING%", fling_dist_base - 1, DESCRIPTION_REPLACEMENT_DISTANCE)
 	replace_in_desc("%FLING_EMP%", fling_dist_base, DESCRIPTION_REPLACEMENT_DISTANCE)
 	replace_in_desc("%DAZE%", convert_effect_time(daze_amount, DAZE), DESCRIPTION_REPLACEMENT_TIME)

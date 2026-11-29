@@ -18,16 +18,16 @@
 	replace_in_desc("%ACID_SLASH%", /datum/behavior_delegate/runner_acider::acid_slash_regen_standing)
 	replace_in_desc("%ACID_PASSIVE%", /datum/behavior_delegate/runner_acider::acid_passive_regen)
 
-/datum/action/xeno_action/activable/acider_for_the_hive
-	desc = "Начинает таймер в %TIMER%, после которого вы взорветесь и обольете всё кислотой вокруг себя. Урон и расстояние зависит от накопленной плазмы (макс. %MAX_ACID%). \
-		Максимальная дальность кислоты равна %MAX_RANGE%; максимальный ожоговый урон носителям равен %MAX_BURN_DAMAGE%, а дальность урона носителям %MAX_BURN_RANGE%. Урон падает с расстоянием. \
-		Вы можете отменить таймер в любой момент ценой %CANCEL_COST% кислоты. Вы будете издавать звук во время таймера. Также, при взрыве вы будете воскрешены в виде нового грудолома."
+// /datum/action/xeno_action/activable/acider_for_the_hive
+// 	desc = "Начинает таймер в %TIMER%, после которого вы взорветесь и обольете всё кислотой вокруг себя. Урон и расстояние зависит от накопленной плазмы (макс. %MAX_ACID%). \
+// 		Максимальная дальность кислоты равна %MAX_RANGE%; максимальный ожоговый урон носителям равен %MAX_BURN_DAMAGE%, а дальность урона носителям %MAX_BURN_RANGE%. Урон падает с расстоянием. \
+// 		Вы можете отменить таймер в любой момент ценой %CANCEL_COST% кислоты. Вы будете издавать звук во время таймера. Также, при взрыве вы будете воскрешены в виде нового грудолома."
 
-/datum/action/xeno_action/activable/acider_for_the_hive/apply_replaces_in_desc()
-	replace_in_desc("%TIMER%", /datum/behavior_delegate/runner_acider::caboom_timer, DESCRIPTION_REPLACEMENT_TIME)
-	replace_in_desc("%MAX_ACID%", /datum/behavior_delegate/runner_acider::max_acid)
-	replace_in_desc("%CANCEL_COST%", /datum/behavior_delegate/runner_acider::max_acid / 4)
-	replace_in_desc("%MAX_RANGE%", /datum/behavior_delegate/runner_acider::max_acid / /datum/behavior_delegate/runner_acider::caboom_acid_ratio, DESCRIPTION_REPLACEMENT_DISTANCE)
-	replace_in_desc("%MAX_BURN_DAMAGE%", /datum/behavior_delegate/runner_acider::max_acid / /datum/behavior_delegate/runner_acider::caboom_burn_damage_ratio)
-	replace_in_desc("%MAX_BURN_RANGE%", /datum/behavior_delegate/runner_acider::max_acid / /datum/behavior_delegate/runner_acider::caboom_burn_range_ratio, DESCRIPTION_REPLACEMENT_DISTANCE)
+// /datum/action/xeno_action/activable/acider_for_the_hive/apply_replaces_in_desc()
+// 	replace_in_desc("%TIMER%", /datum/behavior_delegate/runner_acider::caboom_timer, DESCRIPTION_REPLACEMENT_TIME)
+// 	replace_in_desc("%MAX_ACID%", /datum/behavior_delegate/runner_acider::max_acid)
+// 	replace_in_desc("%CANCEL_COST%", /datum/behavior_delegate/runner_acider::max_acid / 4)
+// 	replace_in_desc("%MAX_RANGE%", /datum/behavior_delegate/runner_acider::max_acid / /datum/behavior_delegate/runner_acider::caboom_acid_ratio, DESCRIPTION_REPLACEMENT_DISTANCE)
+// 	replace_in_desc("%MAX_BURN_DAMAGE%", /datum/behavior_delegate/runner_acider::max_acid / /datum/behavior_delegate/runner_acider::caboom_burn_damage_ratio)
+// 	replace_in_desc("%MAX_BURN_RANGE%", /datum/behavior_delegate/runner_acider::max_acid / /datum/behavior_delegate/runner_acider::caboom_burn_range_ratio, DESCRIPTION_REPLACEMENT_DISTANCE)
 

@@ -3,7 +3,7 @@
 
 /datum/action/xeno_action/activable/pierce/apply_replaces_in_desc()
 	replace_in_desc("%DISTANCE%", 3, DESCRIPTION_REPLACEMENT_DISTANCE)
-	replace_in_desc("%DAMAGE%", damage)
+	replace_in_desc("%DAMAGE%", base_damage)
 	replace_in_desc("%SHIELD_TARGETS%", shield_regen_threshold)
 
 /datum/action/xeno_action/activable/pounce/prae_dash
@@ -11,7 +11,7 @@
 /datum/action/xeno_action/activable/pounce/prae_dash/apply_replaces_in_desc()
 	. = ..()
 	desc += "<br><br>Используйте повторно в течении %TIMEOUT%, чтобы нанести %DAMAGE% урона всем вокруг вас. Попадание по %SHIELD_TARGETS% целям возвращает ваш щит."
-	replace_in_desc("%DAMAGE%", damage)
+	replace_in_desc("%DAMAGE%", base_damage)
 	replace_in_desc("%SHIELD_TARGETS%", shield_regen_threshold)
 	replace_in_desc("%TIMEOUT%", time_until_timeout / 10, DESCRIPTION_REPLACEMENT_TIME)
 
@@ -57,7 +57,7 @@
 		<br>Если цель обездвижена, лежит или замедлена, то она не сможет двигаться ещё %ROOT%"
 
 /datum/action/xeno_action/activable/oppressor_punch/apply_replaces_in_desc()
-	replace_in_desc("%DAMAGE%", damage)
+	replace_in_desc("%DAMAGE%", base_damage)
 	replace_in_desc("%ROOT%", 1.2, DESCRIPTION_REPLACEMENT_TIME)
 
 /datum/action/xeno_action/activable/tail_lash
