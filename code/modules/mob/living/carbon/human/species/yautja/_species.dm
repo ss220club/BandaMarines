@@ -103,11 +103,11 @@
 /datum/species/yautja/larva_impregnated(obj/item/alien_embryo/embryo)
 	var/datum/hive_status/hive = GLOB.hive_datum[embryo.hivenumber]
 
-	var/pred_round_warning = "and prepare to defend against its kin."
+	var/pred_round_warning = "и приготовьтесь к отражению атак его сородичей."
 
-	var/non_pred_round_warning = "and await your glorious sister's burst."
+	var/non_pred_round_warning = "и ждите великого появления вашей сестры."
 
-	xeno_announcement("To my children and their Queen: You have done a truly excellent job capturing a headhunter. Secure the host to a wall [(SSticker.mode.flags_round_type & MODE_PREDATOR) ? pred_round_warning : non_pred_round_warning]", hive.hivenumber, SPAN_ANNOUNCEMENT_HEADER_BLUE("[QUEEN_MOTHER_ANNOUNCE]"))
+	xeno_announcement("Для моих детей и их Королевы: Вы проделали отличную работу захватив охотника за головами. Закрепите носителя к стене [(SSticker.mode.flags_round_type & MODE_PREDATOR) ? pred_round_warning : non_pred_round_warning]", hive.hivenumber, SPAN_ANNOUNCEMENT_HEADER_BLUE("[QUEEN_MOTHER_ANNOUNCE]"))
 
 /datum/species/yautja/handle_death(mob/living/carbon/human/dead_yautja, gibbed)
 	if(gibbed)

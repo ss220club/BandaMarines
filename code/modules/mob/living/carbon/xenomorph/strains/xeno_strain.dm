@@ -80,6 +80,8 @@
 	to_chat(xeno, SPAN_XENOANNOUNCE(description))
 	if(flavor_description)
 		to_chat(xeno, SPAN_XENOLEADER(flavor_description))
+	xeno.recalculate_actions() // BANDAMARINES EDIT - Xeno Translate
+	SEND_SIGNAL(xeno, COMSIG_XENO_STRAIN_ADD, src) // BANDAMARINES EDIT - Xeno Customization
 	return TRUE
 
 /**
@@ -117,12 +119,13 @@
 	// Make an assoc list of {name: typepath} from the strains available to the xeno's caste.
 	var/list/strain_list = list()
 	for(var/datum/xeno_strain/strain_type as anything in caste.available_strains)
-		strain_list[initial(strain_type.name)] = strain_type
+		strain_list[capitalize(declent_ru_initial(strain_type.name, NOMINATIVE, strain_type.name))] = strain_type // SS220 EDIT ADDICTION
 
 	// Ask the user which strain they want.
+
 	var/strain_choice = strain_list[1]
 	if(length(strain_list) > 1)
-		strain_choice = tgui_input_list(src, "Which strain would you like to take?", "Choose Strain", strain_list, theme = "hive_status")
+		strain_choice = tgui_input_list(src, "Какой подвид вы бы хотели выбрать?", "Выбор подвида", strain_list, theme = "hive_status") // SS220 EDIT ADDICTION
 	if(!strain_choice)
 		return
 	var/datum/xeno_strain/chosen_strain = strain_list[strain_choice]
@@ -392,7 +395,7 @@
 		return FALSE
 
 	if(strain && !reset)
-		to_chat(src, SPAN_WARNING("We have already chosen a strain."))
+		to_chat(src, SPAN_WARNING("Вы уже изменили свой подвид."))
 		return FALSE
 
 	if(!strain && reset)

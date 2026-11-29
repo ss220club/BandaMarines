@@ -890,10 +890,10 @@
 					is_outside = TRUE
 		var/obj/structure/ship_ammo/SA = DEW.ammo_equipped
 		if(!is_outside && !SA.cavebreaker && (!SA.metalbreaker || CEILING_IS_PROTECTED(targ_area.ceiling, CEILING_PROTECTION_TIER_2)))
-			to_chat(weapon_operator, SPAN_WARNING("INVALID TARGET: target must be visible from high altitude."))
+			to_chat(weapon_operator, SPAN_WARNING("НЕДОПУСТИМАЯ ЦЕЛЬ: цель должна быть видна с воздуха."))
 			return FALSE
 		if(protected_by_pylon(TURF_PROTECTION_CAS, TU))
-			to_chat(weapon_operator, SPAN_WARNING("INVALID TARGET: biological-pattern interference with signal."))
+			to_chat(weapon_operator, SPAN_WARNING("НЕДОПУСТИМАЯ ЦЕЛЬ: вмешательство помех биологического происхождения."))
 			return FALSE
 		if(!SA.can_fire_at(TU, weapon_operator))
 			return FALSE

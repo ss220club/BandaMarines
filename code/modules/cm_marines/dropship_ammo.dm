@@ -325,7 +325,7 @@
 		impact_tile.ceiling_debris_check(1)
 
 /obj/structure/ship_ammo/heavygun/proc/play_heavygun_sound(turf/impact)
-	playsound(impact, 'sound/effects/gau.ogg', 100, TRUE, 60)
+	playsound(impact, 'modular/aesthetics_sounds/sound/dropship_gau.ogg', 100, TRUE, 60)
 
 
 /obj/structure/ship_ammo/heavygun/antitank

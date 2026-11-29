@@ -1,7 +1,8 @@
-name: Labeling and Verification
+name: "Label"
+
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, edited]
+- pull_request_target
+
 jobs:
   label:
     permissions:
@@ -72,3 +73,7 @@ jobs:
               "800": "XL",
               "2000": "XXL"
             }
+    - uses: actions/labeler@v5
+      with:
+        repo-token: "${{ secrets.GITHUB_TOKEN }}"
+        sync-labels: true

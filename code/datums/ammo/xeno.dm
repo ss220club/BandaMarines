@@ -42,7 +42,7 @@
 
 /proc/apply_neuro(mob/living/target_mob, power, drain, insta_neuro = FALSE, drain_stims = FALSE, drain_medchems = FALSE, apply_effect = TRUE)
 	if(skillcheck(target_mob, SKILL_ENDURANCE, SKILL_ENDURANCE_MAX) && !insta_neuro)
-		target_mob.visible_message(SPAN_DANGER("[target_mob] withstands the neurotoxin!"))
+		target_mob.visible_message(SPAN_DANGER("[capitalize(target_mob.declent_ru(NOMINATIVE))] withstands the neurotoxin!"))
 		return //endurance 5 makes you immune to weak neurotoxin
 	if(ishuman(target_mob))
 		var/mob/living/carbon/human/human = target_mob
@@ -50,7 +50,7 @@
 			for(var/datum/reagent/generated/stim in human.reagents.reagent_list)
 				human.reagents.remove_reagent(stim.id, drain, TRUE)
 		if(human.chem_effect_flags & CHEM_EFFECT_RESIST_NEURO || human.species.flags & NO_NEURO)
-			human.visible_message(SPAN_DANGER("[target_mob] shrugs off the neurotoxin!"))
+			human.visible_message(SPAN_DANGER("[capitalize(target_mob.declent_ru(NOMINATIVE))] shrugs off the neurotoxin!"))
 			return //species like zombies or synths are immune to neurotoxin
 		if(drain_medchems)
 			for(var/datum/reagent/medical/med in human.reagents.reagent_list)
@@ -80,21 +80,21 @@
 			if(target_mob.GetKnockDownDuration() < 5) // Nobody actually knows what this means. Supposedly it means less than 10 seconds. Frankly if you get locked into 10s of knockdown to begin with there are bigger issues.
 				target_mob.KnockDown(power)
 				target_mob.Stun(power)
-				target_mob.visible_message(SPAN_DANGER("[target_mob] falls prone."))
+				target_mob.visible_message(SPAN_DANGER("[capitalize(target_mob.declent_ru(NOMINATIVE))] falls prone."))
 
 /proc/apply_scatter_neuro(mob/living/target_mob)
 	if(ishuman(target_mob))
 		var/mob/living/carbon/human/human = target_mob
 		if(skillcheck(target_mob, SKILL_ENDURANCE, SKILL_ENDURANCE_MAX))
-			target_mob.visible_message(SPAN_DANGER("[target_mob] withstands the neurotoxin!"))
+			target_mob.visible_message(SPAN_DANGER("[capitalize(target_mob.declent_ru(NOMINATIVE))] withstands the neurotoxin!"))
 			return //endurance 5 makes you immune to weak neuro
 		if(human.chem_effect_flags & CHEM_EFFECT_RESIST_NEURO || human.species.flags & NO_NEURO)
-			human.visible_message(SPAN_DANGER("[target_mob] shrugs off the neurotoxin!"))
+			human.visible_message(SPAN_DANGER("[capitalize(target_mob.declent_ru(NOMINATIVE))] shrugs off the neurotoxin!"))
 			return
 
 		target_mob.KnockDown(0.7) // Completely arbitrary values from another time where stun timers incorrectly stacked. Kill as needed.
 		target_mob.Stun(0.7)
-		target_mob.visible_message(SPAN_DANGER("[target_mob] falls prone."))
+		target_mob.visible_message(SPAN_DANGER("[capitalize(target_mob.declent_ru(NOMINATIVE))] falls prone."))
 
 /datum/ammo/xeno/toxin/on_hit_mob(mob/target_mob,obj/projectile/projectile)
 	if(ishuman(target_mob))

@@ -195,6 +195,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 		holder.update_inv_r_hand()
 	turn_light(toggle_on = FALSE)
 	name = burnt_name
+	ru_names_rename(ru_names_toml(name)) // SS220 EDIT ADDICTION
 	desc = "A match. This one has seen better days."
 	STOP_PROCESSING(SSobj, src)
 
@@ -250,19 +251,19 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 /obj/item/clothing/mask/cigarette/get_ignitable_flavor_text(mob/living/user, atom/ignitable, obj/item/igniter)
 	return alist(
-		/obj/item/tool/weldingtool = SPAN_NOTICE("[user] casually lights [ignitable] with [igniter]."),
+		/obj/item/tool/weldingtool = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] casually lights [ignitable] with [igniter]."),
 		/obj/item/tool/lighter/zippo = SPAN_ROSE("With a flick of their wrist, [user] lights their [ignitable.name] with [igniter]."),
-		/obj/item/device/flashlight/flare = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter]."),
-		/obj/item/tool/lighter = SPAN_NOTICE("[user] manages to light their [ignitable.name] with [igniter]."),
-		/obj/item/tool/match = SPAN_NOTICE("[user] lights their [ignitable.name] with their [igniter.name]."),
-		/obj/item/weapon/energy/sword = SPAN_WARNING("[user] swings their [igniter.name], barely missing their nose. They light their [ignitable.name] in the process."),
-		/obj/item/device/assembly/igniter = SPAN_NOTICE("[user] fiddles with [igniter], and manages to light their [ignitable.name]."),
-		/obj/item/attachable/attached_gun/flamer = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter]."),
-		/obj/item/weapon/gun/flamer = SPAN_NOTICE("[user] lights their [ignitable.name] with the pilot light of [igniter]."),
-		/obj/item/weapon/gun = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter]."),
-		/obj/item/tool/surgery/cautery = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter]."),
-		/obj/item/clothing/mask/cigarette = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter] after a few attempts."),
-		/obj/item/tool/candle = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter] after a few attempts."),
+		/obj/item/device/flashlight/flare = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter]."),
+		/obj/item/tool/lighter = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] manages to light their [ignitable.name] with [igniter]."),
+		/obj/item/tool/match = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with their [igniter.name]."),
+		/obj/item/weapon/energy/sword = SPAN_WARNING("[capitalize(user.declent_ru(NOMINATIVE))] swings their [igniter.name], barely missing their nose. They light their [ignitable.name] in the process."),
+		/obj/item/device/assembly/igniter = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] fiddles with [igniter], and manages to light their [ignitable.name]."),
+		/obj/item/attachable/attached_gun/flamer = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter]."),
+		/obj/item/weapon/gun/flamer = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with the pilot light of [igniter]."),
+		/obj/item/weapon/gun = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter]."),
+		/obj/item/tool/surgery/cautery = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter]."),
+		/obj/item/clothing/mask/cigarette = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter] after a few attempts."),
+		/obj/item/tool/candle = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter] after a few attempts."),
 	)
 
 /obj/item/clothing/mask/cigarette/check_can_ignite()
@@ -286,20 +287,20 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	else if(isturf(target))
 		var/turf/T = target
 		if(locate(/obj/flamer_fire) in T.contents)
-			light(SPAN_NOTICE("[user] lights their [src] with the burning ground."))
+			light(SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [src] with the burning ground."))
 
 	else if(isliving(target))
 		var/mob/living/M = target
 		if(M.on_fire)
 			if(user == M)
-				light(SPAN_NOTICE("[user] lights their [src] from their own burning body, that's crazy!"))
+				light(SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [src] from their own burning body, that's crazy!"))
 			else
-				light(SPAN_NOTICE("[user] lights their [src] from the burning body of [M], that's stone cold."))
+				light(SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [src] from the burning body of [M], that's stone cold."))
 
 	else if(istype(target, /obj/structure/machinery/light))
 		var/obj/structure/machinery/light/fixture = target
 		if(fixture.is_broken())
-			light(SPAN_NOTICE("[user] lights their [src] from the broken light."))
+			light(SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [src] from the broken light."))
 
 
 /obj/item/clothing/mask/cigarette/ignite(obj/item/igniter, mob/user, flavor_text)
@@ -511,13 +512,13 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 /obj/item/clothing/mask/cigarette/cigar/get_ignitable_flavor_text(mob/living/user, atom/ignitable, obj/item/igniter)
 	return alist(
-		/obj/item/tool/weldingtool = SPAN_NOTICE("[user] insults [ignitable] by lighting it with [igniter]."),
-		/obj/item/tool/lighter = SPAN_NOTICE("[user] manages to offend their [ignitable.name] by lighting it with [igniter]."),
-		/obj/item/device/assembly/igniter = SPAN_NOTICE("[user] fiddles with [igniter], and manages to light their [ignitable.name] with the power of science."),
-		/obj/item/attachable/attached_gun/flamer = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter], bet that would have looked cooler if it was attached to something first!"),
-		/obj/item/weapon/gun/flamer = SPAN_NOTICE("[user] lights their [ignitable.name] with the pilot light of [igniter], the glint of pyromania in their eye."),
-		/obj/item/weapon/gun = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter] like a complete badass."),
-		/obj/item/tool/surgery/cautery = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter], that can't be sterile!"),
+		/obj/item/tool/weldingtool = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] insults [ignitable] by lighting it with [igniter]."),
+		/obj/item/tool/lighter = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] manages to offend their [ignitable.name] by lighting it with [igniter]."),
+		/obj/item/device/assembly/igniter = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] fiddles with [igniter], and manages to light their [ignitable.name] with the power of science."),
+		/obj/item/attachable/attached_gun/flamer = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter], bet that would have looked cooler if it was attached to something first!"),
+		/obj/item/weapon/gun/flamer = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with the pilot light of [igniter], the glint of pyromania in their eye."),
+		/obj/item/weapon/gun = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter] like a complete badass."),
+		/obj/item/tool/surgery/cautery = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter], that can't be sterile!"),
 	) + ..()
 
 /////////////////
@@ -552,7 +553,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /// Refills the pipe. Can be changed to an attackby later, if loose tobacco is added to vendors or something.
 /obj/item/clothing/mask/cigarette/pipe/attack_self(mob/user)
 	if(ash)
-		user.visible_message("[user] empties the ash out of \the [src].", "You empty the ash out of \the [src].")
+		user.visible_message("[capitalize(user.declent_ru(NOMINATIVE))] empties the ash out of \the [src].", "You empty the ash out of \the [src].")
 		new /obj/effect/decal/cleanable/ash(get_turf(user))
 		ash = FALSE
 	else if(smoketime <= 0)
@@ -562,12 +563,12 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 /obj/item/clothing/mask/cigarette/pipe/get_ignitable_flavor_text(mob/living/user, atom/ignitable, obj/item/igniter)
 	return alist(
-		/obj/item/tool/weldingtool = SPAN_NOTICE("[user] recklessly lights [ignitable] with [igniter]."),
+		/obj/item/tool/weldingtool = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] recklessly lights [ignitable] with [igniter]."),
 		/obj/item/tool/lighter/zippo = SPAN_ROSE("With much care, [user] lights their [ignitable.name] with [igniter]."),
-		/obj/item/device/flashlight/flare = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter]."),
-		/obj/item/tool/lighter = SPAN_NOTICE("[user] manages to light their [ignitable.name] with [igniter]."),
-		/obj/item/tool/match = SPAN_NOTICE("[user] lights their [ignitable.name] with [igniter]."),
-		/obj/item/device/assembly/igniter = SPAN_NOTICE("[user] fiddles with [igniter], and manages to light their {ignitable} with the power of science."),
+		/obj/item/device/flashlight/flare = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter]."),
+		/obj/item/tool/lighter = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] manages to light their [ignitable.name] with [igniter]."),
+		/obj/item/tool/match = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] lights their [ignitable.name] with [igniter]."),
+		/obj/item/device/assembly/igniter = SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] fiddles with [igniter], and manages to light their {ignitable} with the power of science."),
 	) + ..()
 
 /obj/item/clothing/mask/cigarette/pipe/light()
@@ -664,7 +665,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 /obj/item/tool/lighter/zippo
 	name = "\improper Zippo lighter"
-	desc = "A fancy steel Zippo lighter. Ignite in style."
+	desc = "Красивая стальная зажигалка «Zippo». Прикури со стилем." //SS220 EDIT
 	icon_state = "zippo"
 	item_state = "zippo"
 	icon_on = "zippoon"

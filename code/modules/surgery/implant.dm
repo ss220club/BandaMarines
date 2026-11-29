@@ -65,17 +65,17 @@
 /datum/surgery_step/create_cavity/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	user.affected_message(target,
 		SPAN_NOTICE("You begin opening a pocket in [target]'s [surgery.affected_limb.cavity] wall with [tool]."),
-		SPAN_NOTICE("[user] begins to open a pocket in your [surgery.affected_limb.cavity] wall with [tool]."),
-		SPAN_NOTICE("[user] begins to open a pocket in [target]'s [surgery.affected_limb.cavity] wall with [tool]."))
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] begins to open a pocket in your [surgery.affected_limb.cavity] wall with [tool]."),
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] begins to open a pocket in [target]'s [surgery.affected_limb.cavity] wall with [tool]."))
 
-	target.custom_pain("AARGH! [user] is literally drilling a hole in your [surgery.affected_limb.display_name]! The vibrations! The pain!", 1)
+	target.custom_pain("AARGH! [capitalize(user.declent_ru(NOMINATIVE))] is literally drilling a hole in your [surgery.affected_limb.display_name]! The vibrations! The pain!", 1)
 	log_interact(user, target, "[key_name(user)] started to make some space in [key_name(target)]'s [surgery.affected_limb.cavity] with [tool].")
 
 /datum/surgery_step/create_cavity/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	user.affected_message(target,
 		SPAN_NOTICE("You open an implant cavity inside [target]'s [surgery.affected_limb.cavity]."),
-		SPAN_NOTICE("[user] opens an implant cavity inside your [surgery.affected_limb.cavity]."),
-		SPAN_NOTICE("[user] opens an implant cavity inside [target]'s [surgery.affected_limb.cavity]."))
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] opens an implant cavity inside your [surgery.affected_limb.cavity]."),
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] opens an implant cavity inside [target]'s [surgery.affected_limb.cavity]."))
 
 	log_interact(user, target, "[key_name(user)] made some space in [key_name(target)]'s [surgery.affected_limb.cavity] with [tool], beginning [surgery].")
 
@@ -127,8 +127,8 @@
 /datum/surgery_step/place_item/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	user.affected_message(target,
 		SPAN_NOTICE("You begin implanting [tool] into [target]'s [surgery.affected_limb.cavity]."),
-		SPAN_NOTICE("[user] begins implanting [tool] into your [surgery.affected_limb.cavity]."),
-		SPAN_NOTICE("[user] begins implanting [tool] into [target]'s [surgery.affected_limb.cavity]."))
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] begins implanting [tool] into your [surgery.affected_limb.cavity]."),
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] begins implanting [tool] into [target]'s [surgery.affected_limb.cavity]."))
 
 	target.custom_pain("The pain in your [surgery.affected_limb.cavity] is a living hell!", 1)
 	log_interact(user, target, "[key_name(user)] started to put [tool] inside [key_name(target)]'s [surgery.affected_limb.cavity].")
@@ -193,13 +193,13 @@
 	if(surgery.affected_limb.hidden) //Perhaps it self-deleted in the meantime.
 		user.affected_message(target,
 			SPAN_NOTICE("You attempt to get a grip on [surgery.affected_limb.hidden] implanted in [target]'s [surgery.affected_limb.cavity] with [tool]."),
-			SPAN_NOTICE("[user] attempts to get a grip on [surgery.affected_limb.hidden] implanted in your [surgery.affected_limb.cavity] with [tool]."),
-			SPAN_NOTICE("[user] attempts to get a grip on [surgery.affected_limb.hidden] implanted in [target]'s [surgery.affected_limb.cavity] with [tool]."))
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] attempts to get a grip on [surgery.affected_limb.hidden] implanted in your [surgery.affected_limb.cavity] with [tool]."),
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] attempts to get a grip on [surgery.affected_limb.hidden] implanted in [target]'s [surgery.affected_limb.cavity] with [tool]."))
 	else
 		user.affected_message(target,
 			SPAN_NOTICE("You start poking around inside [target]'s [surgery.affected_limb.cavity] with [tool]."),
-			SPAN_NOTICE("[user] starts poking around inside your [surgery.affected_limb.cavity] with [tool]."),
-			SPAN_NOTICE("[user] starts poking around inside [target]'s [surgery.affected_limb.cavity] with [tool]."))
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] starts poking around inside your [surgery.affected_limb.cavity] with [tool]."),
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] starts poking around inside [target]'s [surgery.affected_limb.cavity] with [tool]."))
 
 	target.custom_pain("The pinching and tugging in your [surgery.affected_limb.cavity] is agonizing!", 1)
 	log_interact(user, target, "[key_name(user)] started poking around inside the incision on [key_name(target)]'s [surgery.affected_limb.display_name] with [tool].")
@@ -208,8 +208,8 @@
 	if(surgery.affected_limb.hidden)
 		user.affected_message(target,
 			SPAN_NOTICE("You extract [surgery.affected_limb.hidden] from [target]'s [surgery.affected_limb.cavity]."),
-			SPAN_NOTICE("[user] extracts [surgery.affected_limb.hidden] from your [surgery.affected_limb.cavity]."),
-			SPAN_NOTICE("[user] extracts [surgery.affected_limb.hidden] from [target]'s [surgery.affected_limb.cavity]."))
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] extracts [surgery.affected_limb.hidden] from your [surgery.affected_limb.cavity]."),
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] extracts [surgery.affected_limb.hidden] from [target]'s [surgery.affected_limb.cavity]."))
 
 		log_interact(user, target, "[key_name(user)] removed something from [key_name(target)]'s [surgery.affected_limb.cavity] with [tool].")
 
@@ -220,8 +220,8 @@
 	else
 		user.affected_message(target,
 			SPAN_NOTICE("You could not find anything inside [target]'s [surgery.affected_limb.cavity]."),
-			SPAN_NOTICE("[user] could not find anything inside your [surgery.affected_limb.cavity]."),
-			SPAN_NOTICE("[user] could not find anything inside [target]'s [surgery.affected_limb.cavity]."))
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] could not find anything inside your [surgery.affected_limb.cavity]."),
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] could not find anything inside [target]'s [surgery.affected_limb.cavity]."))
 
 		log_interact(user, target, "[key_name(user)] found nothing inside [key_name(target)]'s [surgery.affected_limb.cavity] with [tool].")
 
@@ -246,8 +246,8 @@
 /datum/surgery_step/cauterize/close_cavity/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	user.affected_message(target,
 		SPAN_NOTICE("You begin sealing the implant pocket in [target]'s [surgery.affected_limb.cavity] with [tool]."),
-		SPAN_NOTICE("[user] begins to seal the implant pocket in your [surgery.affected_limb.cavity] with [tool]."),
-		SPAN_NOTICE("[user] begins to seal the implant pocket in [target]'s [surgery.affected_limb.cavity] with [tool]."))
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] begins to seal the implant pocket in your [surgery.affected_limb.cavity] with [tool]."),
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] begins to seal the implant pocket in [target]'s [surgery.affected_limb.cavity] with [tool]."))
 
 	target.custom_pain("Your [surgery.affected_limb.cavity] is on fire!", 1)
 	log_interact(user, target, "[key_name(user)] started to mend [key_name(target)]'s [surgery.affected_limb.cavity] wall with [tool].")
@@ -255,8 +255,8 @@
 /datum/surgery_step/cauterize/close_cavity/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	user.affected_message(target,
 		SPAN_NOTICE("You mend [target]'s [surgery.affected_limb.cavity] wall."),
-		SPAN_NOTICE("[user] mends your [surgery.affected_limb.cavity] wall."),
-		SPAN_NOTICE("[user] mends [target]'s [surgery.affected_limb.cavity] wall."))
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] mends your [surgery.affected_limb.cavity] wall."),
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] mends [target]'s [surgery.affected_limb.cavity] wall."))
 
 	target.pain.recalculate_pain()
 	log_interact(user, target, "[key_name(user)] mended [key_name(target)]'s [surgery.affected_limb.cavity] wall with [tool], ending [surgery].")
@@ -305,8 +305,8 @@
 /datum/surgery_step/remove_embedded/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	user.affected_message(target,
 		SPAN_NOTICE("You start poking around inside the incision on [target]'s [surgery.affected_limb.display_name] with [tool]."),
-		SPAN_NOTICE("[user] starts poking around inside the incision on your [surgery.affected_limb.display_name] with [tool]."),
-		SPAN_NOTICE("[user] starts poking around inside the incision on [target]'s [surgery.affected_limb.display_name] with [tool]."))
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] starts poking around inside the incision on your [surgery.affected_limb.display_name] with [tool]."),
+		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] starts poking around inside the incision on [target]'s [surgery.affected_limb.display_name] with [tool]."))
 
 	target.custom_pain("The poking and prying inside your [surgery.affected_limb.display_name] is unpleasant.")
 	log_interact(user, target, "[key_name(user)] started poking around inside the incision on [key_name(target)]'s [surgery.affected_limb.display_name] with [tool].")
@@ -320,8 +320,8 @@
 		if(length(shrapnel))
 			user.affected_message(target,
 				SPAN_NOTICE("You extract the shrapnel from [target]'s [surgery.affected_limb.display_name]."),
-				SPAN_NOTICE("[user] extracts the shrapnel from your [surgery.affected_limb.display_name]."),
-				SPAN_NOTICE("[user] extracts the shrapnel from [target]'s [surgery.affected_limb.display_name]."))
+				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] extracts the shrapnel from your [surgery.affected_limb.display_name]."),
+				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] extracts the shrapnel from [target]'s [surgery.affected_limb.display_name]."))
 			for(var/obj/item/shard/S as anything in shrapnel)
 				S.forceMove(get_turf(target))
 				surgery.affected_limb.implants -= S
@@ -337,8 +337,8 @@
 
 			user.affected_message(target,
 				SPAN_NOTICE("You extract [obj] from [target]'s [surgery.affected_limb.display_name]."),
-				SPAN_NOTICE("[user] extracts [obj] from your [surgery.affected_limb.display_name]."),
-				SPAN_NOTICE("[user] extracts [obj] from [target]'s [surgery.affected_limb.display_name]."))
+				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] extracts [obj] from your [surgery.affected_limb.display_name]."),
+				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] extracts [obj] from [target]'s [surgery.affected_limb.display_name]."))
 
 			surgery.affected_limb.implants -= obj
 			obj.forceMove(get_turf(target))
@@ -356,9 +356,9 @@
 	else
 		user.affected_message(target,
 			SPAN_NOTICE("You could not find anything inside [target]'s [surgery.affected_limb.display_name]."),
-			SPAN_NOTICE("[user] could not find anything inside your [surgery.affected_limb.display_name]."),
-			SPAN_NOTICE("[user] could not find anything inside [target]'s [surgery.affected_limb.display_name]."))
-			
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] could not find anything inside your [surgery.affected_limb.display_name]."),
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] could not find anything inside [target]'s [surgery.affected_limb.display_name]."))
+
 		target.pain.recalculate_pain()
 		log_interact(user, target, "[key_name(user)] found nothing inside [key_name(target)]'s [surgery.affected_limb.display_name] with [tool], ending [surgery].")
 

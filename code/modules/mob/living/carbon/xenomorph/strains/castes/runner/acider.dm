@@ -77,12 +77,12 @@
 
 /datum/behavior_delegate/runner_acider/append_to_stat() //The status panel info for Acid Runner is handed here.
 	. = list()
-	. += "Acid: [acid_amount]/[resource_capacity]"
+	. += "Кислота: [acid_amount]/[resource_capacity]"
 	if(acid_amount >= acid_gen_cap)
-		. += "Passive acid generation cap ([acid_gen_cap]) reached"
-	. += "Battle acid generation: [combat_gen_active ? "Active" : "Inactive"]"
+		. += "Достигнут лимит пассивной генерации кислоты ([acid_gen_cap])"
+	. += "Генерация кислоты во время боя: [combat_gen_active ? "Активна" : "Неактивна"]"
 	if(caboom_trigger)
-		. += "FOR THE HIVE!: in [caboom_left] seconds"
+		. += "ЗА УЛЕЙ!: [caboom_left] секунд до взрыва"
 
 /datum/behavior_delegate/runner_acider/melee_attack_additional_effects_target(mob/living/carbon/target_mob)
 	if(ishuman(target_mob)) //Will acid be applied to the mob
@@ -273,13 +273,13 @@
 /datum/action/xeno_action/activable/acider_acid/use_ability(atom/affected_atom)
 	var/mob/living/carbon/xenomorph/xeno = owner
 	if(!istype(affected_atom, /obj/item) && !istype(affected_atom, /obj/structure/) && !istype(affected_atom, /obj/vehicle/multitile))
-		to_chat(xeno, SPAN_XENOHIGHDANGER("Can only melt barricades and items!"))
+		to_chat(xeno, SPAN_XENOHIGHDANGER("Можно растворять только баррикады и предметы!"))
 		return
 	var/datum/behavior_delegate/runner_acider/behavior_delegate = xeno.behavior_delegate
 	if(!istype(behavior_delegate))
 		return
 	if(behavior_delegate.acid_amount < acid_cost)
-		to_chat(xeno, SPAN_XENOHIGHDANGER("Not enough acid stored!"))
+		to_chat(xeno, SPAN_XENOHIGHDANGER("Недостаточно кислоты!"))
 		return
 
 	xeno.corrosive_acid(affected_atom, acid_type, 0)
@@ -295,12 +295,12 @@
 		return
 
 	if(!isturf(xeno.loc))
-		to_chat(xeno, SPAN_XENOWARNING("It is too cramped in here to activate this!"))
+		to_chat(xeno, SPAN_XENOWARNING("Здесь слишком тесно, чтобы начинать взрыв!"))
 		return
 
 	var/area/xeno_area = get_area(xeno)
 	if(xeno_area.flags_area & AREA_CONTAINMENT)
-		to_chat(xeno, SPAN_XENOWARNING("We can't activate this here!"))
+		to_chat(xeno, SPAN_XENOWARNING("Мы не можем начать взрыв здесь!"))
 		return
 
 	XENO_ACTION_CHECK(xeno)
@@ -314,12 +314,12 @@
 		return
 
 	if(behavior_delegate.acid_amount < minimal_acid)
-		to_chat(xeno, SPAN_XENOWARNING("Not enough acid built up for an explosion."))
+		to_chat(xeno, SPAN_XENOWARNING("У нас недостаточно кислоты для активации взрыва."))
 		return
 
-	notify_ghosts(header = "For the Hive!", message = "[xeno] is going to explode for the Hive!", source = xeno, action = NOTIFY_ORBIT)
+	notify_ghosts(header = "За улей!", message = "[capitalize(xeno.declent_ru(NOMINATIVE))] собирается взорваться за улей!", source = xeno, action = NOTIFY_ORBIT)
 
-	to_chat(xeno, SPAN_XENOWARNING("Our stomach starts turning and twisting, getting ready to compress the built up acid."))
+	to_chat(xeno, SPAN_XENOWARNING("Наш желудок начинает сжиматься и скручиваться, готовясь сжать накопленную кислоту."))
 	xeno.color = "#22FF22"
 	xeno.set_light_color("#22FF22")
 	xeno.set_light_range(3)
@@ -331,7 +331,7 @@
 
 	START_PROCESSING(SSfasteffects, src)
 
-	xeno.say(";FOR THE HIVE!!!")
+	xeno.say(";ЗА УЛЕЙ!!!")
 	return ..()
 
 /datum/action/xeno_action/activable/acider_for_the_hive/proc/cancel_ability()
@@ -351,7 +351,7 @@
 	// -Original amount set - (time exploding + timer inaccuracy) * how much gets removed per tick / 2
 	xeno.adjust_effect(behavior_delegate.caboom_timer * -2 - (behavior_delegate.caboom_timer - behavior_delegate.caboom_left + 2) * xeno.life_slow_reduction * 0.5, SUPERSLOW)
 
-	to_chat(xeno, SPAN_XENOWARNING("We remove all our explosive acid before it combusted."))
+	to_chat(xeno, SPAN_XENOWARNING("Мы убираем взрывоопасную кислоту прежде, чем она взорвётся."))
 
 	STOP_PROCESSING(SSfasteffects, src)
 	button.set_maptext()
@@ -441,7 +441,7 @@
 	if(!istype(behavior_del))
 		return
 	if(behavior_del.acid_amount < behavior_del.melt_acid_cost)
-		to_chat(src, SPAN_XENOHIGHDANGER("Not enough acid stored!"))
+		to_chat(src, SPAN_XENOHIGHDANGER("Недостаточно кислоты!"))
 		return
 
 	behavior_del.modify_acid(-behavior_del.melt_acid_cost)
@@ -451,8 +451,8 @@
 	if(istype(affected_atom, /obj/vehicle/multitile))
 		var/obj/vehicle/multitile/multitile_vehicle = affected_atom
 		multitile_vehicle.take_damage_type(20 / acid.acid_delay, "acid", src)
-		visible_message(SPAN_XENOWARNING("[src] vomits globs of vile stuff at [multitile_vehicle]. It sizzles under the bubbling mess of acid!"),
-			SPAN_XENOWARNING("We vomit globs of vile stuff at [multitile_vehicle]. It sizzles under the bubbling mess of acid!"), null, 5)
+		visible_message(SPAN_XENOWARNING("[capitalize(declent_ru(NOMINATIVE))] плюётся отвратительной субстанцией на [multitile_vehicle.declent_ru(ACCUSATIVE)], которая тут же начинает шипеть и растворяться от кислоты!"), // SS220 EDIT ADDICTION
+			SPAN_XENOWARNING("Мы плюёмся отвратительной субстанцией на [multitile_vehicle.declent_ru(ACCUSATIVE)], которая тут же начинает шипеть и растворяться от кислоты!"), null, 5) // SS220 EDIT ADDICTION
 		playsound(loc, "sound/bullets/acid_impact1.ogg", 25)
 		QDEL_IN(acid, 20)
 		return
@@ -460,8 +460,8 @@
 	acid.add_hiddenprint(src)
 	acid.name += " ([affected_atom])"
 
-	visible_message(SPAN_XENOWARNING("[src] vomits globs of vile stuff all over [affected_atom]. It begins to sizzle and melt under the bubbling mess of acid!"),
-	SPAN_XENOWARNING("We vomit globs of vile stuff all over [affected_atom]. It begins to sizzle and melt under the bubbling mess of acid!"), null, 5)
+	visible_message(SPAN_XENOWARNING("[capitalize(declent_ru(NOMINATIVE))] плюётся отвратительной субстанцией на [affected_atom.declent_ru(ACCUSATIVE)], которая тут же начинает шипеть и растворяться от кислоты!"), // SS220 EDIT ADDICTION
+	SPAN_XENOWARNING("Мы плюёмся отвратительной субстанцией на [affected_atom.declent_ru(ACCUSATIVE)], которая тут же начинает шипеть и растворяться от кислоты!"), null, 5) // SS220 EDIT ADDICTION
 	playsound(loc, "sound/bullets/acid_impact1.ogg", 25)
 
 #define ACIDER_ACID_LEVEL 3
@@ -478,7 +478,7 @@
 		return FALSE
 
 	if(behavior_del.acid_amount < behavior_del.fill_acid_cost)
-		to_chat(src, SPAN_XENOHIGHDANGER("Not enough acid stored!"))
+		to_chat(src, SPAN_XENOHIGHDANGER("Недостаточно кислоты!"))
 		return FALSE
 
 	var/trap_acid_level = 0
@@ -486,10 +486,10 @@
 		trap_acid_level = 1 + target.trap_type - RESIN_TRAP_ACID1
 
 	if(trap_acid_level >= ACIDER_ACID_LEVEL) // Acid runners apply /obj/effect/xenomorph/acid/strong generally
-		to_chat(src, SPAN_XENONOTICE("This trap has stronger acid than ours in it. That would have been a waste of our acid."))
+		to_chat(src, SPAN_XENONOTICE("В ловушке уже есть хорошая кислота."))
 		return FALSE
 
-	to_chat(src, SPAN_XENONOTICE("We begin charging the resin trap with acid."))
+	to_chat(src, SPAN_XENONOTICE("Вы начинаете наполнять смоляную ловушку кислотой."))
 	xeno_attack_delay(src)
 	if(!do_after(src, 3 SECONDS, INTERRUPT_NO_NEEDHAND, BUSY_ICON_HOSTILE, src))
 		return FALSE
@@ -501,7 +501,7 @@
 		return FALSE
 
 	if(behavior_del.acid_amount < behavior_del.fill_acid_cost)
-		to_chat(src, SPAN_XENOHIGHDANGER("Not enough acid stored!"))
+		to_chat(src, SPAN_XENOHIGHDANGER("Недостаточно кислоты!"))
 		return FALSE
 
 	behavior_del.modify_acid(-behavior_del.fill_acid_cost)
@@ -511,8 +511,8 @@
 	target.set_state(RESIN_TRAP_ACID1 + ACIDER_ACID_LEVEL - 1)
 
 	playsound(target, 'sound/effects/refill.ogg', 25, 1)
-	visible_message(SPAN_XENOWARNING("[src] pressurises the resin trap with acid!"),
-	SPAN_XENOWARNING("We pressurise the resin trap with acid!"), null, 5)
+	visible_message(SPAN_XENOWARNING("[capitalize(declent_ru(NOMINATIVE))] наполняет смоляную ловушку кислотой!"), // SS220 EDIT ADDICTION
+	SPAN_XENOWARNING("Вы наполняете смоляную ловушку кислотой!"), null, 5)
 	return TRUE
 
 #undef ACIDER_ACID_LEVEL
