@@ -19465,6 +19465,9 @@
 /obj/effect/decal/strata_decals/mud_corner{
 	dir = 9
 	},
+/obj/structure/fence/slim/upp,
+/turf/open/gm/dirt/brown,
+/area/strata/exterior/marsh/center)
 "bcy" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/strata_grass/layer0,
