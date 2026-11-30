@@ -43,7 +43,7 @@
 		<br>Если в цели осталось %NEEDED_NEURO% нейротоксина, вы получите %ARMOR% брони и ускорение на %BUFF_DURATION%"
 	desc += NEUROTOXIN_DESC
 	replace_in_desc("%BUFF_DURATION%", duration / (1 SECONDS), DESCRIPTION_REPLACEMENT_TIME)
-	replace_in_desc("%ARMOR%", armor_buff_amount)
+	replace_in_desc("%ARMOR%", minimal_armor_buff_amount)
 	replace_in_desc("%MIN_DAMAGE_NEURO%", 1.2)
 	replace_in_desc("%MAX_DAMAGE_NEURO%", 1.2 * /datum/effects/sentinel_neuro_stacks::max_stacks)
 	replace_in_desc("%NEEDED_NEURO%", 10) // Hardcoded

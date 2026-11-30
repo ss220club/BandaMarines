@@ -38,11 +38,11 @@
 			return
 
 		if(node.hivenumber != xeno.hivenumber)
-			to_chat(xeno, SPAN_WARNING("The other hive's node resists your attempt to uproot it."))
+			to_chat(xeno, SPAN_WARNING("The other hive's node resists our attempt to uproot it."))
 			return
 
 		if(!do_after(xeno, 1 SECONDS, INTERRUPT_ALL, BUSY_ICON_GENERIC, node, INTERRUPT_ALL))
-			to_chat(xeno, SPAN_WARNING("There's a pod here already! You decide to not replace it."))
+			to_chat(xeno, SPAN_WARNING("There's a pod here already! We decide to not replace it."))
 			return
 
 	var/obj/effect/alien/resin/trap/resin_trap = locate() in turf
@@ -369,7 +369,7 @@
 		to_chat(owner, SPAN_XENOWARNING("Эта область слишком далеко!"))
 		return
 	apply_cooldown()
-	switch(xeno_owner.build_resin(target, thick, make_message, plasma_cost != 0, build_speed_mod))
+	switch(xeno_owner.build_resin(target, null, thick, make_message, plasma_cost != 0, build_speed_mod))
 		if(SECRETE_RESIN_INTERRUPT)
 			if(xeno_cooldown || xeno_cooldown_interrupt_penalty)
 				apply_cooldown_override(xeno_cooldown + xeno_cooldown_interrupt_penalty)
@@ -378,7 +378,20 @@
 			if(xeno_cooldown)
 				apply_cooldown_override(xeno_cooldown_fail)
 			return FALSE
+		if(SECRETE_RESIN_SUCCESS) // Try to fill nearby nodes after building.
+			var/obj/effect/fill_spot/spot_nearby = locate() in get_turf(owner)
+			if(spot_nearby)
+				spot_nearby.try_fill_node(xeno_owner)
 	return TRUE
+
+/datum/action/xeno_action/activable/secrete_resin/life_tick()
+	. = ..()
+	if(owner.action_busy)
+		return
+	var/obj/effect/fill_spot/fill_spot = locate() in get_turf(owner)
+	if(!fill_spot)
+		return
+	fill_spot.try_fill_node(owner)
 
 // leader Marker
 
@@ -411,6 +424,13 @@
 	if(!xeno.hive.living_xeno_queen || !SSmapping.same_z_map(xeno.hive.living_xeno_queen.z, xeno.z))
 		to_chat(xeno, SPAN_XENOWARNING("Наша психическая связь с ульем была прервана, либо наша Королева мертва, либо слишком далеко."))
 		return
+
+	var/turf/view_origin = get_turf(xeno.client ? xeno.client.get_eye() : xeno)
+	var/fog_z = min(view_origin.z, target_turf.z)
+	for(var/turf/path_turf as anything in get_line(view_origin, target_turf, include_start_atom = FALSE))
+		if(IS_OPAQUE_TURF(path_turf) || (locate(/obj/structure/blocker/fog) in locate(path_turf.x, path_turf.y, fog_z)))
+			to_chat(xeno, SPAN_XENOWARNING("We cannot see that location clearly enough to mark it."))
+			return FALSE
 
 	var/tally = 0
 
@@ -460,7 +480,7 @@
 		return FALSE
 
 	if(!acid_level)
-		to_chat(src, SPAN_XENONOTICE("Вы не можете наполнить [target.declent_ru(ACCUSATIVE)] кислотой.")) // SS220 EDIT ADDICTION
+		to_chat(src, SPAN_XENONOTICE("Мы не можете наполнить [target.declent_ru(ACCUSATIVE)] кислотой.")) // SS220 EDIT ADDICTION
 		return FALSE
 
 	var/trap_acid_level = 0
@@ -579,6 +599,27 @@
 		for(var/mob/living/carbon/xenomorph/L in hive.xeno_leader_list)
 			L.handle_xeno_leader_pheromones()
 
+/// Show takeoff smoke on the first tile left during this ability's launch.
+/datum/action/xeno_action/proc/launch_with_dash_smoke(atom/target, range, speed, atom/thrower, launch_type = NORMAL_LAUNCH, pass_flags = NO_FLAGS, list/end_throw_callbacks, list/collision_callbacks, tracking = FALSE)
+	var/mob/living/carbon/xenomorph/xeno = owner
+	register_launch_effects(xeno)
+	xeno.throw_atom(target, range, speed, thrower, launch_type = launch_type, pass_flags = pass_flags, end_throw_callbacks = end_throw_callbacks, collision_callbacks = collision_callbacks, tracking = tracking)
+	UnregisterSignal(xeno, COMSIG_MOVABLE_MOVED)
+
+/datum/action/xeno_action/proc/register_launch_effects(mob/living/carbon/xenomorph/xeno)
+	RegisterSignal(xeno, COMSIG_MOVABLE_MOVED, PROC_REF(show_dash_smoke))
+
+/datum/action/xeno_action/proc/show_dash_smoke(mob/living/carbon/xenomorph/xeno, atom/old_loc)
+	SIGNAL_HANDLER
+	if(!isturf(old_loc) || old_loc == xeno.loc)
+		return
+	UnregisterSignal(xeno, COMSIG_MOVABLE_MOVED)
+	switch(xeno.tier)
+		if(1, 2)
+			new /obj/effect/overlay/temp/xeno_dash_smoke(old_loc)
+		if(3)
+			new /obj/effect/overlay/temp/xeno_dash_smoke/large(old_loc)
+
 /datum/action/xeno_action/activable/pounce/use_ability(atom/target)
 	var/mob/living/carbon/xenomorph/xeno = owner
 
@@ -628,12 +669,12 @@
 				turf_in_path = SSmapping.get_turf_below(turf_in_path)
 
 			if(turf_in_path.density && turf_in_path.turf_flags & TURF_HULL)
-				to_chat(xeno, SPAN_WARNING("You can't jump over an object in your path."))
+				to_chat(xeno, SPAN_WARNING("We can't jump over an object in our path."))
 				return
 
 			for(var/obj/structure/cur_obj in turf_in_path.contents)
 				if(cur_obj.density && cur_obj.unslashable && cur_obj.unacidable)
-					to_chat(xeno, SPAN_WARNING("You can't jump over an object in your path."))
+					to_chat(xeno, SPAN_WARNING("We can't jump over an object in our path."))
 					return
 
 		if (!do_after(xeno, 0.5 SECONDS, INTERRUPT_NO_NEEDHAND, BUSY_ICON_HOSTILE))
@@ -673,7 +714,7 @@
 	xeno.pounce_distance = get_dist(xeno, target)
 	if(xeno.z != target.z)
 		xeno.pounce_distance += 2
-	xeno.throw_atom(target, distance, throw_speed, xeno, launch_type = LOW_LAUNCH, pass_flags = pounce_pass_flags, collision_callbacks = pounce_callbacks, tracking=TRUE)
+	launch_with_dash_smoke(target, distance, throw_speed, xeno, launch_type = LOW_LAUNCH, pass_flags = pounce_pass_flags, collision_callbacks = pounce_callbacks, tracking = TRUE)
 	xeno.update_icons()
 
 	additional_effects_always()
@@ -964,7 +1005,7 @@
 		return FALSE
 
 	if(choice == XENO_STRUCTURE_CORE && target_area.unoviable_timer)
-		to_chat(xeno, SPAN_WARNING("This area does not feel right for you to build this in."))
+		to_chat(xeno, SPAN_WARNING("This area does not feel right for us to build this in."))
 		qdel(structure_template)
 		return FALSE
 
@@ -1038,6 +1079,35 @@
 			return FALSE
 	return TRUE
 
+/datum/action/xeno_action/activable/xeno_spit/on_select(mob/user)
+	. = ..()
+	if(retarget_after_windup)
+		RegisterSignal(owner, COMSIG_MOB_MOUSEDRAG, PROC_REF(change_target))
+		RegisterSignal(owner, COMSIG_MOB_MOUSEDOWN, PROC_REF(on_mouse_down))
+
+/datum/action/xeno_action/activable/xeno_spit/proc/on_mouse_down(mob/source, atom/target, turf, skin_ctl, params)
+	SIGNAL_HANDLER
+
+	var/list/mods = params2list(params)
+	if(target) //in case we reclick to reaim before the mouse drag gets to registered
+		new_target = target
+		owner?.face_atom(new_target)
+	source.click(target, mods)
+
+/datum/action/xeno_action/activable/xeno_spit/on_deselect()
+	if(retarget_after_windup)
+
+		UnregisterSignal(owner, COMSIG_MOB_MOUSEDRAG)
+		UnregisterSignal(owner, COMSIG_MOB_MOUSEDOWN)
+
+
+/datum/action/xeno_action/activable/xeno_spit/proc/change_target(datum/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
+	SIGNAL_HANDLER
+	var/possible_new_target = get_turf_on_clickcatcher(over_object, owner, params)
+	if(possible_new_target)
+		new_target = possible_new_target
+		owner?.face_atom(new_target)
+
 /datum/action/xeno_action/activable/xeno_spit/use_ability(atom/atom)
 	var/mob/living/carbon/xenomorph/xeno = owner
 	var/spit_target = aim_turf ? get_turf(atom) : atom
@@ -1074,7 +1144,11 @@
 		if (!do_after(xeno, xeno.ammo.spit_windup, INTERRUPT_ALL|BEHAVIOR_IMMOBILE, BUSY_ICON_HOSTILE))
 			to_chat(xeno, SPAN_XENODANGER("Мы отменяем кислотный плевок."))
 			spitting = FALSE
+			new_target = null
 			return
+		if(retarget_after_windup && new_target)
+			spit_target = new_target
+			new_target = null
 	plasma_cost = xeno.ammo.spit_cost
 
 	if(!check_and_use_plasma_owner())
@@ -1242,6 +1316,8 @@
 
 	stabbing_xeno.tail_stab_animation(target, blunt_stab)
 	stabbing_xeno.animation_attack_on(target)
+	if(stabbing_xeno.behavior_delegate && apply_behavior_delagate)
+		stab_overlay = stabbing_xeno.behavior_delegate.get_tail_strike_icon_state(stab_overlay)
 	stabbing_xeno.flick_attack_overlay(target, stab_overlay)
 
 	var/damage = (stabbing_xeno.melee_damage_upper + stabbing_xeno.frenzy_aura * FRENZY_DAMAGE_MULTIPLIER) * damage_multiplier

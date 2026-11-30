@@ -177,14 +177,16 @@
 	return TRUE
 
 //Checks your plasma levels and gives a handy message.
-/mob/living/carbon/xenomorph/proc/check_plasma(value)
+/mob/living/carbon/xenomorph/proc/check_plasma(value, message)
 	if(stat)
-		to_chat(src, SPAN_WARNING("We cannot do this in our current state."))
+		if(message)
+			to_chat(src, SPAN_WARNING("We cannot do this in our current state."))
 		return FALSE
 
 	if(value)
 		if(plasma_stored < value)
-			to_chat(src, SPAN_WARNING("У нас недостаточно плазмы. Необходимо [value] плазмы, но у нас есть только [plasma_stored].")) // SS220 EDIT ADDICTION
+			if(message)
+				to_chat(src, SPAN_WARNING("У нас недостаточно плазмы. Необходимо [value] плазмы, но у нас есть только [plasma_stored].")) // SS220 EDIT ADDICTION
 			return FALSE
 	return TRUE
 
@@ -292,6 +294,7 @@
 	if(slowed && !superslowed)
 		. += XENO_SLOWED_AMOUNT
 
+	. += CONFIG_GET(number/alien_delay)
 	var/list/L = list("speed" = .)
 	SEND_SIGNAL(src, COMSIG_XENO_MOVEMENT_DELAY, L)
 	. = L["speed"]
@@ -468,7 +471,7 @@
 /mob/living/carbon/xenomorph/proc/check_alien_construction(turf/current_turf, check_blockers = TRUE, silent = FALSE, check_doors = TRUE, ignore_nest = FALSE)
 	var/has_obstacle
 	for(var/obj/O in current_turf)
-		if(istype(O, /obj/effect/alien/resin/design/speed_node) || istype(O, /obj/effect/alien/resin/design/cost_node) || istype(O, /obj/effect/alien/resin/design/construct_node))
+		if(istype(O, /obj/effect/alien/resin/design/speed_node) || istype(O, /obj/effect/alien/resin/design/cost_node) || istype(O, /obj/effect/alien/resin/design/construct_node) || istype(O, /obj/effect/alien/resin/building_node))
 			continue
 		if(check_blockers && istype(O, /obj/effect/build_blocker))
 			var/obj/effect/build_blocker/bb = O
