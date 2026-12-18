@@ -5,7 +5,7 @@
 	if(!user_xeno.check_state())
 		return
 	if(!user_xeno.observed_xeno)
-		to_chat(user_xeno, SPAN_WARNING("You must overwatch the xeno you want to de-evolve."))
+		to_chat(user_xeno, SPAN_WARNING("We must overwatch the xeno we want to de-evolve."))
 		return
 
 	var/mob/living/carbon/xenomorph/target_xeno = user_xeno.observed_xeno
@@ -76,28 +76,28 @@
 			GLOB.deevolved_ckeys += new_xeno.ckey
 
 /datum/action/xeno_action/onclick/remove_eggsac/use_ability(atom/target)
-	var/mob/living/carbon/xenomorph/queen/X = owner
-	if(!X.check_state())
+	var/mob/living/carbon/xenomorph/queen/xenoqueen = owner
+	if(!xenoqueen.check_state())
 		return
 
-	if(X.action_busy)
+	if(xenoqueen.action_busy)
 		return
-	var/answer = alert(X, "Are you sure you want to remove your ovipositor? (5min cooldown to grow a new one)", , "Yes", "No")
+	var/answer = alert(xenoqueen, "Are you sure you want to remove your ovipositor? (5min cooldown to grow a new one)", , "Yes", "No")
 	if(answer != "Yes")
 		return
-	if(!X.check_state())
+	if(!xenoqueen.check_state())
 		return
-	if(!X.ovipositor)
+	if(!xenoqueen.ovipositor)
 		return
-	X.visible_message(SPAN_XENOWARNING("[X] начинает отделяться от своего яйцеклада!"), // SS220 EDIT ADDICTION
+	xenoqueen.visible_message(SPAN_XENOWARNING("[xenoqueen] начинает отделяться от своего яйцеклада!"), // SS220 EDIT ADDICTION
 		SPAN_XENOWARNING("Вы начинаете отделяться от своего яйцеклада."))
-	if(!do_after(X, 50, INTERRUPT_NO_NEEDHAND, BUSY_ICON_HOSTILE, numticks = 10))
+	if(!do_after(xenoqueen, 50, INTERRUPT_NO_NEEDHAND, BUSY_ICON_HOSTILE, numticks = 10))
 		return
-	if(!X.check_state())
+	if(!xenoqueen.check_state())
 		return
-	if(!X.ovipositor)
+	if(!xenoqueen.ovipositor)
 		return
-	X.dismount_ovipositor()
+	xenoqueen.dismount_ovipositor()
 	return ..()
 
 /datum/action/xeno_action/onclick/grow_ovipositor/use_ability(atom/target)
@@ -211,7 +211,7 @@
 
 	var/turf/target_turf = get_turf(target)
 	if(!target_turf)
-		to_chat(queen, SPAN_WARNING("You must select a valid turf to heal around."))
+		to_chat(queen, SPAN_WARNING("We must select a valid turf to heal around."))
 		return
 
 	if(!SSmapping.same_z_map(queen.loc.z, target_turf.loc.z))
@@ -227,7 +227,7 @@
 
 		if(SEND_SIGNAL(current_xeno, COMSIG_XENO_PRE_HEAL) & COMPONENT_CANCEL_XENO_HEAL)
 			if(verbose)
-				to_chat(queen, SPAN_XENOMINORWARNING("You cannot heal [current_xeno]!"))
+				to_chat(queen, SPAN_XENOMINORWARNING("We cannot heal [current_xeno]!"))
 			continue
 
 		if(current_xeno == queen)
@@ -456,14 +456,99 @@
 		var/choice = tgui_input_list(xeno, "Select a pylon for the buff:", "Choice", pylon_to_area_dictionary, 1 MINUTES)
 
 		if(!choice)
-			to_chat(xeno, "You must choose a pylon.")
+			to_chat(xeno, "We must choose a pylon.")
 			return FALSE
 
-		xeno.hive.attempt_apply_hivebuff(buffs[selection], xeno, pylon_to_area_dictionary[choice])
-		return TRUE
+		return xeno.hive.attempt_apply_hivebuff(buffs[selection], xeno, pylon_to_area_dictionary[choice])
 
-	xeno.hive.attempt_apply_hivebuff(buffs[selection], xeno, pick(xeno.hive.active_endgame_pylons))
-	return TRUE
+	return xeno.hive.attempt_apply_hivebuff(buffs[selection], xeno, pick(xeno.hive.active_endgame_pylons))
+
+/// Admin version of /datum/action/xeno_action/onclick/manage_hive/proc/purchase_buffs
+/client/proc/admin_attempt_apply_hivebuff()
+	set name = "Grant Hive Buff"
+	set desc = "Hive buff application with less restrictions."
+	set category = "Admin.Events"
+
+	if(!admin_holder || !(admin_holder.rights & R_EVENT))
+		to_chat(src, "Only administrators may use this command.")
+		return
+
+	var/list/hives = list()
+	var/datum/hive_status/hive
+	for(var/hivenumber in GLOB.hive_datum)
+		var/datum/hive_status/current_hive = GLOB.hive_datum[hivenumber]
+		if(length(current_hive.totalXenos) > 0)
+			hives += list("[current_hive.name]" = current_hive)
+			hive = current_hive
+
+	if(!length(hives))
+		to_chat(src, SPAN_ALERT("There seem to be no living hives at the moment."))
+		return FALSE
+	else if(length(hives) > 1)
+		var/hive_choice = tgui_input_list(src, "Please choose the hive you want to buff.", "Grant Hive Buff", hives)
+		if(!hive_choice)
+			return FALSE
+		hive = hives[hive_choice]
+
+	var/list/datum/hivebuff/buffs = list()
+	var/list/names = list()
+	var/list/radial_images = list()
+	var/major_available = FALSE
+	for(var/datum/hivebuff/buff as anything in hive.get_available_hivebuffs(admin=TRUE))
+		var/buffname = initial(buff.name)
+		names += buffname
+		buffs[buffname] = buff
+		if(!major_available)
+			if(initial(buff.tier) == HIVEBUFF_TIER_MAJOR)
+				major_available = TRUE
+
+	if(!length(buffs))
+		to_chat(src, SPAN_XENONOTICE("No boons are available!"))
+		return
+
+	var/selection
+	var/list/radial_images_tiers = list(HIVEBUFF_TIER_MINOR = image('icons/ui_icons/hivebuff_radial.dmi', "minor"), HIVEBUFF_TIER_MAJOR = image('icons/ui_icons/hivebuff_radial.dmi', "major"))
+
+	if(prefs?.no_radials_preference)
+		selection = tgui_input_list(src, "Pick a buff.", "Select Buff", names)
+	else
+		var/tier = HIVEBUFF_TIER_MINOR
+		if(major_available)
+			tier = show_radial_menu(mob, get_eye(), radial_images_tiers)
+
+		if(tier == HIVEBUFF_TIER_MAJOR)
+			for(var/filtered_buffname as anything in buffs)
+				var/datum/hivebuff/filtered_buff = buffs[filtered_buffname]
+				if(initial(filtered_buff.tier) == HIVEBUFF_TIER_MAJOR)
+					radial_images[initial(filtered_buff.name)] += image(initial(filtered_buff.hivebuff_radial_dmi), initial(filtered_buff.radial_icon))
+		else
+			for(var/filtered_buffname as anything in buffs)
+				var/datum/hivebuff/filtered_buff = buffs[filtered_buffname]
+				if(initial(filtered_buff.tier) == HIVEBUFF_TIER_MINOR)
+					radial_images[initial(filtered_buff.name)] += image(initial(filtered_buff.hivebuff_radial_dmi), initial(filtered_buff.radial_icon))
+
+		selection = show_radial_menu(mob, get_eye(), radial_images, radius = 72, tooltips = TRUE)
+
+	if(!selection)
+		return FALSE
+
+	if(!buffs[selection])
+		to_chat(src, "This selection is impossible!")
+		return FALSE
+
+	if(buffs[selection].must_select_pylon)
+		var/list/pylon_to_area_dictionary = list()
+		for(var/obj/effect/alien/resin/special/pylon/endgame/pylon as anything in hive.active_endgame_pylons)
+			pylon_to_area_dictionary[get_area_name(pylon.loc)] = pylon
+
+		var/choice = tgui_input_list(src, "Select a pylon for the buff:", "Choice", pylon_to_area_dictionary, 1 MINUTES)
+		if(!choice)
+			to_chat(src, "You must choose a pylon.")
+			return FALSE
+
+		return hive.attempt_apply_hivebuff_admin(buffs[selection], mob, pylon_to_area_dictionary[choice])
+
+	return hive.attempt_apply_hivebuff_admin(buffs[selection], mob, SAFEPICK(hive.active_endgame_pylons))
 
 /datum/action/xeno_action/onclick/manage_hive/proc/add_personal_ally()
 	var/mob/living/carbon/xenomorph/queen/user_xeno = owner
@@ -857,7 +942,8 @@
 	FOR_DVIEW_END
 
 	var/list/mobs_in_view = list()
-	FOR_DOVIEW(var/mob/living/carbon/M, 7, xeno, HIDE_INVISIBLE_OBSERVER)
+	var/datum/caste_datum/queen/queen_caste = xeno.caste
+	FOR_DOVIEW(var/mob/living/carbon/M, queen_caste.screech_range, xeno, HIDE_INVISIBLE_OBSERVER)
 		mobs_in_view += M
 	FOR_DOVIEW_END
 	for(var/mob/living/carbon/M in orange(10, xeno))
@@ -904,6 +990,11 @@
 			to_chat(target_mob, SPAN_XENOQUEEN("Вы слышите странный, чужой голос в своей голове... '[SPAN_PSYTALK(whisper)]'")) // SS220 EDIT ADDICTION
 		else
 			to_chat(target_mob, SPAN_XENOQUEEN("Вы слышите голос [xeno_player] отражающийся в вашей голове... '[SPAN_PSYTALK(whisper)]'")) // SS220 EDIT ADDICTION
+
+		var/text_color = (xeno_player.hive.color ? xeno_player.hive.color : COLOR_PURPLE)
+		var/screen_text = xeno_player.langchat_speech(whisper, list(target_mob), GLOB.all_languages, skip_language_check = TRUE)
+		animate(screen_text, color = text_color, time = 0.3 SECONDS, loop = -1)
+		animate(color = COLOR_WHITE, time = 0.3 SECONDS)
 		//BANDAMARINES ADDITION START
 		xeno_player.cast_tts(
 			listener = target_mob,
@@ -949,14 +1040,6 @@
 			to_chat(possible_target, SPAN_XENOQUEEN("Вы слышите странный, чужой голос в своей голове... '[SPAN_PSYTALK(whisper)]'"))
 		else
 			to_chat(possible_target, SPAN_XENOQUEEN("Вы слышите голос [xeno_player] отражающийся в вашей голове... '[SPAN_PSYTALK(whisper)]'")) // SS220 EDIT ADDICTION
-		//BANDAMARINES ADDITION START
-		xeno_player.cast_tts(
-			listener = possible_target,
-			message = whisper,
-			location = possible_target,
-			additional_effects = list(/datum/singleton/sound_effect/telepathy),
-		)
-		//BANDAMARINES ADDITION END
 	FOR_DVIEW_END
 	if(!length(target_list))
 		return

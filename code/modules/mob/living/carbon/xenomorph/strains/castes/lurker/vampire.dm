@@ -1,8 +1,15 @@
 /datum/xeno_strain/vampire
 	name = LURKER_VAMPIRE
-	description = "You lose all of your abilities and you forfeit a chunk of your health and damage in exchange for a large amount of armor, a little bit of movement speed, increased attack speed, and brand new abilities that make you an assassin. Rush on your opponent to disorient them and Flurry to unleash a forward cleave that can hit and slow three talls and heal you for every tall you hit. Use your special AoE Tail Jab to knock talls away, doing more damage with direct hits and even more damage and a stun if they smack into walls. Finally, execute unconscious talls with a headbite to heal your wounds."
-	flavor_description = "Show no mercy! Slaughter them all!"
+	summary = "Trade stealth and health for armor and speed. Heal by catching prey in a Flurry or executing an unconscious target with Head Bite. Knock enemies into walls with Tail Jab to stun them."
+	description = "We lose all of our abilities and we forfeit a chunk of our health and damage in exchange for a large amount of armor, slightly increased movement speed, increased attack speed, and brand new abilities that turn us into a lethal assassin. Our Rush ability disorients enemies and our Flurry ability unleashes a forward cleave that can hit and slow three talls and heal us for every tall we hit. Our special AoE Tail Jab knocks talls away, doing more damage with direct hits and scoring stuns and extra damage if they smack into walls. Finally, after we subdue our enemies, we can execute them with a headbite to heal our wounds."
+	flavor_description = "Blood for the queen! Show no mercy! Slaughter them all!"
 	icon_state_prefix = "Vampire"
+	plasma_mod = -(/datum/caste_datum/lurker::plasma_max) // no plasma
+	health_mod = -XENO_HEALTH_MOD_MED
+	speed_mod = XENO_SPEED_FASTMOD_TIER_1
+	armor_mod = XENO_ARMOR_MOD_LARGE
+	damage_mod = -XENO_DAMAGE_MOD_VERY_SMALL
+	attack_speed_mod = -2
 
 	actions_to_remove = list(
 		/datum/action/xeno_action/onclick/lurker_invisibility,
@@ -18,18 +25,10 @@
 	)
 
 /datum/xeno_strain/vampire/apply_strain(mob/living/carbon/xenomorph/lurker/lurker)
-	lurker.plasmapool_modifier = 0
-	lurker.health_modifier -= XENO_HEALTH_MOD_MED
-	lurker.speed_modifier += XENO_SPEED_FASTMOD_TIER_1
-	lurker.armor_modifier += XENO_ARMOR_MOD_LARGE
-	lurker.damage_modifier -= XENO_DAMAGE_MOD_VERY_SMALL
-	lurker.attack_speed_modifier -= 2
-
+	..() // stat modifiers
 	var/datum/mob_hud/execute_hud = GLOB.huds[MOB_HUD_EXECUTE]
 	execute_hud.add_hud_to(lurker, lurker)
 	lurker.execute_hud = TRUE
-
-	lurker.recalculate_everything()
 
 /datum/action/xeno_action/activable/pounce/rush/additional_effects(mob/living/living_target) //pounce effects
 	var/mob/living/carbon/target = living_target
@@ -82,7 +81,7 @@
 			continue
 
 		target_turfs += current_turfs
-		telegraph_atom_list += new /obj/effect/xenomorph/xeno_telegraph/red(current_turfs, 2)
+		telegraph_atom_list += new /obj/effect/xenomorph/xeno_telegraph/attack/flurry(current_turfs, 0.4 SECONDS)
 
 	for(var/turf/current_turfs in target_turfs)
 		for(var/mob/living/carbon/target in current_turfs)
@@ -104,7 +103,7 @@
 			playsound(get_turf(target), 'sound/weapons/alien_claw_flesh4.ogg', 30, TRUE)
 			if(!xeno.on_fire)
 				xeno.flick_heal_overlay(1 SECONDS, "#00B800")
-				xeno.gain_health(30)
+				xeno.gain_health(healing_per_target)
 			xeno.animation_attack_on(target)
 
 	xeno.emote("roar")
@@ -134,6 +133,7 @@
 				var/obj/structure/window/framed/target_window = current_structure
 				if(target_window.unslashable)
 					return
+				show_pierce_telegraph(get_turf(xeno), path, path.Find(path_turf))
 				playsound(get_turf(target_window),'sound/effects/glassbreak3.ogg', 30, TRUE)
 				target_window.shatter_window(TRUE)
 				xeno.visible_message(SPAN_XENOWARNING("[capitalize(xeno.declent_ru(NOMINATIVE))] бьёт хвостом по окну!"), SPAN_XENOWARNING("Мы бьём хвостом по окну!")) // SS220 EDIT ADDICTION
@@ -142,6 +142,7 @@
 			if(current_structure.density && !current_structure.throwpass)
 				to_chat(xeno, SPAN_WARNING("There's something blocking us from striking!"))
 				return
+	show_pierce_telegraph(get_turf(xeno), path, length(path))
 	// find a target in the target turf
 	if(!iscarbon(targeted_atom) || hit_target.stat == DEAD)
 		for(var/mob/living/carbon/carbonara in get_turf(targeted_atom))
@@ -152,7 +153,7 @@
 	if(iscarbon(hit_target) && !xeno.can_not_harm(hit_target) && hit_target.stat != DEAD)
 		if(targeted_atom == hit_target) //reward for a direct hit
 			to_chat(xeno, SPAN_XENOHIGHDANGER("Мы пронзаем тело [hit_target], используя хвост!")) // SS220 EDIT ADDICTION
-			hit_target.apply_armoured_damage(15, ARMOR_MELEE, BRUTE, "chest")
+			hit_target.apply_armoured_damage(direct_hit_bonus, ARMOR_MELEE, BRUTE, "chest")
 		else
 			to_chat(xeno, SPAN_XENODANGER("Мы атакуем [hit_target], используя хвост!")) // SS220 EDIT ADDICTION
 	else
@@ -236,8 +237,8 @@
 				to_chat(xeno, SPAN_WARNING("We should not harm this host! It has a sister inside."))
 				return
 
-	xeno.visible_message(SPAN_DANGER("[capitalize(xeno.declent_ru(NOMINATIVE))] агрессивно хватает [target_carbon.declent_ru(ACCUSATIVE)] за голову."), // SS220 EDIT ADDICTION
-	SPAN_XENOWARNING("Мы агрессивно хватаем [target_carbon.declent_ru(ACCUSATIVE)] за голову.")) // SS220 EDIT ADDICTION
+	xeno.visible_message(SPAN_DANGER("[capitalize(xeno.declent_ru(NOMINATIVE))] агрессивно хватает [target_carbon.declent_ru(ACCUSATIVE)] за голову and opens their mouth..."), // SS220 EDIT ADDICTION
+	SPAN_XENOWARNING("Мы агрессивно хватаем [target_carbon.declent_ru(ACCUSATIVE)] за голову and open our mouth...")) // SS220 EDIT ADDICTION
 
 	if(!do_after(xeno, 0.8 SECONDS, INTERRUPT_NO_NEEDHAND, BUSY_ICON_HOSTILE, numticks = 2)) // would be 0.75 but that doesn't really work with numticks
 		return
@@ -256,10 +257,10 @@
 	xeno.visible_message(SPAN_DANGER("[capitalize(xeno.declent_ru(NOMINATIVE))] пронзает голову [target_carbon.declent_ru(GENITIVE)] своей внутренней челюстью!")) // SS220 EDIT ADDICTION
 	xeno.flick_attack_overlay(target_carbon, "headbite")
 	xeno.animation_attack_on(target_carbon, pixel_offset = 16)
-	target_carbon.apply_armoured_damage(60, ARMOR_MELEE, BRUTE, "head", 5) //DIE
+	target_carbon.apply_armoured_damage(base_damage, ARMOR_MELEE, BRUTE, "head", 5) //DIE
 	target_carbon.death(create_cause_data("headbite execution", xeno), FALSE)
 	if(!xeno.on_fire)
-		xeno.gain_health(150)
+		xeno.gain_health(kill_healing)
 		xeno.xeno_jitter(1 SECONDS)
 		xeno.flick_heal_overlay(3 SECONDS, "#00B800")
 	xeno.emote("roar")

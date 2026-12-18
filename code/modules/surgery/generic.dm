@@ -12,8 +12,6 @@
 	required_surgery_skill = SKILL_SURGERY_NOVICE
 	steps = list(
 		/datum/surgery_step/incision,
-		/datum/surgery_step/cauterize/abort,
-		/datum/surgery_step/suture_incision/abort,
 		/datum/surgery_step/clamp_bleeders_step,
 		/datum/surgery_step/cauterize/abort,
 		/datum/surgery_step/suture_incision/abort,
@@ -30,8 +28,8 @@
 	desc = "сделать разрез"
 	tools = SURGERY_TOOLS_INCISION
 	time = 2 SECONDS
-	preop_sound = 'sound/surgery/scalpel1.ogg'
-	success_sound = 'sound/surgery/scalpel2.ogg'
+	//preop_sound is handled in surgery_step/proc/use_custom_preop_sound in surgery_steps.dm
+	//success_sound is handled uniquely in surgery_step/incision/success
 	failure_sound = 'sound/surgery/organ2.ogg'
 
 /datum/surgery_step/incision/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
@@ -62,7 +60,7 @@
 			SPAN_NOTICE("Вы завершаете делать программный разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)] that is now bleeding."), // SS220 EDIT ADDICTION
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает делать программный разрез на вашей [ru_name_affected_limb] that is now bleeding."), // SS220 EDIT ADDICTION
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает делать программный разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)] that is now bleeding.")) // SS220 EDIT ADDICTION
-
+		playsound(get_turf(target), 'sound/surgery/retractor2.ogg', vol = 40, sound_range = 1)
 		surgery.status += 6 //IMS completes all steps.
 
 		switch(target_zone) //forces application of overlays
@@ -76,13 +74,14 @@
 			SPAN_NOTICE("Вы завершаете делать лазерный разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)]."),
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает делать лазерный разрез на вашей [ru_name_affected_limb]."),
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает делать лазерный разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)]."))
-
+		playsound(get_turf(target), 'sound/surgery/laserscalpel2.ogg', vol = 40, sound_range = 1) //good laser scalpels get the true success noise.
 		surgery.status += 3 //A laser scalpel may cauterise as it cuts.
 	else
 		user.affected_message(target,
 			SPAN_NOTICE("Вы завершаете делать разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)]."), //SS220 EDIT ADDICTION
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает делать разрез на вашей [ru_name_affected_limb]."), //SS220 EDIT ADDICTION
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает делать разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)].")) //SS220 EDIT ADDICTION
+		playsound(get_turf(target), 'sound/surgery/scalpel2.ogg', vol = 40, sound_range = 1) //naughty laser scalpels get the normal scalpel sound if they fail to make bloodless incisions.
 
 		if(!(surgery.affected_limb.status & LIMB_SYNTHSKIN))
 			var/datum/effects/bleeding/external/incision_bleed = new(target, surgery.affected_limb, 10)
@@ -149,11 +148,8 @@
 	name = "Clamp Bleeders"
 	desc = "остановить кровотечение"
 	//Tools used to clamp bleeders by either clamping them shut or tying them shut. Fixovein is a substitute but also a real surgery tool.
-	tools = list(
-		/obj/item/tool/surgery/hemostat = SURGERY_TOOL_MULT_IDEAL,
-		/obj/item/tool/wirecutters = SURGERY_TOOL_MULT_SUBSTITUTE,
-		/obj/item/stack/cable_coil = SURGERY_TOOL_MULT_BAD_SUBSTITUTE,
-	)
+	tools = SURGERY_TOOLS_PINCH
+
 	///Tools used to stem bleeders by specifically tying them up. List used for specific messaging as there's two of these.
 	var/ligation_tools = list(/obj/item/stack/cable_coil)
 	time = 2 SECONDS
@@ -240,19 +236,7 @@
 	desc = "расширить разрез"
 	time = 2 SECONDS
 	//Tools used to pry open specifically incisions. Contains INCISION tools at lengthy delays, mainly so surgeons can dramatically slash open incisions with them.
-	tools = list(\
-		/obj/item/tool/surgery/retractor = SURGERY_TOOL_MULT_IDEAL,
-		/obj/item/tool/surgery/hemostat = SURGERY_TOOL_MULT_SUBOPTIMAL,
-		/obj/item/tool/crowbar = SURGERY_TOOL_MULT_SUBSTITUTE,
-		/obj/item/tool/wirecutters = SURGERY_TOOL_MULT_BAD_SUBSTITUTE,
-		/obj/item/maintenance_jack = SURGERY_TOOL_MULT_BAD_SUBSTITUTE,
-		/obj/item/tool/kitchen/utensil/fork = SURGERY_TOOL_MULT_AWFUL,
-		/obj/item/attachable/bayonet = SURGERY_TOOL_MULT_AWFUL,
-		/obj/item/tool/surgery/scalpel = SURGERY_TOOL_MULT_AWFUL,
-		/obj/item/tool/kitchen/knife = SURGERY_TOOL_MULT_AWFUL,
-		/obj/item/weapon/throwing_knife = SURGERY_TOOL_MULT_AWFUL,
-		/obj/item/shard = SURGERY_TOOL_MULT_AWFUL
-		)
+	tools = SURGERY_TOOLS_PRY
 	preop_sound = 'sound/surgery/retractor1.ogg'
 	success_sound = 'sound/surgery/retractor2.ogg'
 	failure_sound = 'sound/surgery/organ1.ogg'
@@ -356,6 +340,8 @@
 		if(target.pain.reduction_pain < surgery.pain_reduction_required) //if patient is not under the proper anesthesia
 			target.emote("pain")
 
+	if(tool.hitsound)
+		playsound(get_turf(target), tool.hitsound, 25, TRUE)
 	target.apply_damage(15, BRUTE, target_zone)
 	log_interact(user, target, "[key_name(user)] violently retracted skin in [key_name(target)]'s [surgery.affected_limb.display_name], ending [surgery].")
 	return TRUE //Failing to finish this step doesn't fail it, it just means you do it a lot more violently.
@@ -384,7 +370,7 @@
 		/obj/item/clothing/mask/cigarette,
 		/obj/item/tool/weldingtool,
 		)
-	preop_sound = 'sound/surgery/cautery1.ogg'
+	//preop_sound is handled in surgery_step/proc/use_custom_preop_sound in surgery_steps.dm
 	success_sound = 'sound/surgery/cautery2.ogg'
 	failure_sound = 'sound/items/welder.ogg'
 
@@ -470,10 +456,7 @@
 	required_surgery_skill = SKILL_SURGERY_ASSISTANT
 	steps = list(
 		/datum/surgery_step/saw_encased,
-		/datum/surgery_step/cauterize/abort, //fuck, forgot I don't have enough bone gel/rods
-		/datum/surgery_step/suture_incision/abort, //ditto
 		/datum/surgery_step/open_encased_step,
-		/datum/surgery_step/clamp_bleeders_step,
 		/datum/surgery_step/mend_encased,
 	)
 	pain_reduction_required = PAIN_REDUCTION_HEAVY
@@ -494,15 +477,16 @@
 		/obj/item/tool/kitchen/knife/butcher = SURGERY_TOOL_MULT_BAD_SUBSTITUTE,
 	)
 	time = 4 SECONDS
-	preop_sound = 'sound/surgery/saw.ogg'
+	//preop_sound is handled in surgery_step/proc/use_custom_preop_sound in surgery_steps.dm
 	success_sound = 'sound/surgery/hemostat2.ogg'
-	failure_sound = 'sound/effects/circsawfail1.ogg'
+	failure_sound = 'sound/effects/bone_break4.ogg'
 
 
 /datum/surgery_step/saw_encased/skip_step_criteria(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	var/obj/limb/affecting = target.get_limb(check_zone(user.zone_selected))
 	if(affecting.status & LIMB_BROKEN)
 		return TRUE //Don't need the saw if it's already fractured.
+
 
 /datum/surgery_step/saw_encased/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
@@ -555,7 +539,7 @@
 
 	user.animation_attack_on(target)
 	if(tool.hitsound)
-		playsound(target.loc, tool.hitsound, 25, TRUE)
+		playsound(get_turf(target), tool.hitsound, 25, TRUE)
 	target.apply_damage(20, BRUTE, target_zone)
 	log_interact(user, target, "[key_name(user)] violently cut through [key_name(target)]'s [surgery.affected_limb.encased], beginning [surgery].")
 	return TRUE
@@ -647,11 +631,10 @@
 	invasiveness = list(SURGERY_DEPTH_DEEP)
 	required_surgery_skill = SKILL_SURGERY_ASSISTANT
 	steps = list(
+		/datum/surgery_step/clamp_bleeders_step, //so you can clamp after important gut surgery or larba removal
 		/datum/surgery_step/close_encased_step,
-		/datum/surgery_step/cauterize/abort, //fuck, forgot I don't have enough bone gel/rods
-		/datum/surgery_step/suture_incision/abort, //ditto
+		/datum/surgery_step/clamp_bleeders_step, //eh, why not
 		/datum/surgery_step/open_encased_step,
-		/datum/surgery_step/clamp_bleeders_step, //oop i forgor, also cuz you can't clamp bleeders here, normally, for some reason
 		/datum/surgery_step/mend_encased,
 	)
 	pain_reduction_required = PAIN_REDUCTION_HEAVY
@@ -724,8 +707,8 @@
 	desc = "восстановить поврежденные кости"
 	tools = SURGERY_TOOLS_BONE_MEND
 	time = 3 SECONDS
-	preop_sound = 'sound/handling/clothingrustle1.ogg'
-	success_sound = 'sound/handling/bandage.ogg'
+	//preop_sound is handled in surgery_step/proc/use_custom_preop_sound in surgery_steps.dm
+	//success_sound is handled in surgery_step/proc/use_custom_success_sound in surgery_steps.dm
 	failure_sound = 'sound/surgery/organ2.ogg'
 
 //Use materials to mend bones, same as /datum/surgery_step/mend_bones
@@ -763,7 +746,6 @@
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает устанавливать металлическую пластину на [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)].")) // SS220 EDIT ADDICTION
 
 		target.custom_pain("Вы чувствуете, как что-то закручивается внутрь вашей [ru_name_affected_limb]!", 1) // SS220 EDIT ADDICTION
-		playsound(target.loc, 'sound/items/Screwdriver.ogg', 25, TRUE)
 
 	log_interact(user, target, "[key_name(user)] began mending [key_name(target)]'s [surgery.affected_limb.encased].")
 

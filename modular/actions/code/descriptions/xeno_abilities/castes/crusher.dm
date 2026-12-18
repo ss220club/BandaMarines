@@ -7,7 +7,7 @@
 		<br>ВНИМАНИЕ: рывок прерывается движением. \
 		<br><br>Попадания в ближнем бою ускоряют перезарядку на %COOLDOWN_REDUCTION% и %COOLDOWN_REDUCTION_AOE% дополнительно за каждое попадание по области."
 	replace_in_desc("%ARMOR_CRUSH%", 15) // Hardcoded
-	replace_in_desc("%DAMAGE_CRUSH%", direct_hit_damage)
+	replace_in_desc("%DAMAGE_CRUSH%", base_damage)
 	replace_in_desc("%SLOWDOWN_CRUSH%", 3.5, DESCRIPTION_REPLACEMENT_TIME) // Hardcoded
 	replace_in_desc("%KNOCKDOWN_CRUSH%", convert_effect_time(2, WEAKEN), DESCRIPTION_REPLACEMENT_TIME) // Hardcoded
 	replace_in_desc("%THROW_CRUSH%", 3, DESCRIPTION_REPLACEMENT_DISTANCE) // Hardcoded

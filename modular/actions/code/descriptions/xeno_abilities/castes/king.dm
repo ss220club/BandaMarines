@@ -2,14 +2,14 @@
 	desc = "Наносит %DAMAGE% урона всем противникам вокруг вас."
 
 /datum/action/xeno_action/onclick/rend/apply_replaces_in_desc()
-	replace_in_desc("%DAMAGE%", damage)
+	replace_in_desc("%DAMAGE%", base_damage)
 
 /datum/action/xeno_action/activable/doom
 	desc = "Замедляет (%SLOWTIME%) и дезориентирует (%DAZETIME%) всех в области видимости, а также гасит все источники освещения. Выводит реагенты из тел носителей."
 
 /datum/action/xeno_action/activable/doom/apply_replaces_in_desc()
-	replace_in_desc("%SLOWTIME%", slow_length_seconds, DESCRIPTION_REPLACEMENT_TIME)
-	replace_in_desc("%DAZETIME%", daze_length_seconds, DESCRIPTION_REPLACEMENT_TIME)
+	replace_in_desc("%SLOWTIME%", daze_duration, DESCRIPTION_REPLACEMENT_TIME)
+	replace_in_desc("%DAZETIME%", slow_duration, DESCRIPTION_REPLACEMENT_TIME)
 
 /datum/action/xeno_action/activable/destroy
 	desc = "После небольшой задержки в %DELAY%, вы упадёте на указанную местность на расстоянии %DISTANCE%, уничтожая барикады и противников на месте падения и вокруг неё."
