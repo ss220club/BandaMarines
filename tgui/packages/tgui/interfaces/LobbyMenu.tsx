@@ -488,7 +488,7 @@ const LobbyButtons = (props: {
                       onClick={() => act('late_join_survivor')}
                       icon="users"
                     >
-                    Присоединиться за Выживших
+                      Присоединиться за Выживших
                     </LobbyButton>
                   </Stack.Item>
                 )}
