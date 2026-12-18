@@ -268,34 +268,34 @@ GLOBAL_LIST_EMPTY(spawned_survivors)
 
 /datum/job/civilian/survivor/proc/tell_survivor_story(mob/living/carbon/human/H)	// SS220 EDIT TRANSLATE
 	var/list/survivor_story = list(
-								"Вы наблюдали, как личинка вырвалась из груди вашего друга, {name}. Вы пытались поймать инопланетное существо, но оно сбежало через вентиляцию.",
-								"{name} подвергся нападению инопланетянина, который оплодотворил его инопланетной формой жизни. Грудь {name} взорвалась с брызгами крови, когда какое-то существо сбежало.",
-								"Вы с ужасом наблюдали, как кислота инопланетной формы жизни попала на кожу {name}, расплавив его плоть. Вы все еще можете слышать эти крики и панику.",
-								"Маршал колонии, {name}, сделал заявление о том, что враждебные формы жизни убили многих, и что все должны прятаться или оставаться за закрытыми дверями.",
-								"Вы были там, когда инопланетные формы жизни ворвались в столовую и утащили остальных. Это было ужасное зрелище, и с тех пор вы старались избегать больших открытых пространств.",
-								"Это было ужасно, когда вы наблюдали, как вашего друга, {name}, терзают ужасные монстры. Их крики агонии преследуют вас во сне, что приводит к бессонница.",
-								"Вы изо всех сил старались спрятаться и видели, как существа путешествуют по подземным туннелям и вентиляционным шахтам. Кажется, им нравится темнота.",
-								"Когда вы проснулись, у вас было такое чувство, будто вы спали много лет. Вы не помните ничего о своей прежней жизни, кроме, может быть, своего имени. Что, черт возьми, с вами произошло?",
-								"Вы были на передовой, пытаясь сражаться с инопланетянами. Вы видели, как они вылупляли больше монстров из других людей, и вы знаете, что лучше не бороться со смертью.",
-								"Вы нашли что-то, что-то невероятное. Но ваше открытие было прервано, когда появились монстры и начали забирать людей. Черт побери, звери!",
-								"{имя} защитил вас, когда пришли инопланетяне. Вы не знаете, что с ними случилось, но это было некоторое время назад, и с тех пор вы их не видели. Может, они живы."
-								)
+		"Вы наблюдали, как личинка вырвалась из груди вашего друга, {name}. Вы пытались поймать инопланетное существо, но оно сбежало через вентиляцию.",
+		"{name} подвергся нападению инопланетянина, который оплодотворил его инопланетной формой жизни. Грудь {name} взорвалась с брызгами крови, когда какое-то существо сбежало.",
+		"Вы с ужасом наблюдали, как кислота инопланетной формы жизни попала на кожу {name}, расплавив его плоть. Вы все еще можете слышать эти крики и панику.",
+		"Маршал колонии, {name}, сделал заявление о том, что враждебные формы жизни убили многих, и что все должны прятаться или оставаться за закрытыми дверями.",
+		"Вы были там, когда инопланетные формы жизни ворвались в столовую и утащили остальных. Это было ужасное зрелище, и с тех пор вы старались избегать больших открытых пространств.",
+		"Это было ужасно, когда вы наблюдали, как вашего друга, {name}, терзают ужасные монстры. Их крики агонии преследуют вас во сне, что приводит к бессонница.",
+		"Вы изо всех сил старались спрятаться и видели, как существа путешествуют по подземным туннелям и вентиляционным шахтам. Кажется, им нравится темнота.",
+		"Когда вы проснулись, у вас было такое чувство, будто вы спали много лет. Вы не помните ничего о своей прежней жизни, кроме, может быть, своего имени. Что, черт возьми, с вами произошло?",
+		"Вы были на передовой, пытаясь сражаться с инопланетянами. Вы видели, как они вылупляли больше монстров из других людей, и вы знаете, что лучше не бороться со смертью.",
+		"Вы нашли что-то, что-то невероятное. Но ваше открытие было прервано, когда появились монстры и начали забирать людей. Черт побери, звери!",
+		"{имя} защитил вас, когда пришли инопланетяне. Вы не знаете, что с ними случилось, но это было некоторое время назад, и с тех пор вы их не видели. Может, они живы.",
+	)
 
 	/*
 	var/list/survivor_multi_story = list(
-										"You were separated from your friend, {surv}. You hope they're still alive.",
-										"You were having some drinks at the bar with {surv} and {name} when an alien crawled out of the vent and dragged {name} away. You and {surv} split up to find help.",
-										"Something spooked you when you were out with {surv} scavenging. You took off in the opposite direction from them, and you haven't seen them since.",
-										"When {name} became infected, you and {surv} argued over what to do with the afflicted. You nearly came to blows before walking away, leaving them behind.",
-										"You ran into {surv} when out looking for supplies. After a tense stand off, you agreed to stay out of each other's way. They didn't seem so bad.",
-										"A lunatic by the name of {name} was preaching doomsday to anyone who would listen. {surv} was there too, and you two shared a laugh before the creatures arrived.",
-										"Your last decent memory before everything went to hell is of {surv}. They were generally a good person to have around, and they helped you through tough times.",
-										"When {name} called for evacuation, {surv} came with you. The aliens appeared soon after and everyone scattered. You hope your friend {surv} is alright.",
-										"You remember an explosion. Then everything went dark. You can only recall {name} and {surv}, who were there. Maybe they know what really happened?",
-										"The aliens took your mutual friend, {name}. {surv} helped with the rescue. When you got to the alien hive, your friend was dead. You took different passages out.",
-										"You were playing basketball with {surv} when the creatures descended. You bolted in opposite directions, and actually managed to lose the monsters, somehow."
-										)
-										*/
+		"You were separated from your friend, {surv}. You hope they're still alive.",
+		"You were having some drinks at the bar with {surv} and {name} when an alien crawled out of the vent and dragged {name} away. You and {surv} split up to find help.",
+		"Something spooked you when you were out with {surv} scavenging. You took off in the opposite direction from them, and you haven't seen them since.",
+		"When {name} became infected, you and {surv} argued over what to do with the afflicted. You nearly came to blows before walking away, leaving them behind.",
+		"You ran into {surv} when out looking for supplies. After a tense stand off, you agreed to stay out of each other's way. They didn't seem so bad.",
+		"A lunatic by the name of {name} was preaching doomsday to anyone who would listen. {surv} was there too, and you two shared a laugh before the creatures arrived.",
+		"Your last decent memory before everything went to hell is of {surv}. They were generally a good person to have around, and they helped you through tough times.",
+		"When {name} called for evacuation, {surv} came with you. The aliens appeared soon after and everyone scattered. You hope your friend {surv} is alright.",
+		"You remember an explosion. Then everything went dark. You can only recall {name} and {surv}, who were there. Maybe they know what really happened?",
+		"The aliens took your mutual friend, {name}. {surv} helped with the rescue. When you got to the alien hive, your friend was dead. You took different passages out.",
+		"You were playing basketball with {surv} when the creatures descended. You bolted in opposite directions, and actually managed to lose the monsters, somehow.",
+	)
+	*/
 
 	var/random_name = random_name(pick(FEMALE, MALE))
 	var/temp_story = "<b>Ваша история на данный момент</b>: " + replacetext(pick(survivor_story), "{name}", "[random_name]")
