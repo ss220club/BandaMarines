@@ -1754,7 +1754,7 @@ GLOBAL_VAR_INIT(youngblood_timer_yautja, 0)
 	// SS220 EDIT START
 	accessory_icons = list(
 		WEAR_BODY = 'icons/mob/humans/onmob/hunter/pred_gear.dmi',
-		WEAR_JACKET = 'icons/mob/humans/onmob/hunter/pred_gear.dmi'
+		WEAR_JACKET = 'icons/mob/humans/onmob/hunter/pred_gear.dmi',
 		)
 	// SS220 EDIT END
 	icon_state = null
