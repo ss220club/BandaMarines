@@ -73,7 +73,7 @@
 		bound_xeno.explosivearmor_modifier += 1.5 * XENO_EXPOSIVEARMOR_MOD_VERY_LARGE
 		bound_xeno.recalculate_armor()
 		new_shield.explosive_armor_amount = 1.5 * XENO_EXPOSIVEARMOR_MOD_VERY_LARGE
-		to_chat(praetorian, SPAN_XENOHIGHDANGER("Мы чувствуем, как наша защитная оболочка восстанавливается! Она блокирует один удар!"))
+		to_chat(bound_xeno, SPAN_XENOHIGHDANGER("Мы чувствуем, как наша защитная оболочка восстанавливается! Она блокирует один удар!"))
 
 	ADD_TRAIT(bound_xeno, TRAIT_ABILITY_CLEAVE_BUFFED, TRAIT_SOURCE_ABILITY("cleave_buffed"))
 
