@@ -31,11 +31,6 @@
 	 */
 	var/near_lz_protection_delay = 8 MINUTES
 
-
-/* Pre-pre-startup */
-/datum/game_mode/colonialmarines/can_start(bypass_checks = FALSE)
-	return TRUE
-
 /datum/game_mode/colonialmarines/announce()
 	to_chat_spaced(world, type = MESSAGE_TYPE_SYSTEM, html = SPAN_ROUNDHEADER("The current map is - [SSmapping.configs[GROUND_MAP].map_name]!"))
 
@@ -63,16 +58,17 @@
 	time_to_dispel = 10 SECONDS
 
 /obj/effect/landmark/lv624/fog_blocker/Initialize(mapload, ...)
-	. = ..()
-
+	..()
 	return INITIALIZE_HINT_ROUNDSTART
 
 /obj/effect/landmark/lv624/fog_blocker/LateInitialize()
 	if(!(SSticker.mode.flags_round_type & MODE_FOG_ACTIVATED) || !SSmapping.configs[GROUND_MAP].environment_traits[ZTRAIT_FOG])
+		qdel(src)
 		return
 
 	new /obj/structure/blocker/fog(loc, time_to_dispel)
 	qdel(src)
+
 
 /obj/effect/landmark/lv624/door_blocker
 	name = "door blocker"
@@ -81,12 +77,12 @@
 	var/time_to_dispel = 85 SECONDS
 
 /obj/effect/landmark/lv624/door_blocker/Initialize(mapload, ...)
-	. = ..()
-
+	..()
 	return INITIALIZE_HINT_ROUNDSTART
 
 /obj/effect/landmark/lv624/door_blocker/LateInitialize()
 	if(!(SSticker.mode.flags_round_type & MODE_FOG_ACTIVATED) || !SSmapping.configs[GROUND_MAP].environment_traits[ZTRAIT_FOG])
+		qdel(src)
 		return
 
 	new /obj/structure/blocker/door(loc, time_to_dispel)
@@ -95,9 +91,26 @@
 /obj/effect/landmark/lv624/door_blocker/xeno
 	time_to_dispel = 180 SECONDS
 
+
 /obj/effect/landmark/lv624/xeno_tunnel
 	name = "xeno tunnel"
 	icon_state = "xeno_tunnel"
+
+/turf/closed/foggy_ocean_blocker
+	name = "ocean"
+	icon = 'icons/turf/floors/desert_water.dmi'
+	icon_state = "deep"
+	opacity = FALSE
+	plane = FLOOR_PLANE
+	var/obj/structure/blocker/fog/my_fog
+
+/turf/closed/foggy_ocean_blocker/Initialize(mapload)
+	. = ..()
+	my_fog = new(src, INFINITY)
+
+/turf/closed/foggy_ocean_blocker/Destroy(force)
+	. = ..()
+	QDEL_NULL(my_fog)
 
 /obj/effect/landmark/lv624/xeno_tunnel/Initialize(mapload, ...)
 	. = ..()
@@ -131,6 +144,15 @@
 		flags_round_type |= MODE_FOG_ACTIVATED
 
 	..()
+
+	//lets normal hive evo and use hivestatus without queen until one evolves
+	var/datum/hive_status/main_hive = GLOB.hive_datum[XENO_HIVE_NORMAL]
+	main_hive.allow_no_queen_actions = TRUE
+	main_hive.allow_no_queen_evo = TRUE
+
+	// Always allow live tacmap use while queen has not yet spawned
+	main_hive.tacmap_requires_queen = FALSE
+	main_hive.tacmap_live_requires_queen_ovi = FALSE
 
 	var/obj/structure/tunnel/T
 	var/i = 0
@@ -303,7 +325,7 @@
 	clear_proximity_resin()
 
 	var/list/announcement_mobs = list()
-	for(var/area/area in marine_dropship.shuttle_areas)
+	for(var/area/area as anything in marine_dropship.shuttle_areas)
 		for(var/mob/mob in area)
 			shake_camera(mob, steps = 3, strength = 1)
 			announcement_mobs += mob
@@ -328,7 +350,6 @@
 		if(islist(area_lz))
 			if(!(active_lz.linked_lz in area_lz))
 				continue
-
 		else if(area_lz != active_lz.linked_lz)
 			continue
 
@@ -383,7 +404,7 @@
 	if(SSmapping.configs[GROUND_MAP].announce_text)
 		var/rendered_announce_text = replacetext(SSmapping.configs[GROUND_MAP].announce_text, "###SHIPNAME###", MAIN_SHIP_NAME)
 		marine_announcement(rendered_announce_text, "[MAIN_SHIP_NAME]")
-		lore_announcement()
+	lore_announcement()
 
 /datum/game_mode/proc/ares_command_check(mob/living/carbon/human/commander = null, force = FALSE)
 	/// Job of the person being auto-promoted.
@@ -483,7 +504,7 @@
 		new_order.approvedby = MAIN_AI_SYSTEM
 		GLOB.supply_controller.shoppinglist += new_order
 		for(var/obj/structure/machinery/medical_pod/autodoc/target in GLOB.machines)
-			if(is_mainship_level(target.z))
+			if(is_mainship_level(target.z) || istype(get_area(target), /area/forward_base))
 				target.skilllock = SKILL_SURGERY_DEFAULT // lowers skill-lock to 0
 		ai_silent_announcement("ВНИМАНИЕ: Цикл выхода из криокапсул для МЕДИЦИНСКОГО ПЕРСОНАЛА ЗАДЕРЖИВАЕТСЯ. Выпускаются диски аварийной перезаписи систем «АВТОДОК».", ".G")
 		return log_admin("No Shipside Doctor found = Autodoc Upgrade Supplies ordered and AutoDoc skill locks released.")
@@ -515,10 +536,10 @@
 			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(marine_announcement), "«Алмаер»! Жуки прорвались во внутренний периметр! Гражданские берут в руки оружие для защиты, но они не обучены.\n\nНас уничтожают, нам нужна огневая поддержка прямо сейчас! Сейчас же, чёрт возьми!", "Эвакуационное подразделение Тирарго, штаб первого воздушно-кавалерийского", 'sound/AI/commandreport.ogg'), 120 MINUTES) //SS220 EDIT
 			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(marine_announcement), "##&@* все мертвы! Тирарго пал! Т&^@%###--- штаб командования вот-вот, %$#* нам нужн--------------------", "Эвакуационное подразделение Тирарго, штаб первого воздушно-кавалерийского", 'sound/AI/commandreport.ogg'), 140 MINUTES) //SS220 EDIT
 		if(MAP_WHITE_ANTRE_RESEARCH_FACILITY)
-			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(venir_announcement), "Внимание всему персоналу «Белого грота»! В северном квадранте уже идут испытания улья серии K. Сейчас мы начинаем вторичные испытания прайм-улья в восточном секторе.\n\nПерсонал восточного сектора, будьте готовы принять грудоломов прайм-улья в свою зону содержания.\n\nКроме того, напоминаем всему персоналу, что подразделение «Лазурь-15» из ЧВК «Белая гвардия» и отряд морской пехоты США находятся в пути для оказания помощи в испытаниях и доставки важного груза. Конец связи.", "Объявление управляющего центра «Белый грот»", 'sound/AI/commandreport.ogg'), 5 SECONDS) //SS220 EDIT
-			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(venir_announcement), "Внимание! На объекте произошел масштабный инцидент с нарушением условий содержания! Инициализирована полная изоляция объекта.", "Объявление управляющего центра «Белый грот»", 'sound/ambience/containment_breach1.ogg'), 30 SECONDS) //SS220 EDIT
-			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(venir_announcement), "Внимание! Мы полагаем, что «Лазурь-15» выманила основную часть K-серии за пределы объекта, но у нас происходят масштабные перебои в электроснабжении - зона содержания прайм-улья находится под угрозой. Весь выживший персонал, пригото#^@!&*------", "Объявление управляющего центра «Белый грот»", 'sound/AI/commandreport.ogg'), 65 SECONDS) //SS220 EDIT
-			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(venir_announcement), "Нарушение в работе разделяющего заслона сектора прайм-улья неминуема.", "Автоматическая система объявлений комплекса", 'sound/AI/commandreport.ogg'), 165 SECONDS) //SS220 EDIT
+			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(survivor_announcement), "Внимание всему персоналу «Белого грота»! В северном квадранте уже идут испытания улья серии K. Сейчас мы начинаем вторичные испытания прайм-улья в восточном секторе.\n\nПерсонал восточного сектора, будьте готовы принять грудоломов прайм-улья в свою зону содержания.\n\nКроме того, напоминаем всему персоналу, что подразделение «Лазурь-15» из ЧВК «Белая гвардия» и отряд морской пехоты США находятся в пути для оказания помощи в испытаниях и доставки важного груза. Конец связи.", "Объявление управляющего центра «Белый грот»", 'sound/AI/commandreport.ogg'), 5 SECONDS) //SS220 EDIT
+			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(survivor_announcement), "Внимание! На объекте произошел масштабный инцидент с нарушением условий содержания! Инициализирована полная изоляция объекта.", "Объявление управляющего центра «Белый грот»", 'sound/ambience/containment_breach1.ogg'), 30 SECONDS) //SS220 EDIT
+			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(survivor_announcement), "Внимание! Мы полагаем, что «Лазурь-15» выманила основную часть K-серии за пределы объекта, но у нас происходят масштабные перебои в электроснабжении - зона содержания прайм-улья находится под угрозой. Весь выживший персонал, пригото#^@!&*------", "Объявление управляющего центра «Белый грот»", 'sound/AI/commandreport.ogg'), 65 SECONDS) //SS220 EDIT
+			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(survivor_announcement), "Нарушение в работе разделяющего заслона сектора прайм-улья неминуема.", "Автоматическая система объявлений комплекса", 'sound/AI/commandreport.ogg'), 165 SECONDS) //SS220 EDIT
 			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(marine_announcement), "«Алмаер», это командир взвода «Лазурь-15». Мы только что получили сигнал бедствия из «Белого грота». Похоже, происходит масштабное нарушение условий содержания, оттуда массово вырываются какие-то желтоватые ксеноморфы. Персонал объекта несёт огромные потери, и мы находимся в невыгодной оборонительной позиции. Мы попытаемся выманить эти цели с объекта на открытую местность к северу.\n\nКак только мы переместимся к северу от объекта, связь прервётся. Моя рекомендация — отправиться в «Белый грот» и попытаться спасти оставшихся учёных и захватить то, за чем нас послали. Может быть, заодно спасёте и Кадинского, если его ещё не прибили к стене.\n\nСвои позиции мы удержим. «Лазурь-15». Конец связи.", "Командир взвода «Лазурь-15»", 'sound/AI/commandreport.ogg'), 4 MINUTES) //SS220 EDIT
 			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(xeno_lore_announcement), "Что-то происходит... Будьте начеку.", "everything", QUEEN_MOTHER_ANNOUNCE, 'sound/ambience/containment_breach1.ogg'), 30 SECONDS) //SS220 EDIT
 			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(xeno_announcement), "Ещё один враждебный улей пытается вырваться из этой металлической клетки, приготовьтесь, ведь скоро и у вас может появиться шанс на побег.", "everything", QUEEN_MOTHER_ANNOUNCE), 1.5 MINUTES) //SS220 EDIT
@@ -592,6 +613,8 @@
 				hive.evolution_without_ovipositor = FALSE
 				if(hive.living_xeno_queen && !hive.living_xeno_queen.ovipositor)
 					to_chat(hive.living_xeno_queen, SPAN_XENODANGER("Пора успокоиться и позволить вашим детям расти."))
+				if(hivenumber == XENO_HIVE_NORMAL && !hive.living_xeno_queen) //let normal hive gain evo if still no queen. This will reset when queen evolves
+					hive.evolution_without_ovipositor = TRUE
 			evolution_ovipositor_threshold = TRUE
 			msg_admin_niche("Xenomorphs now require the queen's ovipositor for evolution progress.")
 
@@ -688,6 +711,8 @@
 	if(SShijack?.sd_detonated)
 		round_finished = MODE_INFESTATION_DRAW_DEATH // Self destruction.
 		return
+	if(SShijack.withdrawal_end_time)
+		return
 	if(SShijack?.hijack_status == HIJACK_OBJECTIVES_GROUND_CRASH && !MODE_HAS_MODIFIER(/datum/gamemode_modifier/continue_on_ground_crash))
 		if(SShijack.crashed)
 			round_finished = MODE_INFESTATION_X_MAJOR // Ship crashed into ground and modifier doesn't disable this
@@ -725,9 +750,15 @@
 		hive = GLOB.hive_datum[cur_number]
 		if(hive.need_round_end_check && !hive.can_delay_round_end())
 			continue
-		if(hive.living_xeno_queen && !should_block_game_interaction(hive.living_xeno_queen.loc))
+		if(hive.living_xeno_queen)
 			var/turf/queen_turf = get_turf(hive.living_xeno_queen)
-			if(queen_turf?.z in z_levels)
+			var/in_z_levels = (queen_turf?.z in z_levels) && !should_block_game_interaction(queen_turf)
+			if(!in_z_levels && queen_turf && SSinterior.in_interior(queen_turf))
+				var/datum/interior/current_interior = SSinterior.get_interior_by_coords(queen_turf.x, queen_turf.y, queen_turf.z)
+				if(current_interior?.exterior?.loc)
+					queen_turf = current_interior.exterior.loc
+					in_z_levels = (queen_turf.z in z_levels) && !should_block_game_interaction(queen_turf)
+			if(in_z_levels)
 				//Some Queen is alive, we shouldn't end the game yet
 				.[2]++
 	return .
@@ -736,8 +767,8 @@
 	if(!(flags_round_type & MODE_INFESTATION))
 		return
 
-	if(is_in_endgame)
-		return // Don't handle hive collapse for hijack
+	if(is_in_endgame || SShijack.withdrawal_end_time)
+		return
 
 	var/datum/hive_status/hive = GLOB.hive_datum[hivenumber]
 	if(hive.need_round_end_check && !hive.can_delay_round_end())
@@ -839,6 +870,8 @@
 					break
 			else
 				musical_track = pick('sound/theme/neutral_melancholy1.ogg')
+			if(!is_in_endgame)
+				musical_track = 'sound/theme/neutral_hopeful2.ogg'
 			if(GLOB.round_statistics && GLOB.round_statistics.current_map)
 				GLOB.round_statistics.current_map.total_xeno_victories++
 		if(MODE_INFESTATION_M_MINOR)
@@ -1050,6 +1083,19 @@
 	for(var/datum/http_request/request in requests)
 		addtimer(CALLBACK(request, TYPE_PROC_REF(/datum/http_request, begin_async)), (2 * incrementer) SECONDS)
 		incrementer++
+
+/datum/game_mode/colonialmarines/on_queen_spawn(hivenumber)
+	if(hivenumber != XENO_HIVE_NORMAL)
+		return
+	var/datum/hive_status/hive = GLOB.hive_datum[hivenumber]
+	hive.allow_no_queen_actions = FALSE
+	hive.allow_no_queen_evo = FALSE
+	if(ROUND_TIME >= round_time_evolution_ovipositor) //make sure you can still get evo without ovi roundstart
+		hive.evolution_without_ovipositor = FALSE
+
+	// Set tacmap use to normal now
+	hive.tacmap_requires_queen = initial(hive.tacmap_requires_queen)
+	hive.tacmap_live_requires_queen_ovi = initial(hive.tacmap_live_requires_queen_ovi)
 
 #undef MONKEYS_TO_TOTAL_RATIO
 #undef PODLOCKS_OPEN_WAIT

@@ -9,7 +9,7 @@
 	desc = "Войти в невидимость на %INV_DURATION% Будучи в невидимости, вас будет крайне сложно заметить, и вы будете передвигаться быстрее."
 
 /datum/action/xeno_action/onclick/lurker_invisibility/apply_replaces_in_desc()
-	replace_in_desc("%INV_DURATION%", duration / 10, DESCRIPTION_REPLACEMENT_TIME)
+	replace_in_desc("%INV_DURATION%", invis_duration, DESCRIPTION_REPLACEMENT_TIME)
 
 /datum/action/xeno_action/onclick/lurker_assassinate
 	desc = "Увеличивает урон от вашего следующего удара на %BUFF_DAMAGE%%. Этот удар также значительно замедлит цель (%SLOW_DURATION%). Активация сбрасывает перезарядку между ударами."

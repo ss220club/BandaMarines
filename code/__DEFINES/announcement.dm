@@ -2,6 +2,7 @@
 #define UPP_COMMAND_ANNOUNCE "Оповещение командования UPP"
 #define CLF_COMMAND_ANNOUNCE "Оповещение командования CLF"
 #define PMC_COMMAND_ANNOUNCE "Оповещение командования PMC"
+#define COLONY_ANNOUNCE "Colony Announcement"
 #define VENIR_ANNOUNCE "White Antre Central Announcement"
 #define CLF_ANNOUNCE "CLF Camp Coordinator Announcement"
 #define QUEEN_ANNOUNCE "Слова Королевы звучат у вас в голове..."

@@ -2,8 +2,8 @@
 	desc = "Кинуть цель вперёд от вас (%FLING_DISTANCE%). Оглушает цель (%FLING_STUN%). Замедляет цель (%FLING_SLOWDOWN%)."
 
 /datum/action/xeno_action/activable/fling/apply_replaces_in_desc()
-	replace_in_desc("%FLING_STUN%", convert_effect_time(stun_power, STUN), DESCRIPTION_REPLACEMENT_TIME)
-	replace_in_desc("%FLING_SLOWDOWN%", convert_effect_time(slowdown, SLOW), DESCRIPTION_REPLACEMENT_TIME)
+	replace_in_desc("%FLING_STUN%", convert_effect_time(stun_duration, STUN), DESCRIPTION_REPLACEMENT_TIME)
+	replace_in_desc("%FLING_SLOWDOWN%", convert_effect_time(slow_duration, SLOW), DESCRIPTION_REPLACEMENT_TIME)
 	replace_in_desc("%FLING_DISTANCE%", fling_distance, DESCRIPTION_REPLACEMENT_DISTANCE)
 
 /datum/action/xeno_action/activable/lunge
