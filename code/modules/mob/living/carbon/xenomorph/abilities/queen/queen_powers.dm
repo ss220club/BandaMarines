@@ -66,8 +66,8 @@
 	var/mob/living/carbon/xenomorph/new_xeno = target_xeno.transmute(newcaste)
 
 	if(new_xeno)
-		message_admins("[key_name_admin(user_xeno)] has deevolved [key_name_admin(target_xeno)]. Reason: [reason]")
-		log_admin("[key_name_admin(user_xeno)] has deevolved [key_name_admin(target_xeno)]. Reason: [reason]")
+		message_admins("[key_name_admin(user_xeno)] has de-evolved [key_name_admin(target_xeno)]. Reason: [reason]")
+		log_admin("[key_name_admin(user_xeno)] has de-evolved [key_name_admin(target_xeno)]. Reason: [reason]")
 
 		if(user_xeno.hive.living_xeno_queen && user_xeno.hive.living_xeno_queen.observed_xeno == target_xeno)
 			user_xeno.hive.living_xeno_queen.overwatch(new_xeno)
@@ -143,7 +143,7 @@
 
 	xeno.visible_message(SPAN_XENOWARNING("[capitalize(xeno.declent_ru(NOMINATIVE))] начинает создавать яйцеклад..."), // SS220 EDIT ADDICTION
 	SPAN_XENOWARNING("Вы начинаете создавать яйцеклад... (это займёт 20 секунд, не двигайтесь)"))
-	if(!do_after(xeno, 200, INTERRUPT_NO_NEEDHAND, BUSY_ICON_FRIENDLY, numticks = 20) && xeno.check_plasma(plasma_cost))
+	if(!do_after(xeno, xeno.ovi_timer, INTERRUPT_NO_NEEDHAND, BUSY_ICON_FRIENDLY, numticks = 20) && xeno.check_plasma(plasma_cost))
 		return
 	if(!xeno.check_state())
 		return
@@ -329,7 +329,7 @@
 	var/static/list/options = list(
 		"Psychic Radiance (100)" = icon(/datum/action/xeno_action::icon_file, "psychic_radiance"),
 		"Psychic Whisper (0)" = icon(/datum/action/xeno_action::icon_file, "psychic_whisper"),
-		"Give Order (100)" = icon(/datum/action/xeno_action::icon_file, "queen_order")
+		"Give Order (100)" = icon(/datum/action/xeno_action::icon_file, "queen_order"),
 	)
 
 	var/choice
@@ -543,7 +543,7 @@
 
 		var/choice = tgui_input_list(src, "Select a pylon for the buff:", "Choice", pylon_to_area_dictionary, 1 MINUTES)
 		if(!choice)
-			to_chat(src, "You must choose a pylon.")
+			to_chat(src, "We must choose a pylon.")
 			return FALSE
 
 		return hive.attempt_apply_hivebuff_admin(buffs[selection], mob, pylon_to_area_dictionary[choice])

@@ -51,7 +51,7 @@
 
 	log_interact(user, target, "[key_name(user)] began making an incision in [key_name(target)]'s [surgery.affected_limb.display_name].")
 
-/datum/surgery_step/incision/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/incision/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/obj/item/tool/surgery/scalpel/laser/las_scalpel = tool
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.display_name, PREPOSITIONAL, surgery.affected_limb.display_name) // SS220 EDIT ADDICTION
 
@@ -62,12 +62,7 @@
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает делать программный разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)] that is now bleeding.")) // SS220 EDIT ADDICTION
 		playsound(get_turf(target), 'sound/surgery/retractor2.ogg', vol = 40, sound_range = 1)
 		surgery.status += 6 //IMS completes all steps.
-
-		switch(target_zone) //forces application of overlays
-			if("chest")
-				target.overlays += image('icons/mob/humans/dam_human.dmi', "chest_surgery_closed")
-			if("head")
-				target.overlays += image('icons/mob/humans/dam_human.dmi', "skull_surgery_closed")
+		surgery.affected_limb.surgery_status |= (INCISION_WIDENED | INCISION_CLAMPED)
 
 	else if(tool_type == /obj/item/tool/surgery/scalpel/laser && prob(las_scalpel.bloodlessprob))
 		user.affected_message(target,
@@ -76,6 +71,7 @@
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает делать лазерный разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)]."))
 		playsound(get_turf(target), 'sound/surgery/laserscalpel2.ogg', vol = 40, sound_range = 1) //good laser scalpels get the true success noise.
 		surgery.status += 3 //A laser scalpel may cauterise as it cuts.
+		surgery.affected_limb.surgery_status |= (INCISION_MADE | INCISION_CLAMPED)
 	else
 		user.affected_message(target,
 			SPAN_NOTICE("Вы завершаете делать разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)]."), //SS220 EDIT ADDICTION
@@ -87,9 +83,13 @@
 			var/datum/effects/bleeding/external/incision_bleed = new(target, surgery.affected_limb, 10)
 			incision_bleed.duration = 10 MINUTES //A weak bleed, but it doesn't stop on its own.
 			surgery.affected_limb.bleeding_effects_list += incision_bleed
+			surgery.affected_limb.surgery_status |= (INCISION_MADE | INCISION_BLEEDING)
 		else
 			surgery.status += 3 // synth skin doesn't cause bleeders
+			surgery.affected_limb.surgery_status |= (INCISION_MADE | INCISION_CLAMPED)
 
+	surgery.affected_limb.incision_int_bleeding_flag_check()
+	target.update_surgery_overlays()
 	target.incision_depths[target_zone] = SURGERY_DEPTH_SHALLOW //Descriptionwise this is done by the retractor, but putting it here means people can examine to see if an unfinished surgery has been done.
 	user.add_blood(target.get_blood_color(), BLOOD_HANDS)
 	log_interact(user, target, "[key_name(user)] made an incision in [key_name(target)]'s [surgery.affected_limb.display_name], beginning [surgery].")
@@ -141,7 +141,6 @@
 	for(var/datum/effects/bleeding/external/bleeding in patient_limb.bleeding_effects_list)
 		return TRUE
 	return FALSE
-
 //------------------------------------
 
 /datum/surgery_step/clamp_bleeders_step
@@ -176,7 +175,7 @@
 	target.custom_pain("Вы чувствуете, как что-то пульсирует под вашей [ru_name_affected_limb]!", 1) // SS220 EDIT ADDICTION
 	log_interact(user, target, "[key_name(user)] began clamping bleeders in [key_name(target)]'s [surgery.affected_limb.display_name], possibly beginning [surgery].")
 
-/datum/surgery_step/clamp_bleeders_step/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/clamp_bleeders_step/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.display_name, PREPOSITIONAL, surgery.affected_limb.display_name) // SS220 EDIT ADDICTION
 	if(tool_type in ligation_tools)
 		user.affected_message(target,
@@ -189,6 +188,9 @@
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает зажимать кровеносные сосуды на вашей [ru_name_affected_limb]."), // SS220 EDIT ADDICTION
 			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает зажимать кровеносные сосуды на [ru_name_affected_limb] [target.declent_ru(GENITIVE)].")) // SS220 EDIT ADDICTION
 
+	surgery.affected_limb.surgery_status |= INCISION_CLAMPED
+	surgery.affected_limb.surgery_status &= ~INCISION_BLEEDING
+	target.update_surgery_overlays()
 	log_interact(user, target, "[key_name(user)] clamped bleeders in [key_name(target)]'s [surgery.affected_limb.display_name], possibly ending [surgery].")
 
 	var/surface_modifier = target.buckled?.surgery_duration_multiplier
@@ -197,6 +199,7 @@
 		for(var/obj/surface in get_turf(target))
 			if(surface_modifier > surface.surgery_duration_multiplier)
 				surface_modifier = surface.surgery_duration_multiplier
+
 
 	if(surface_modifier == SURGERY_SURFACE_MULT_IDEAL)
 		surgery.affected_limb.remove_all_bleeding(TRUE, FALSE)
@@ -208,11 +211,11 @@
 		to_chat(user, SPAN_WARNING("Остановка кровотечения займёт больше времени."))
 
 
-/datum/surgery_step/clamp_bleeders_step/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/clamp_bleeders_step/failure(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	user.affected_message(target,
-		SPAN_WARNING("Your hand slips and tears several blood vessels in [target]'s [surgery.affected_limb.display_name], causing internal bleeding! Blood gushes everywhere!"),
-		SPAN_WARNING("[user]'s hand slips and tears several blood vessels in your [surgery.affected_limb.display_name], causing internal bleeding! Blood gushes everywhere!"),
-		SPAN_WARNING("[user]'s hand slips and tears several blood vessels in [target]'s [surgery.affected_limb.display_name], causing internal bleeding! Blood gushes everywhere!"))
+		SPAN_WARNING("Your hand slips and tears several blood vessels in [target]'s [surgery.affected_limb.display_name], causing internal bleeding! Blood gushes all over and fills the surgical site!"),
+		SPAN_WARNING("[user]'s hand slips and tears several blood vessels in your [surgery.affected_limb.display_name], causing internal bleeding! Blood gushes all over and fills the surgical site!"),
+		SPAN_WARNING("[user]'s hand slips and tears several blood vessels in [target]'s [surgery.affected_limb.display_name], causing internal bleeding! Blood gushes all over and fills the surgical site!"))
 
 	target.custom_pain("You feel something rip in your [surgery.affected_limb.display_name]!", 1)
 	if(target.stat == CONSCIOUS)
@@ -226,6 +229,8 @@
 	surgery.affected_limb.add_bleeding(int_bleeding, TRUE)
 	surgery.affected_limb.wounds += int_bleeding
 	target.apply_damage(4, BRUTE, target_zone)
+	surgery.affected_limb.incision_int_bleeding_flag_check()
+	target.update_surgery_overlays()
 	log_interact(user, target, "[key_name(user)] failed to clamp bleeders in [key_name(target)]'s [surgery.affected_limb.display_name], possibly ending [surgery].")
 	return FALSE
 
@@ -257,7 +262,7 @@
 	target.custom_pain("Вы чувствуете, как растягивается и натягивается кожа на вашей [ru_name_affected_limb]!", 1) // SS220 EDIT ADDICTION
 	log_interact(user, target, "[key_name(user)] began retracting skin in [key_name(target)]'s [surgery.affected_limb.display_name].")
 
-/datum/surgery_step/retract_skin/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/retract_skin/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	// SS220 START EDIT ADDICTION
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.display_name, PREPOSITIONAL, surgery.affected_limb.display_name)
 	var/h_his = target.ru_p_them()
@@ -272,31 +277,36 @@
 
 	switch(target_zone)
 		if("chest")
-			target.overlays += image('icons/mob/humans/dam_human.dmi', "chest_surgery_closed")
 			user.affected_message(target,
 				SPAN_NOTICE("Вы оттягиваете кожу и ткани вокруг разреза на груди [target.declent_ru(GENITIVE)], обнажая [h_his] грудную клетку."), // SS220 EDIT ADDICTION
 				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] оттягивает кожу и ткани вокруг разреза на вашей груди, обнажая грудную клетку."), // SS220 EDIT ADDICTION
 				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] оттягивает кожу и ткани вокруг разреза на груди [target.declent_ru(GENITIVE)], обнажая [h_his] грудную клетку.")) // SS220 EDIT ADDICTION
+			surgery.affected_limb.surgery_status |= INCISION_BONE_CLOSED
 		if("head")
 			user.affected_message(target,
 				SPAN_NOTICE("Вы оттягиваете кожу и ткани вокруг разреза на голове [target.declent_ru(GENITIVE)], обнажая [h_his] череп."), // SS220 EDIT ADDICTION
 				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] оттягивает кожу и ткани вокруг разреза на вашей голове, обнажая череп."), // SS220 EDIT ADDICTION
 				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] оттягивает кожу и ткани вокруг разреза на голове [target.declent_ru(GENITIVE)], обнажая [h_his] череп.")) // SS220 EDIT ADDICTION
-			target.overlays += image('icons/mob/humans/dam_human.dmi', "skull_surgery_closed")
+			surgery.affected_limb.surgery_status |= INCISION_BONE_CLOSED
+
 		if("groin")
 			user.affected_message(target,
 				SPAN_NOTICE("Вы оттягиваете кожу и ткани вокруг разреза на нижней части живота [target.declent_ru(GENITIVE)], обнажая [h_his] внутренние органы."), // SS220 EDIT ADDICTION
 				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] оттягивает кожу и ткани вокруг разреза на нижней части вашего живота, обнажая внутренние органы."), // SS220 EDIT ADDICTION
 				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] оттягивает кожу и ткани вокруг разреза на нижней части живота [target.declent_ru(GENITIVE)], обнажая [h_his] внутренние органы.")) // SS220 EDIT ADDICTION
+			surgery.affected_limb.surgery_status |= INCISION_PELVIS_HIDDEN
 		else
 			user.affected_message(target,
-				SPAN_NOTICE("Вы оттягиваете кожу и ткани вокруг разреза на [ru_name_affected_limb] [target.declent_ru(GENITIVE)]."), // SS220 EDIT ADDICTION
-				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] оттягивает кожу и ткани вокруг разреза на вашей [ru_name_affected_limb]."), // SS220 EDIT ADDICTION
-				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] оттягивает кожу и ткани вокруг разреза на [ru_name_affected_limb] [target.declent_ru(GENITIVE)].")) // SS220 EDIT ADDICTION
+				SPAN_NOTICE("Вы оттягиваете кожу и ткани вокруг разреза на [ru_name_affected_limb] [target.declent_ru(GENITIVE)], exposing [h_his] bones and blood vessels."), // SS220 EDIT ADDICTION
+				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] оттягивает кожу и ткани вокруг разреза на вашей [ru_name_affected_limb], exposing your bones and blood vessels."), // SS220 EDIT ADDICTION
+				SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] оттягивает кожу и ткани вокруг разреза на [ru_name_affected_limb] [target.declent_ru(GENITIVE)], exposing [h_his] bones and blood vessels.")) // SS220 EDIT ADDICTION
 
+	surgery.affected_limb.surgery_status |= INCISION_WIDENED
+	surgery.affected_limb.surgery_status &= ~INCISION_MADE
+	target.update_surgery_overlays()
 	log_interact(user, target, "[key_name(user)] retracted skin in [key_name(target)]'s [surgery.affected_limb.display_name], ending [surgery].")
 
-/datum/surgery_step/retract_skin/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/retract_skin/failure(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	// SS220 START EDIT ADDICTION
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.display_name, PREPOSITIONAL, surgery.affected_limb.display_name) // SS220 EDIT ADDICTION
 	var/h_his = target.ru_p_them()
@@ -311,25 +321,25 @@
 
 	switch(target_zone)
 		if("head")
-			target.overlays += image('icons/mob/humans/dam_human.dmi', "skull_surgery_closed")
 			user.affected_message(target,
 				SPAN_WARNING("Вы разрываете кожу и ткани вокруг разреза на голове [target.declent_ru(GENITIVE)], обнажая [h_his] череп!"), // SS220 EDIT ADDICTION
 				SPAN_WARNING("[capitalize(user.declent_ru(NOMINATIVE))] разрывает кожу и ткани вокруг разреза на вашей голове, обнажая череп!"), // SS220 EDIT ADDICTION
 				SPAN_WARNING("[capitalize(user.declent_ru(NOMINATIVE))] разрывает кожу и ткани вокруг разреза на голове [target.declent_ru(GENITIVE)], обнажая [h_his] череп!")) // SS220 EDIT ADDICTION
+			surgery.affected_limb.surgery_status |= INCISION_BONE_CLOSED
 
 		if("groin")
 			user.affected_message(target,
 				SPAN_WARNING("Вы разрываете кожу и ткани вокруг разреза на нижней части живота [target.declent_ru(GENITIVE)], обнажая [h_his] внутренние органы!"), // SS220 EDIT ADDICTION
 				SPAN_WARNING("[capitalize(user.declent_ru(NOMINATIVE))] разрывает кожу и ткани вокруг разреза на нижней части вашего живота, обнажая внутренние органы!"), // SS220 EDIT ADDICTION
 				SPAN_WARNING("[capitalize(user.declent_ru(NOMINATIVE))] разрывает кожу и ткани вокруг разреза на нижней части живота [target.declent_ru(GENITIVE)], обнажая [h_his] внутренние органы!")) // SS220 EDIT ADDICTION
+			surgery.affected_limb.surgery_status |= INCISION_PELVIS_HIDDEN
 
 		if("chest")
-			target.overlays += image('icons/mob/humans/dam_human.dmi', "chest_surgery_closed")
 			user.affected_message(target,
 				SPAN_WARNING("You tear open the incision on [target]'s [surgery.affected_limb.display_name] with \the [tool]!"),
 				SPAN_WARNING("[user] tears the incision on your [surgery.affected_limb.display_name] open with \the [tool]!"),
 				SPAN_WARNING("[user] tears the incision on [target]'s [surgery.affected_limb.display_name] open with \the [tool]!"))
-
+			surgery.affected_limb.surgery_status |= INCISION_BONE_CLOSED
 		else
 			user.affected_message(target,
 				SPAN_WARNING("Вы разрываете кожу и ткани вокруг разреза на [ru_name_affected_limb] [target.declent_ru(GENITIVE)], раскрывая кровеносные сосуды!"), // SS220 EDIT ADDICTION
@@ -340,6 +350,10 @@
 		if(target.pain.reduction_pain < surgery.pain_reduction_required) //if patient is not under the proper anesthesia
 			target.emote("pain")
 
+	surgery.affected_limb.surgery_status |= INCISION_WIDENED
+	surgery.affected_limb.surgery_status &= ~INCISION_MADE
+	surgery.affected_limb.incision_int_bleeding_flag_check()
+	target.update_surgery_overlays()
 	if(tool.hitsound)
 		playsound(get_turf(target), tool.hitsound, 25, TRUE)
 	target.apply_damage(15, BRUTE, target_zone)
@@ -389,20 +403,15 @@
 	target.custom_pain("Вы чувствуете, как пригорает кожа на вашей [ru_name_affected_limb]!", 1) // SS220 EDIT ADDICTION
 	log_interact(user, target, "[key_name(user)] began cauterizing an incision in [key_name(target)]'s [surgery.affected_limb.display_name], beginning [surgery].")
 
-/datum/surgery_step/cauterize/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/cauterize/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.display_name, PREPOSITIONAL, surgery.affected_limb.display_name) // SS220 EDIT ADDICTION
 	user.affected_message(target,
 		SPAN_NOTICE("Вы завершаете прижигать разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)]."), // SS220 EDIT ADDICTION
 		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает прижигать разрез на вашей [ru_name_affected_limb]."), // SS220 EDIT ADDICTION
 		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] завершает прижигать разрез на [ru_name_affected_limb] [target.declent_ru(GENITIVE)].")) // SS220 EDIT ADDICTION
-	switch(target_zone)
-		if("head")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "skull_surgery_closed")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "skull_surgery_open")
-		if("chest")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "chest_surgery_closed")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "chest_surgery_open")
 
+	surgery.affected_limb.remove_surgery_flags()
+	target.update_surgery_overlays()
 	target.incision_depths[target_zone] = SURGERY_DEPTH_SURFACE
 	surgery.affected_limb.remove_all_bleeding(TRUE, FALSE)
 	target.pain.recalculate_pain()
@@ -427,18 +436,14 @@
 /datum/surgery_step/cauterize/abort/skip_step_criteria(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, datum/surgery/surgery)
 	return TRUE //If you opened the wrong limb or you need to close an autopsy incision; this has you covered. Different from amputation abortion.
 
-/datum/surgery_step/cauterize/abort/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/cauterize/abort/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	user.affected_message(target,
 		SPAN_NOTICE("You cauterize the incision on [target]'s [surgery.affected_limb.display_name]."),
 		SPAN_NOTICE("[user] cauterizes the incision on your [surgery.affected_limb.display_name]."),
 		SPAN_NOTICE("[user] cauterizes the incision on [target]'s [surgery.affected_limb.display_name]."))
-	switch(target_zone)
-		if("head")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "skull_surgery_closed")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "skull_surgery_open")
-		if("chest")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "chest_surgery_closed")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "chest_surgery_open")
+
+	surgery.affected_limb.remove_surgery_flags()
+	target.update_surgery_overlays()
 	target.incision_depths[target_zone] = SURGERY_DEPTH_SURFACE
 	surgery.affected_limb.remove_all_bleeding(TRUE, FALSE)
 	target.pain.recalculate_pain()
@@ -456,6 +461,8 @@
 	required_surgery_skill = SKILL_SURGERY_ASSISTANT
 	steps = list(
 		/datum/surgery_step/saw_encased,
+		/datum/surgery_step/cauterize/abort, //fuck, forgot I don't have enough bone gel/rods
+		/datum/surgery_step/suture_incision/abort, //ditto
 		/datum/surgery_step/open_encased_step,
 		/datum/surgery_step/mend_encased,
 	)
@@ -490,10 +497,17 @@
 
 /datum/surgery_step/saw_encased/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
-	user.affected_message(target,
-		SPAN_NOTICE("Вы начинаете отпиливать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
-		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает отпиливать вашу [ru_name_affected_limb], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
-		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает отпиливать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)].")) // SS220 EDIT ADDICTION
+	if(surgery.affected_limb.name == "head")
+		user.affected_message(target,
+			SPAN_NOTICE("Вы начинаете отпиливать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает отпиливать вашу [ru_name_affected_limb], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает отпиливать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)].")) // SS220 EDIT ADDICTION
+
+	else
+		user.affected_message(target,
+			SPAN_NOTICE("Вы начинаете отпиливать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает отпиливать вашу [ru_name_affected_limb], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает отпиливать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)].")) // SS220 EDIT ADDICTION
 
 	target.custom_pain("You can feel every vibration and cut in your [surgery.affected_limb.display_name]! It feels terrible!", 1)
 
@@ -510,7 +524,7 @@
 
 	log_interact(user, target, "[key_name(user)] cut through [key_name(target)]'s [surgery.affected_limb.encased], beginning [surgery].")
 
-/datum/surgery_step/saw_encased/failure(mob/living/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/saw_encased/failure(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
 	if(surgery.affected_limb.status & LIMB_BROKEN) //Can't shatter what is already broken.
 		//var/affected_bone = surgery.affected_limb.name == "chest" ? "ribs" : "skull" // SS220 EDIT ADDICTION
@@ -537,6 +551,7 @@
 				target.emote("scream") //MY! ARRRRRRMMMM! - Scout from Team Fortress 2
 		surgery.affected_limb.fracture(100)
 
+	target.update_surgery_overlays()
 	user.animation_attack_on(target)
 	if(tool.hitsound)
 		playsound(get_turf(target), tool.hitsound, 25, TRUE)
@@ -562,21 +577,34 @@
 
 /datum/surgery_step/open_encased_step/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
-	user.affected_message(target,
-		SPAN_NOTICE("Вы начинаете вынимать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
-		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает вынимать вашу [ru_name_affected_limb], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
-		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает вынимать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)].")) // SS220 EDIT ADDICTION
+	if(surgery.affected_limb.name == "head")
+		user.affected_message(target,
+			SPAN_NOTICE("Вы начинаете вынимать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает вынимать вашу [ru_name_affected_limb], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает вынимать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)].")) // SS220 EDIT ADDICTION
+		target.custom_pain("Your [surgery.affected_limb.encased] still hurts so much from being sawed through, you don't notice [user] moving your bone flap away.", 1) //You're lifting a bone flap, not prying the skull open like you would with ribs.
 
-	target.custom_pain("It feels as if your [surgery.affected_limb.display_name] is being split in two!", 1)
+	else
+		user.affected_message(target,
+			SPAN_NOTICE("Вы начинаете вынимать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает вынимать вашу [ru_name_affected_limb], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает вынимать [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)].")) // SS220 EDIT ADDICTION
+
+		target.custom_pain("It feels as if your [surgery.affected_limb.display_name] is being split in two!", 1)
 	log_interact(user, target, "[key_name(user)] began opening [key_name(target)]'s [surgery.affected_limb.encased], possibly beginning [surgery].")
 
-/datum/surgery_step/open_encased_step/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
-	var/brain = surgery.affected_limb.body_part == BODY_FLAG_HEAD ? TRUE : FALSE
-	if(prob(10)) //RNG break chance.
+/datum/surgery_step/open_encased_step/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+	if(surgery.affected_limb.name == "head")
 		user.affected_message(target,
-			SPAN_NOTICE("[target]'s [surgery.affected_limb.encased] couldn't take the strain and fractured as you exposed \his [brain ? "brain" : "vital organs"] with [tool]!"),
-			SPAN_NOTICE("Your [surgery.affected_limb.encased] couldn't take the strain and fractured as [user] exposed your [brain ? "brain" : "vital organs"] with [tool]!"),
-			SPAN_NOTICE("[target]'s [surgery.affected_limb.encased] couldn't take the strain and fractured as [user] exposed \his [brain ? "brain" : "vital organs"] with [tool]!"))
+			SPAN_NOTICE("You use [tool] to finish moving the bone flap on [target]'s [surgery.affected_limb.encased], exposing \his brain."),
+			SPAN_NOTICE("[user] uses [tool] to finish moving the bone flap on your [surgery.affected_limb.encased], exposing your brain."),
+			SPAN_NOTICE("[user] uses [tool] to moving the bone flap on [target]'s [surgery.affected_limb.encased], exposing \his brain."))
+
+	else if(prob(10) && surgery.affected_limb.name == "chest") //RNG break chance for chest only, since you're only nudging a bone cap from the skull.
+		user.affected_message(target,
+			SPAN_NOTICE("[target]'s [surgery.affected_limb.encased] couldn't take the strain and fractured as you exposed \his vital organs with [tool]!"),
+			SPAN_NOTICE("Your [surgery.affected_limb.encased] couldn't take the strain and fractured as [user] exposed your vital organs with [tool]!"),
+			SPAN_NOTICE("[target]'s [surgery.affected_limb.encased] couldn't take the strain and fractured as [user] exposed \his vital organs with [tool]!"))
 
 		surgery.affected_limb.fracture(100)
 		if(target.stat == CONSCIOUS)
@@ -584,22 +612,18 @@
 				target.emote("scream") //AWWW FUCK MY RIBS!
 	else
 		user.affected_message(target,
-			SPAN_NOTICE("You use [tool] to hold [target]'s [surgery.affected_limb.encased] open, exposing \his [brain ? "brain" : "vital organs"]."),
-			SPAN_NOTICE("[user] uses [tool] to hold your [surgery.affected_limb.encased] open, exposing your [brain ? "brain" : "vital organs"]."),
-			SPAN_NOTICE("[user] uses [tool] to hold [target]'s [surgery.affected_limb.encased] open, exposing \his [brain ? "brain" : "vital organs"]."))
-	switch(target_zone)
-		if("head")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "skull_surgery_closed")
-			target.overlays += image('icons/mob/humans/dam_human.dmi', "skull_surgery_open")
-		if("chest")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "chest_surgery_closed")
-			target.overlays += image('icons/mob/humans/dam_human.dmi', "chest_surgery_open")
+			SPAN_NOTICE("You use [tool] to hold [target]'s [surgery.affected_limb.encased] open, exposing \his vital organs."),
+			SPAN_NOTICE("[user] uses [tool] to hold your [surgery.affected_limb.encased] open, exposing your vital organs."),
+			SPAN_NOTICE("[user] uses [tool] to hold [target]'s [surgery.affected_limb.encased] open, exposing \his vital organs."))
 
+	surgery.affected_limb.surgery_status &= ~INCISION_BONE_CLOSED
+	surgery.affected_limb.surgery_status |= INCISION_BONE_OPENED
+	target.update_surgery_overlays()
 	target.incision_depths[target_zone] = SURGERY_DEPTH_DEEP
 	complete(target, surgery) //This finishes the surgery.
 	log_interact(user, target, "[key_name(user)] opened [key_name(target)]'s [surgery.affected_limb.encased], ending [surgery].")
 
-/datum/surgery_step/open_encased_step/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/open_encased_step/failure(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
 	if(surgery.affected_limb.status & LIMB_BROKEN)
 		user.affected_message(target,
@@ -619,8 +643,82 @@
 				target.emote("scream") //MAN WHAT THE HELL!?
 		surgery.affected_limb.fracture(100)
 
+	target.update_surgery_overlays()
 	target.apply_damage(15, BRUTE, target_zone)
 	log_interact(user, target, "[key_name(user)] failed to open [key_name(target)]'s [surgery.affected_limb.encased].")
+
+//------------------------------------
+/datum/surgery/open_encased/groin
+	name = "Move Organs Away"
+	possible_locs = list("groin")
+	steps = list(
+		/datum/surgery_step/open_encased_step/groin,
+		/datum/surgery_step/clamp_bleeders_step,
+	)
+/datum/surgery/open_encased/groin/can_start(mob/user, mob/living/carbon/human/patient, obj/limb/patient_limb, obj/item/tool)
+	return patient_limb.status & LIMB_BROKEN
+
+/datum/surgery_step/open_encased_step/groin
+	name = "Move Organs Away"
+	desc = "move organs away from the pelvis"
+	failure_sound = 'sound/surgery/organ1.ogg'
+
+/datum/surgery_step/open_encased_step/groin/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+	var/internals_type = issynth(target) ? "hydraulic systems" : "internal organs"
+
+	user.affected_message(target,
+		SPAN_NOTICE("You begin to gently move [target]'s [internals_type] away from \his [surgery.affected_limb.cavity] with [tool]."),
+		SPAN_NOTICE("[user] begins to gently move your [internals_type] away from your [surgery.affected_limb.cavity] with [tool]."),
+		SPAN_NOTICE("[user] begins to gently move [target]'s [internals_type] away from \his [surgery.affected_limb.cavity] open with [tool]."))
+
+	target.custom_pain("The pressure of your [internals_type] moving around in your lower abdomen is excruciating!", 1)
+	log_interact(user, target, "[key_name(user)] began moving organs in [key_name(target)]'s [surgery.affected_limb.cavity], possibly beginning [surgery].")
+
+/datum/surgery_step/open_encased_step/groin/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+	var/internals_type = issynth(target) ? "hydraulic systems" : "internal organs"
+	var/h_his = "their" //[tool] doesn't have a gender.
+	switch(target.gender)
+		if(MALE)
+			h_his = "his"
+		if(FEMALE)
+			h_his = "her"
+		if(PLURAL)
+			h_his = "their"
+
+	user.affected_message(target,
+		SPAN_NOTICE("You hold [target]'s [internals_type] away from \his [surgery.affected_limb.cavity] with [tool], exposing [h_his] pelvic bones."),
+		SPAN_NOTICE("[user] holds your [internals_type] away from [surgery.affected_limb.cavity] with [tool], exposing your pelvic bones."),
+		SPAN_NOTICE("[user] holds [target]'s [internals_type] away from \his [surgery.affected_limb.cavity] with [tool], exposing [h_his] pelvic bones."))
+
+	surgery.affected_limb.surgery_status &= ~INCISION_PELVIS_HIDDEN
+	surgery.affected_limb.surgery_status |= INCISION_PELVIS_EXPOSED
+	target.update_surgery_overlays()
+	target.incision_depths[target_zone] = SURGERY_DEPTH_DEEP
+	complete(target, surgery) //This finishes the surgery.
+	log_interact(user, target, "[key_name(user)] moved organs away from [key_name(target)]'s [surgery.affected_limb.cavity], ending [surgery].")
+
+/datum/surgery_step/open_encased_step/groin/failure(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+	var/internals_type = issynth(target) ? "hydraulic systems" : "internal organs"
+	user.affected_message(target,
+		SPAN_WARNING("Your hand slips, bruising [target]'s [internals_type] and contaminating \his lower abdomen!"),
+		SPAN_WARNING("[user]'s hand slips, bruising your [internals_type] and contaminating your lower abdomen!"),
+		SPAN_WARNING("[user]'s hand slips, bruising [target]'s [internals_type] and contaminating \his lower abdomen!"))
+
+	if(target.stat == CONSCIOUS)
+		if(target.pain.reduction_pain < surgery.pain_reduction_required)
+			target.emote("pain")
+
+	var/dam_amt = 3
+	target.apply_damage(10, TOX)
+	target.apply_damage(5, BRUTE, target_zone)
+
+	for(var/datum/internal_organ/int_organ as anything in surgery.affected_limb.internal_organs)
+		if(int_organ && int_organ.damage > 0)
+			int_organ.take_damage(dam_amt,0)
+			target.update_surgery_overlays()
+
+	target.update_surgery_overlays()
+	log_interact(user, target, "[key_name(user)] failed to move [key_name(target)]'s [internals_type] away from the [surgery.affected_limb.cavity].")
 
 //------------------------------------
 
@@ -631,7 +729,6 @@
 	invasiveness = list(SURGERY_DEPTH_DEEP)
 	required_surgery_skill = SKILL_SURGERY_ASSISTANT
 	steps = list(
-		/datum/surgery_step/clamp_bleeders_step, //so you can clamp after important gut surgery or larba removal
 		/datum/surgery_step/close_encased_step,
 		/datum/surgery_step/clamp_bleeders_step, //eh, why not
 		/datum/surgery_step/open_encased_step,
@@ -652,32 +749,36 @@
 
 /datum/surgery_step/close_encased_step/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
-	user.affected_message(target,
-		SPAN_NOTICE("Вы начинаете вправлять [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
-		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает вправлять вашу [ru_name_affected_limb], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
-		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает вправлять [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)].")) // SS220 EDIT ADDICTION
+	if(surgery.affected_limb.name == "head")
+		user.affected_message(target,
+			SPAN_NOTICE("You gently move [target]'s bone flap back into place on \his [surgery.affected_limb.encased] with [tool]."),
+			SPAN_NOTICE("[user] gently moves your bone flap back into place on your [surgery.affected_limb.encased] with [tool]."),
+			SPAN_NOTICE("[user] gently moves [target]'s bone flap back into place on \his [surgery.affected_limb.encased] with [tool]."))
+		target.custom_pain("This... Actually does not hurt. Instead, it feels like your skull is a living puzzle being pieced together.", 1)
 
-	target.custom_pain("You feel a crushing pressure in your [surgery.affected_limb.display_name]!", 1)
+	else
+		user.affected_message(target,
+			SPAN_NOTICE("Вы начинаете вправлять [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает вправлять вашу [ru_name_affected_limb], используя [tool.declent_ru(ACCUSATIVE)]."), // SS220 EDIT ADDICTION
+			SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] начинает вправлять [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)].")) // SS220 EDIT ADDICTION
+
+		target.custom_pain("You feel a crushing pressure in your [surgery.affected_limb.display_name]!", 1)
 	log_interact(user, target, "[key_name(user)] began closing [key_name(target)]'s [surgery.affected_limb.encased], attempting to begin [surgery].")
 
-/datum/surgery_step/close_encased_step/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/close_encased_step/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
 	user.affected_message(target,
 		SPAN_NOTICE("Вы вправляете [ru_name_affected_limb] [target.declent_ru(GENITIVE)]."), // SS220 EDIT ADDICTION
 		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] вправляет вашу [ru_name_affected_limb]."), // SS220 EDIT ADDICTION
 		SPAN_NOTICE("[capitalize(user.declent_ru(NOMINATIVE))] вправляет [ru_name_affected_limb] [target.declent_ru(GENITIVE)].")) // SS220 EDIT ADDICTION
-	switch(target_zone)
-		if("head")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "skull_surgery_open")
-			target.overlays += image('icons/mob/humans/dam_human.dmi', "skull_surgery_closed")
-		if("chest")
-			target.overlays -= image('icons/mob/humans/dam_human.dmi', "chest_surgery_open")
-			target.overlays += image('icons/mob/humans/dam_human.dmi', "chest_surgery_closed")
 
+	surgery.affected_limb.surgery_status &= ~INCISION_BONE_OPENED
+	surgery.affected_limb.surgery_status |= INCISION_BONE_CLOSED
+	target.update_surgery_overlays()
 	target.incision_depths[target_zone] = SURGERY_DEPTH_SHALLOW
 	log_interact(user, target, "[key_name(user)] closed [key_name(target)]'s [surgery.affected_limb.encased], beginning [surgery].")
 
-/datum/surgery_step/close_encased_step/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/close_encased_step/failure(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
 	if(surgery.affected_limb.status & LIMB_BROKEN)
 		user.affected_message(target,
@@ -697,10 +798,88 @@
 				target.emote("scream") //MAN WHAT THE HELL!?
 		surgery.affected_limb.fracture(100)
 
+	target.update_surgery_overlays()
 	target.apply_damage(15, BRUTE, target_zone)
 	log_interact(user, target, "[key_name(user)] failed to close [key_name(target)]'s [surgery.affected_limb.encased], aborting [surgery].")
 
 //------------------------------------
+
+/datum/surgery/close_encased/groin
+	name = "Move Organs Back"
+	possible_locs = list("groin")
+	steps = list(
+		/datum/surgery_step/close_encased_step/groin,
+		/datum/surgery_step/clamp_bleeders_step,
+	)
+
+//Gotta move dem organs back in place before closing the patient!
+/datum/surgery_step/close_encased_step/groin
+	name = "Move Organs Back"
+	desc = "move the abdominopelvic organs back into place"
+	failure_sound = 'sound/surgery/organ1.ogg'
+
+/datum/surgery_step/close_encased_step/groin/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+	var/internals_type
+	if(issynth(target))
+		internals_type = "hydraulic systems"
+	else
+		internals_type = "internal organs"
+
+	user.affected_message(target,
+		SPAN_NOTICE("You begin to gently move [target]'s [internals_type] in \his [surgery.affected_limb.cavity] back into place with [tool]."),
+		SPAN_NOTICE("[user] begins to gently move your [internals_type] in your [surgery.affected_limb.cavity] back into place with [tool]."),
+		SPAN_NOTICE("[user] begins to gently move [target]'s [internals_type] in \his [surgery.affected_limb.cavity] back into place with [tool]."))
+
+	target.custom_pain("You feel a crushing pressure in your [surgery.affected_limb.display_name]!", 1)
+	log_interact(user, target, "[key_name(user)] began moving [internals_type] back into place in [key_name(target)]'s [surgery.affected_limb.cavity], attempting to begin [surgery].")
+
+/datum/surgery_step/close_encased_step/groin/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+	var/internals_type
+	if(issynth(target))
+		internals_type = "hydraulic systems"
+	else
+		internals_type = "internal organs"
+
+	user.affected_message(target,
+		SPAN_NOTICE("You move [target]'s [internals_type] in \his [surgery.affected_limb.encased] back into place."),
+		SPAN_NOTICE("[user] moves your [internals_type] in your [surgery.affected_limb.cavity] back into place."),
+		SPAN_NOTICE("[user] moves [target]'s [internals_type] in \his [surgery.affected_limb.cavity] back into place."))
+
+	surgery.affected_limb.surgery_status &= ~INCISION_PELVIS_EXPOSED
+	surgery.affected_limb.surgery_status |= INCISION_PELVIS_HIDDEN
+	target.update_surgery_overlays()
+	target.incision_depths[target_zone] = SURGERY_DEPTH_SHALLOW
+	complete(target, surgery) //This finishes the surgery.
+	log_interact(user, target, "[key_name(user)] moved [internals_type] back in place into [key_name(target)]'s [surgery.affected_limb.cavity], beginning [surgery].")
+
+/datum/surgery_step/close_encased_step/groin/failure(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+	var/internals_type
+	if(issynth(target))
+		internals_type = "hydraulic systems"
+	else
+		internals_type = "internal organs"
+
+	user.affected_message(target,
+		SPAN_WARNING("Your hand slips, bruising [target]'s [internals_type] and contaminating \his [surgery.affected_limb.cavity]!"),
+		SPAN_WARNING("[user]'s hand slips, bruising your [internals_type] and contaminating your [surgery.affected_limb.cavity]!"),
+		SPAN_WARNING("[user]'s hand slips, bruising [target]'s [internals_type] and contaminating \his [surgery.affected_limb.cavity]!"))
+
+	if(target.stat == CONSCIOUS)
+		if(target.pain.reduction_pain < surgery.pain_reduction_required)
+			target.emote("pain")
+
+	var/dam_amt = 3
+	target.apply_damage(10, TOX)
+	target.apply_damage(5, BRUTE, target_zone)
+
+	for(var/datum/internal_organ/int_organ as anything in surgery.affected_limb.internal_organs)
+		if(int_organ && int_organ.damage > 0)
+			int_organ.take_damage(dam_amt,0)
+			target.update_surgery_overlays()
+
+	target.update_surgery_overlays()
+	target.apply_damage(15, BRUTE, target_zone)
+	log_interact(user, target, "[key_name(user)] failed to move organs back in place into [key_name(target)]'s [surgery.affected_limb.cavity], aborting [surgery].")
 
 /datum/surgery_step/mend_encased
 	name = "Mend Bone"
@@ -730,7 +909,7 @@
 			to_chat(user, SPAN_BOLDWARNING("У вас должно быть больше металлических прутьев, чтобы починить [ru_name_affected_limb] [target.declent_ru(GENITIVE)], используя [tool.declent_ru(ACCUSATIVE)].")) // SS220 EDIT ADDICTION
 			return FALSE
 
-/datum/surgery_step/mend_encased/preop(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/mend_encased/preop(mob/user, mob/living/carbon/target, surgery_step, step, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
 	if(tool_type == /obj/item/tool/surgery/bonegel)
 		user.affected_message(target,
@@ -749,7 +928,7 @@
 
 	log_interact(user, target, "[key_name(user)] began mending [key_name(target)]'s [surgery.affected_limb.encased].")
 
-/datum/surgery_step/mend_encased/success(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/mend_encased/success(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
 	if(tool_type == /obj/item/tool/surgery/bonegel)
 		user.affected_message(target,
@@ -767,7 +946,7 @@
 		to_chat(user, SPAN_NOTICE("Вы вылечили повреждения, нанесённые при извлечении органов, однако кость всё ещё сломана."))
 	log_interact(user, target, "[key_name(user)] mended [key_name(target)]'s [surgery.affected_limb.encased], ending [surgery].")
 
-/datum/surgery_step/mend_encased/failure(mob/user, mob/living/carbon/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
+/datum/surgery_step/mend_encased/failure(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool, tool_type, datum/surgery/surgery)
 	var/ru_name_affected_limb = declent_ru_initial(surgery.affected_limb.encased, ACCUSATIVE, surgery.affected_limb.encased) // SS220 EDIT ADDICTION
 	if(surgery.affected_limb.status & LIMB_BROKEN)
 		user.affected_message(target,
@@ -786,7 +965,7 @@
 			else
 				target.emote("scream") //MAN WHAT THE HELL!?
 		surgery.affected_limb.fracture(100)
-
+	target.update_surgery_overlays()
 	target.apply_damage(10, BRUTE, target_zone)
 	log_interact(user, target, "[key_name(user)] failed to mend [key_name(target)]'s [surgery.affected_limb.encased].")
 

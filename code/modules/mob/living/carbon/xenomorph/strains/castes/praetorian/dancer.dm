@@ -44,6 +44,7 @@
 
 	/// Used to countdown DANCER_DODGE_TIME.
 	var/dodge_start_time = -1
+
 	/// Check for slashed target that had yellow tag
 	var/spread_slash_triggered = FALSE
 	/// How much damage Harpoon Tail on DISARM mode do. (pierces armor)
@@ -62,8 +63,7 @@
 		. += "Перезарядка: 3 секунды."
 
 	if(dodge_start_time != -1)
-		var/time_left = (DANCER_DODGE_TIME - (world.time - dodge_start_time)) / 10
-		. += "Осталось секунд уворота: [time_left]."
+		. += "Осталось секунд уворота: [(DANCER_DODGE_TIME - (world.time - dodge_start_time)) / 10] seconds."
 		return
 
 /datum/behavior_delegate/praetorian_dancer/melee_attack_additional_effects_self()
@@ -294,6 +294,8 @@
 	dodge_user.recalculate_speed()
 	dodge_user.balloon_alert(dodge_user, "we start our evasive stance!", text_color = "#7d32bb", delay = 1 SECONDS)
 
+	start_duration_display(duration)
+
 	INVOKE_ASYNC(src, PROC_REF(create_afterimage_sequence), dodge_user, duration)
 
 	if(dodge_timer != TIMER_ID_NULL)
@@ -327,6 +329,8 @@
 	dodge_remove.recalculate_speed()
 	dodge_remove.reset_position_to_initial()
 	dodge_remove.balloon_alert(dodge_remove, "our evasive stance fades", text_color = "#bb5d32", delay = 1 SECONDS)
+
+	end_duration_display()
 
 	if(dodge_timer != TIMER_ID_NULL)
 		deltimer(dodge_timer)

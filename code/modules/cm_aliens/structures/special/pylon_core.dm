@@ -249,10 +249,6 @@
 /obj/effect/alien/resin/special/pylon/core/Initialize(mapload, datum/hive_status/hive_ref)
 	. = ..()
 
-	// Pick the closest xeno resource activator
-
-	update_minimap_icon()
-
 	if(hive_ref)
 		hive_ref.set_hive_location(src, linked_hive.hivenumber)
 
@@ -260,9 +256,12 @@
 	SSminimaps.remove_marker(src)
 	SSminimaps.add_marker(src, get_minimap_flag_for_faction(linked_hive?.hivenumber), image('icons/ui_icons/map_blips.dmi', null, "core"))
 
-/obj/effect/alien/resin/special/pylon/core/process()
+/obj/effect/alien/resin/special/pylon/core/set_hive_data(atom/focused_atom, hivenumber)
 	. = ..()
 	update_minimap_icon()
+
+/obj/effect/alien/resin/special/pylon/core/process()
+	. = ..()
 
 	// Handle spawning larva if core is connected to a hive
 	if(linked_hive)
@@ -435,8 +434,7 @@
 			xeno_message(SPAN_XENOANNOUNCE("Пси-боль охватывает улей, когда [declent_ru(NOMINATIVE)] уничтожается! Мы больше не будем получать новых грудоломов."), 3, linked_hive.hivenumber) // SS220 EDIT ADDICTION
 			linked_hive.hijack_burrowed_surge = FALSE
 
-	SSminimaps.remove_marker(src)
-	. = ..()
+	return ..()
 
 /obj/effect/alien/resin/special/pylon/core/proc/startDestroying(mob/living/carbon/xenomorph/M)
 	xeno_message(SPAN_XENOANNOUNCE("[capitalize(M.declent_ru(NOMINATIVE))] начинает уничтожать [declent_ru(ACCUSATIVE)]!"), 3, linked_hive.hivenumber) // SS220 EDIT ADDICTION
