@@ -21019,12 +21019,11 @@
 /turf/open/auto_turf/lv_sand_alt/layer0,
 /area/lv1021/indoors/caves/cave_north)
 "baQ" = (
-/obj/effect/decal/lv_decals/red_mud_corner{
-	dir = 4
+/obj/effect/landmark/nightmare{
+	insert_tag = "forward-base"
 	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
-/area/lv1021/indoors/caves/landing_zone)
+/turf/closed/cordon,
+/area/space)
 "baR" = (
 /obj/effect/decal/lv_decals/red_mud_corner{
 	dir = 10
@@ -26308,8 +26307,7 @@
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
 "bmR" = (
-/obj/item/ammo_magazine/rifle/m16/ext,
-/obj/effect/decal/cleanable/ammo_casing/bullet,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
 "bmS" = (
@@ -27996,109 +27994,117 @@
 /turf/open/auto_turf/tyrargo_grass/layer0,
 /area/lv1021/indoors/caves/landing_zone)
 "brk" = (
+/obj/effect/decal/lv_decals/red_mud_corner{
+	dir = 4
+	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
 "brl" = (
-/obj/effect/decal/hybrisa/lattice,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
 "brm" = (
-/obj/item/trash/cigbutt,
+/obj/effect/decal/hybrisa/lattice,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
 "brn" = (
-/obj/effect/decal/cleanable/blood/gibs/limb,
+/obj/item/trash/cigbutt,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
 "bro" = (
-/obj/item/device/flashlight/flare/on,
+/obj/effect/decal/cleanable/blood/gibs/limb,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
 "brp" = (
+/obj/item/ammo_magazine/rifle/m16/ext,
+/obj/effect/decal/cleanable/ammo_casing/bullet,
+/turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
+/area/lv1021/indoors/caves/landing_zone)
+"brq" = (
+/obj/item/device/flashlight/flare/on,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
+/area/lv1021/indoors/caves/landing_zone)
+"brr" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno/core,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
-"brq" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
-/area/lv1021/indoors/caves/landing_zone)
-"brr" = (
+"brs" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
-"brs" = (
+"brt" = (
 /obj/effect/decal/lv_decals/cave_mud_corner{
 	dir = 4
 	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_grass/layer0,
 /area/lv1021/indoors/caves/landing_zone)
-"brt" = (
+"bru" = (
 /obj/item/prop/alien/hugger,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
-"bru" = (
+"brv" = (
 /obj/effect/decal/lv_decals/red_mud_corner{
 	dir = 4
 	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/landing_zone)
-"brv" = (
+"brw" = (
 /obj/effect/decal/lv_decals/cave_mud_corner{
 	dir = 1
 	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_grass/layer0,
 /area/lv1021/indoors/caves/landing_zone)
-"brw" = (
+"brx" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/lv_grass/layer0,
 /area/lv1021/indoors/caves/landing_zone)
-"brx" = (
+"bry" = (
 /obj/structure/flora/jungle/vines/light_1,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/tyrargo_grass/layer0,
 /area/lv1021/indoors/caves/landing_zone)
-"bry" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/lv_grass/layer0,
-/area/lv1021/indoors/caves/landing_zone)
 "brz" = (
-/obj/structure/flora/bush/ausbushes/var3/fernybush,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_grass/layer0,
 /area/lv1021/indoors/caves/landing_zone)
 "brA" = (
+/obj/structure/flora/bush/ausbushes/var3/fernybush,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/lv_grass/layer0,
+/area/lv1021/indoors/caves/landing_zone)
+"brB" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_s_e)
-"brB" = (
+"brC" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_sand,
 /area/lv1021/outdoors/jungle/jungleC_s_e)
-"brC" = (
+"brD" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud,
 /area/lv1021/outdoors/jungle/jungleC_s_e)
-"brD" = (
+"brE" = (
 /obj/structure/flora/wood/stick1,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_sand,
 /area/lv1021/outdoors/jungle/jungleC_s_e)
-"brE" = (
+"brF" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/interior/wood/alt,
 /area/lv1021/outdoors/river/east_river)
-"brF" = (
+"brG" = (
 /obj/structure/stairs/perspective/kutjevo{
 	dir = 1;
 	icon_state = "p_stair_full";
@@ -28107,69 +28113,69 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/interior/wood/alt,
 /area/lv1021/indoors/caves/cave_south)
-"brG" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/lv_sand,
-/area/lv1021/outdoors/river/east_river)
 "brH" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_sand,
-/area/lv1021/outdoors/jungle/jungleC_e)
+/area/lv1021/outdoors/river/east_river)
 "brI" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/lv_sand,
+/area/lv1021/outdoors/jungle/jungleC_e)
+"brJ" = (
 /obj/structure/flora/jungle/vines/light_1,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_sand_alt/layer0,
 /area/lv1021/indoors/caves/cave_south)
-"brJ" = (
+"brK" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"brK" = (
+"brL" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"brL" = (
+"brM" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/cave_south)
-"brM" = (
+"brN" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/cave_south)
-"brN" = (
+"brO" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass,
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = 5;
 	pixel_y = 9
 	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/tyrargo_grass/layer1,
-/area/lv1021/outdoors/jungle/jungleC_e)
-"brO" = (
-/obj/structure/flora/jungle/vines/light_1,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
 "brP" = (
 /obj/structure/flora/jungle/vines/light_1,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
 "brQ" = (
-/obj/structure/flora/bush/ausbushes/var3/leafybush,
+/obj/structure/flora/jungle/vines/light_1,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
 "brR" = (
-/obj/structure/flora/jungle/vines/heavy,
+/obj/structure/flora/bush/ausbushes/var3/leafybush,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
 "brS" = (
+/obj/structure/flora/jungle/vines/heavy,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
 "brT" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/tyrargo_grass/layer1,
+/area/lv1021/outdoors/jungle/jungleC_e)
+"brU" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = 5;
 	pixel_y = 9
@@ -28177,35 +28183,35 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"brU" = (
+"brV" = (
 /obj/structure/flora/wood/stick3,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"brV" = (
+"brW" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer0,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"brW" = (
+"brX" = (
 /obj/structure/flora/jungle/vines/light_1,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"brX" = (
+"brY" = (
 /obj/structure/flora/jungle/vines/heavy,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"brY" = (
+"brZ" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"brZ" = (
+"bsa" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer0,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"bsa" = (
+"bsb" = (
 /obj/structure/flora/grass/tallgrass/jungle/corner{
 	dir = 4
 	},
@@ -28213,11 +28219,11 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"bsb" = (
+"bsc" = (
 /obj/effect/decal/cleanable/ammo_casing/bullet,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"bsc" = (
+"bsd" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = -8;
 	pixel_y = -5
@@ -28225,21 +28231,13 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"bsd" = (
+"bse" = (
 /obj/structure/flora/grass/tallgrass/jungle/corner{
 	dir = 9
 	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer0,
 /area/lv1021/outdoors/jungle/jungleC_e)
-"bse" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = -1;
-	pixel_y = -12
-	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/tyrargo_grass/layer1,
-/area/lv1021/outdoors/jungle/jungleC_n_e)
 "bsf" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = -4;
@@ -28249,55 +28247,63 @@
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleW_south)
 "bsg" = (
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = -1;
+	pixel_y = -12
+	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
 "bsh" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/tyrargo_grass/layer0,
+/turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
 "bsi" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/tyrargo_grass/layer0,
+/area/lv1021/outdoors/jungle/jungleC_n_e)
+"bsj" = (
 /obj/structure/flora/jungle/vines/light_1,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bsj" = (
+"bsk" = (
 /obj/structure/flora/bush/ausbushes/var3/leafybush,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bsk" = (
+"bsl" = (
 /obj/structure/flora/grass/tallgrass/jungle/corner{
 	dir = 10
 	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bsl" = (
+"bsm" = (
 /obj/structure/flora/jungle/vines/heavy,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bsm" = (
+"bsn" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass,
 /obj/effect/decal/cleanable/blood,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer0,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bsn" = (
+"bso" = (
 /obj/structure/flora/grass/temperate{
 	icon_state = "2"
 	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer0,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bso" = (
+"bsp" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass,
 /obj/structure/flora/jungle/vines/light_1,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer0,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bsp" = (
+"bsq" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = 5;
 	pixel_y = 9
@@ -28309,19 +28315,19 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bsq" = (
+"bsr" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/static_comms/net_survivor,
 /turf/open/asphalt/brown,
 /area/lv1021/indoors/clf_camp/education)
-"bsr" = (
+"bss" = (
 /obj/structure/flora/grass/tallgrass/jungle/corner{
 	dir = 9
 	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bss" = (
+"bst" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass,
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = 5;
@@ -28330,7 +28336,7 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer0,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bst" = (
+"bsu" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = 5;
 	pixel_y = 9
@@ -28342,11 +28348,11 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/tyrargo_grass/layer1,
 /area/lv1021/outdoors/jungle/jungleC_n_e)
-"bsu" = (
+"bsv" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_sand_alt/layer0,
 /area/lv1021/indoors/caves/cave_north)
-"bsv" = (
+"bsw" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
 	dir = 4;
@@ -28355,31 +28361,31 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_sand_alt/layer0,
 /area/lv1021/indoors/caves/cave_north)
-"bsw" = (
+"bsx" = (
 /obj/effect/decal/lv_decals/cave_mud_corner{
 	dir = 10
 	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_sand_alt/layer0,
 /area/lv1021/indoors/caves/cave_north)
-"bsx" = (
+"bsy" = (
 /obj/effect/landmark/structure_spawner/setup/distress/xeno_weed_node,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/cave_north)
-"bsy" = (
+"bsz" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/lv_grass_weedable/layer0_mud_alt,
 /area/lv1021/indoors/caves/cave_north)
-"bsz" = (
+"bsA" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/closed/wall/wood,
 /area/lv1021/indoors/caves/cave_north)
-"bsA" = (
+"bsB" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/lv_sand_alt/layer0,
 /area/lv1021/indoors/caves/cave_north)
-"bsB" = (
+"bsC" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
 	dir = 8;
@@ -28388,12 +28394,6 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/lv_sand_alt/layer0,
 /area/lv1021/indoors/caves/cave_north)
-"bsC" = (
-/obj/effect/landmark/nightmare{
-	insert_tag = "forward-base"
-	},
-/turf/closed/cordon,
-/area/space)
 "bsD" = (
 /obj/structure/prop/colorable_rock/colorable/alt{
 	color = "#9d796a";
@@ -44269,7 +44269,7 @@ jfQ
 jfQ
 jfQ
 jfQ
-bsC
+baQ
 "}
 (2,1,1) = {"
 jfQ
@@ -66514,7 +66514,7 @@ aun
 uBE
 aty
 uBE
-bsq
+bsr
 atR
 uBE
 atw
@@ -71963,7 +71963,7 @@ awx
 sDl
 bpA
 biV
-brm
+brn
 sDl
 bqe
 avZ
@@ -72479,7 +72479,7 @@ sDl
 sDl
 bpp
 aUD
-baQ
+brk
 avn
 wzQ
 wzQ
@@ -72792,7 +72792,7 @@ wzQ
 beL
 sDl
 beK
-brk
+brl
 sDl
 aUN
 aUI
@@ -72811,7 +72811,7 @@ sDl
 sDl
 sDl
 sDl
-brk
+brl
 sDl
 avr
 avp
@@ -72961,7 +72961,7 @@ bmK
 sDl
 sDl
 sDl
-brk
+brl
 aUD
 aUD
 aUN
@@ -72974,7 +72974,7 @@ wzQ
 sDl
 sDl
 sDl
-brk
+brl
 sDl
 sDl
 sDl
@@ -73124,17 +73124,17 @@ wzQ
 wzQ
 beL
 bqS
+brl
+sDl
+sDl
+sDl
+sDl
+sDl
+sDl
+sDl
+aUD
+aUD
 brk
-sDl
-sDl
-sDl
-sDl
-sDl
-sDl
-sDl
-aUD
-aUD
-baQ
 sDl
 sDl
 wzQ
@@ -73377,7 +73377,7 @@ aGn
 aFh
 aFg
 bgI
-bsg
+bsh
 aFf
 gMo
 hXu
@@ -73530,7 +73530,7 @@ wzQ
 acE
 acE
 aFp
-bsh
+bsi
 gMo
 aFI
 gMo
@@ -73540,7 +73540,7 @@ aGH
 aGv
 aGv
 aGn
-bsg
+bsh
 aGh
 aFN
 bgP
@@ -73702,7 +73702,7 @@ aFp
 aFp
 aFp
 aFp
-bsg
+bsh
 gMo
 gMo
 gMo
@@ -73714,7 +73714,7 @@ aFp
 aFp
 bgM
 bgJ
-bse
+bsg
 wOK
 wOK
 wOK
@@ -73876,12 +73876,12 @@ aFp
 aFq
 aFp
 aGi
-bsj
+bsk
 aFO
 aFp
 aFp
 bgK
-bse
+bsg
 aFd
 yhv
 yhv
@@ -73910,7 +73910,7 @@ aCh
 aCJ
 aDq
 aDe
-brT
+brU
 aCH
 gCD
 gCD
@@ -73962,7 +73962,7 @@ sDl
 sDl
 sDl
 sDl
-brk
+brl
 bmr
 bml
 wzQ
@@ -73977,7 +73977,7 @@ aap
 beD
 beB
 sDl
-brk
+brl
 sDl
 sDl
 wzQ
@@ -74026,14 +74026,14 @@ hXu
 hXu
 aFX
 aGv
-bsr
+bss
 aGs
 aHz
 aHr
 aFq
 aFi
 aFi
-bsp
+bsq
 aFf
 aFS
 beu
@@ -74070,7 +74070,7 @@ rGT
 aCu
 aDW
 aCy
-brV
+brW
 aDJ
 aCh
 aCh
@@ -74198,7 +74198,7 @@ aFf
 gMo
 aFg
 aFh
-bsg
+bsh
 aFf
 aFS
 aFi
@@ -74218,7 +74218,7 @@ aFr
 gMo
 aDf
 aEY
-brN
+brO
 aCG
 aEQ
 yhv
@@ -74380,7 +74380,7 @@ aGj
 rGT
 mqH
 aFf
-bsg
+bsh
 aFs
 gMo
 yhv
@@ -74388,11 +74388,11 @@ yhv
 gCD
 yhv
 aCt
-brN
+brO
 aCD
 aDD
 aEF
-brV
+brW
 aCh
 aCh
 yhv
@@ -74408,7 +74408,7 @@ aCt
 aDL
 aDB
 aCG
-brN
+brO
 aCG
 yhv
 aCb
@@ -74460,7 +74460,7 @@ bnj
 bnb
 bmq
 sDl
-brk
+brl
 sDl
 aUL
 aUL
@@ -74563,7 +74563,7 @@ aCD
 aCD
 aEx
 yhv
-brJ
+brK
 aCJ
 aCB
 aDe
@@ -74581,7 +74581,7 @@ yhv
 yhv
 gCD
 aCR
-brN
+brO
 yhv
 hXu
 hXu
@@ -74710,14 +74710,14 @@ aFq
 aFA
 aFp
 gMo
-bsk
+bsl
 aFX
 hXu
 hXu
 hXu
 gMo
 gMo
-brJ
+brK
 aCT
 aEV
 aCB
@@ -74735,11 +74735,11 @@ aCb
 gCD
 aEj
 gCD
-brJ
+brK
 aCG
 aDS
 yhv
-brJ
+brK
 aDC
 aCt
 yhv
@@ -74859,7 +74859,7 @@ hXu
 gMo
 aHB
 gMo
-bst
+bsu
 gMo
 gMo
 aFH
@@ -74868,13 +74868,13 @@ aHs
 aHn
 aGn
 aFB
-bsg
+bsh
 aFW
 gMo
 hXu
 hXu
 aFq
-bsn
+bso
 aSS
 gMo
 gMo
@@ -74891,7 +74891,7 @@ aDe
 aDf
 aEO
 aCr
-brJ
+brK
 yhv
 yhv
 aDf
@@ -74911,7 +74911,7 @@ yhv
 yhv
 aDv
 yhv
-brU
+brV
 yhv
 gCD
 yhv
@@ -75134,7 +75134,7 @@ blO
 blD
 bly
 sDl
-brk
+brl
 sDl
 sDl
 awh
@@ -75200,11 +75200,11 @@ aFp
 aGh
 aHu
 aGe
-bsg
+bsh
 aFi
 aTo
 aFq
-bsg
+bsh
 aFQ
 aTh
 aTe
@@ -75220,7 +75220,7 @@ aFt
 aFg
 yhv
 aCh
-brV
+brW
 aES
 aRS
 aRQ
@@ -75361,7 +75361,7 @@ acE
 aGW
 gMo
 aFp
-bss
+bst
 aHE
 aFq
 aGO
@@ -75378,10 +75378,10 @@ aGD
 aTb
 aSU
 aFH
-bsg
+bsh
 gMo
 aFh
-bsi
+bsj
 aFt
 aFu
 aFh
@@ -75416,7 +75416,7 @@ hXu
 yhv
 yhv
 gCD
-brO
+brP
 aCX
 aCu
 aCu
@@ -75621,7 +75621,7 @@ ayj
 axY
 sDl
 bnw
-brk
+brl
 sDl
 sDl
 sDl
@@ -75633,7 +75633,7 @@ aUD
 aUD
 aUD
 sDl
-brk
+brl
 sDl
 awr
 bml
@@ -75644,7 +75644,7 @@ wzQ
 avE
 sDl
 sDl
-brk
+brl
 sDl
 avG
 wzQ
@@ -75686,7 +75686,7 @@ spz
 spz
 aob
 baE
-bsu
+bsv
 aob
 bgV
 bgU
@@ -75725,13 +75725,13 @@ aRT
 aCW
 aER
 aEM
-bsa
+bsb
 aEK
 aDz
 aCh
 aCh
 aEy
-brJ
+brK
 yhv
 yhv
 aEq
@@ -75853,7 +75853,7 @@ spz
 spz
 auP
 aob
-bsv
+bsw
 baZ
 aob
 aob
@@ -75883,7 +75883,7 @@ aGk
 aGc
 aFP
 aSq
-bsg
+bsh
 aPU
 aPT
 aCr
@@ -75953,7 +75953,7 @@ ayl
 sdt
 acE
 wzQ
-brv
+brw
 sDl
 bnA
 bnx
@@ -75965,7 +75965,7 @@ sDl
 sDl
 bpp
 bpA
-brk
+brl
 sDl
 sDl
 sDl
@@ -76039,7 +76039,7 @@ aFp
 aFp
 aGH
 aGX
-bso
+bsp
 aFh
 aFg
 aFg
@@ -76074,7 +76074,7 @@ aCr
 aDs
 aCh
 yhv
-brJ
+brK
 aCJ
 aDq
 aDq
@@ -76085,7 +76085,7 @@ aCW
 aCZ
 yhv
 gCD
-brJ
+brK
 aCt
 aCo
 aCi
@@ -76212,7 +76212,7 @@ aFh
 hXu
 hXu
 rGT
-bsl
+bsm
 aFN
 aGe
 aFp
@@ -76234,7 +76234,7 @@ yhv
 aCt
 aEu
 aCt
-brZ
+bsa
 aCt
 aCt
 aEh
@@ -76250,9 +76250,9 @@ yhv
 aCW
 aCZ
 aCW
-brJ
-aCM
 brK
+aCM
+brL
 yhv
 aCp
 aCh
@@ -76290,7 +76290,7 @@ wzQ
 axN
 aot
 anh
-brk
+brl
 bnr
 sDl
 axa
@@ -76354,7 +76354,7 @@ spz
 spz
 spz
 spz
-bsw
+bsx
 aod
 aod
 vvz
@@ -76446,7 +76446,7 @@ wzQ
 aaL
 aaJ
 aaR
-brB
+brC
 aLn
 sdt
 ayI
@@ -76521,7 +76521,7 @@ spz
 spz
 spz
 spz
-bsx
+bsy
 spz
 aro
 asG
@@ -76543,7 +76543,7 @@ aGQ
 aGU
 aPU
 gMo
-bsk
+bsl
 aFX
 hXu
 hXu
@@ -76571,7 +76571,7 @@ yhv
 aCT
 yhv
 yhv
-brJ
+brK
 aCZ
 aCW
 aDu
@@ -76581,7 +76581,7 @@ aCy
 aCh
 aCh
 aCh
-brV
+brW
 aDh
 aTp
 aCm
@@ -76645,7 +76645,7 @@ wzQ
 avE
 sDl
 sDl
-brl
+brm
 sDl
 sDl
 wzQ
@@ -76688,7 +76688,7 @@ spz
 spz
 spz
 spz
-bsy
+bsz
 spz
 spz
 spz
@@ -76726,11 +76726,11 @@ aPw
 aEU
 aCh
 aCt
-bsb
+bsc
 aCW
 aCZ
 aCW
-brZ
+bsa
 aDI
 aEz
 aCh
@@ -76755,7 +76755,7 @@ rGT
 aCh
 yhv
 yhv
-brK
+brL
 yhv
 rGT
 aTT
@@ -76793,13 +76793,13 @@ wzQ
 aUM
 aUM
 blx
-brk
+brl
 beK
 sDl
 avy
 sDl
 bmu
-brk
+brl
 sDl
 beL
 wzQ
@@ -76922,7 +76922,7 @@ aCU
 aCD
 aCD
 aCt
-brJ
+brK
 gCD
 aTV
 hXu
@@ -77055,12 +77055,12 @@ aFJ
 aSm
 aPX
 aFn
-bsd
+bse
 aCh
 aEX
 aXS
 aPw
-brZ
+bsa
 aPo
 aED
 yhv
@@ -77146,7 +77146,7 @@ wzQ
 blC
 aUM
 biD
-brk
+brl
 sDl
 avL
 wzQ
@@ -77189,7 +77189,7 @@ spz
 spz
 spz
 spz
-bsy
+bsz
 spz
 spz
 spz
@@ -77356,7 +77356,7 @@ spz
 spz
 qaj
 spz
-bsy
+bsz
 spz
 spz
 spz
@@ -77412,14 +77412,14 @@ wzQ
 wzQ
 wzQ
 acE
-brR
-brP
+brS
+brQ
+brZ
 brY
 brX
-brW
+brT
 brS
-brR
-brP
+brQ
 aCN
 wzQ
 aCu
@@ -77436,7 +77436,7 @@ nXR
 aNy
 aaX
 aaX
-brG
+brH
 abD
 nXR
 abl
@@ -77458,15 +77458,15 @@ wzQ
 wzQ
 wzQ
 wzQ
+brv
+brv
 bru
-bru
-brt
-brr
+brs
 bnl
-brq
-brq
-brq
 bmR
+bmR
+bmR
+brp
 sDl
 wzQ
 aoy
@@ -77523,7 +77523,7 @@ wzQ
 asI
 spz
 spz
-bsy
+bsz
 spz
 spz
 spz
@@ -77559,7 +77559,7 @@ aYi
 aYh
 yhv
 yhv
-bsc
+bsd
 yhv
 yhv
 yhv
@@ -77580,33 +77580,33 @@ wzQ
 wzQ
 acE
 aDF
-brS
+brT
 aCK
 yhv
 aCa
 yhv
-brS
-brQ
+brT
+brR
 aCO
 acE
 wzQ
 aCi
 aCl
-brJ
+brK
 aCt
 gCD
 nII
 wKw
 sXy
 nXR
-brE
+brF
 nXR
 asy
 qkW
 wBa
 aaX
 abs
-brE
+brF
 nXR
 nXR
 hzA
@@ -77616,7 +77616,7 @@ eJn
 bOp
 azE
 azt
-brA
+brB
 axi
 wzQ
 wzQ
@@ -77629,11 +77629,11 @@ axm
 sDl
 bmM
 sDl
-brk
+brl
 awX
+bmR
+bmR
 brq
-brq
-bro
 sDl
 avy
 awF
@@ -77687,10 +77687,10 @@ bce
 wzQ
 wzQ
 wzQ
-bsB
+bsC
 auQ
 spz
-bsy
+bsz
 qaj
 spz
 spz
@@ -77714,13 +77714,13 @@ aFg
 aFh
 aFg
 aFq
-bsm
+bsn
 aSO
 aFq
 aSE
 aFU
 aFp
-bsh
+bsi
 aFq
 aFq
 yhv
@@ -77799,7 +77799,7 @@ sDl
 avr
 awY
 awS
-brr
+brs
 sDl
 bmC
 sDl
@@ -77855,9 +77855,9 @@ wzQ
 wzQ
 wzQ
 wzQ
-bsA
+bsB
 auN
-bsz
+bsA
 aYo
 spz
 spz
@@ -77929,7 +77929,7 @@ acE
 aCg
 aCr
 aZd
-brH
+brI
 aTL
 quY
 iGo
@@ -77966,7 +77966,7 @@ aUB
 sDl
 bng
 bqW
-brs
+brt
 awL
 sDl
 bmB
@@ -78115,7 +78115,7 @@ aLn
 aLn
 sdt
 axy
-brC
+brD
 ajL
 ayN
 brj
@@ -78131,17 +78131,17 @@ sDl
 aUB
 aUB
 sDl
-brk
+brl
 avy
 awN
 sDl
 sDl
-brk
+brl
 bmx
 sDl
 bmo
 sDl
-brk
+brl
 bmb
 bqn
 sDl
@@ -78279,14 +78279,14 @@ nfR
 quY
 aaR
 axo
-brD
+brE
 jDQ
 axk
 azG
 azu
 azz
 bnE
-brx
+bry
 wzQ
 wzQ
 wzQ
@@ -78428,8 +78428,8 @@ wzQ
 wzQ
 wzQ
 acE
-brI
-brI
+brJ
+brJ
 acE
 aTN
 djB
@@ -78453,8 +78453,8 @@ ayn
 azz
 bnE
 bnE
-brw
-brw
+brx
+brx
 wzQ
 aoy
 wzQ
@@ -78470,7 +78470,7 @@ sDl
 wzQ
 bpp
 sDl
-brn
+bro
 bmy
 blv
 bmp
@@ -78620,7 +78620,7 @@ ayn
 bnE
 bnE
 aoy
-bry
+brz
 aoy
 aoy
 aoy
@@ -78634,7 +78634,7 @@ blZ
 sDl
 sDl
 sDl
-brr
+brs
 sDl
 bmh
 sDl
@@ -78787,21 +78787,21 @@ acE
 bnE
 aoy
 aoy
-brz
+brA
 aoy
 aoy
 bml
 aoy
 aww
 aot
-brk
+brl
 sDl
 aUB
 aUB
 sDl
 sDl
 aap
-brr
+brs
 sDl
 sDl
 wzQ
@@ -78952,9 +78952,9 @@ wzQ
 wzQ
 acE
 acE
-bry
-bry
-bry
+brz
+brz
+brz
 aoy
 aoy
 aoy
@@ -78968,8 +78968,8 @@ wzQ
 aot
 bnh
 awU
-brq
-brp
+bmR
+brr
 wzQ
 wzQ
 wzQ
@@ -79259,7 +79259,7 @@ pPm
 pPm
 pPm
 pPm
-brL
+brM
 aVc
 wzQ
 wzQ
@@ -79426,7 +79426,7 @@ pPm
 pPm
 pPm
 pPm
-brM
+brN
 wzQ
 wzQ
 wzQ
@@ -79622,7 +79622,7 @@ wzQ
 wzQ
 sDl
 sDl
-brk
+brl
 sDl
 sDl
 wzQ
@@ -79630,7 +79630,7 @@ wzQ
 wzQ
 wzQ
 sDl
-brk
+brl
 sDl
 sDl
 bnm
@@ -81278,7 +81278,7 @@ jIA
 mTF
 jIA
 pPm
-brF
+brG
 boU
 aNy
 aaX
@@ -81447,7 +81447,7 @@ pPm
 pPm
 boW
 boU
-brE
+brF
 boI
 abf
 qkW

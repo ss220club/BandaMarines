@@ -125,19 +125,16 @@
 /turf/open/floor/strata/floor3,
 /area/strata/interior/outpost/canteen)
 "aau" = (
-/obj/structure/largecrate/random,
-/obj/structure/barricade/handrail/strata{
-	dir = 1
-	},
-/obj/effect/spawner/random/powercell{
-	pixel_y = 10
-	},
-/turf/open/asphalt/cement/cement4,
-/area/strata/interior/outpost/med)
+/obj/structure/fence/slim/upp/door,
+/turf/open/gm/dirt/brown,
+/area/strata/exterior/landing_zones/near_lz2)
 "aav" = (
-/obj/effect/spawner/random/powercell,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/planet_core_research_station)
+/obj/structure/sign/safety/biohazard,
+/obj/structure/sign/safety/storage{
+	pixel_x = 12
+	},
+/turf/closed/wall/strata_outpost/reinforced,
+/area/strata/interior/parts_storage)
 "aaw" = (
 /obj/effect/decal/cleanable/blood{
 	icon_state = "xgibdown1"
@@ -256,12 +253,9 @@
 /turf/open/floor/interior/plastic,
 /area/strata/interior/wooden_hospital)
 "aaM" = (
-/obj/structure/pipes/standard/simple/hidden/cyan,
-/obj/effect/landmark/nightmare{
-	insert_tag = "flamer_bodypile"
-	},
-/turf/open/floor/strata,
-/area/strata/exterior/outpost_decks)
+/obj/structure/platform_decoration/stone/soro,
+/turf/open/gm/dirt/brown/variant_3,
+/area/strata/exterior/landing_zones/near_lz2)
 "aaN" = (
 /obj/structure/surface/rack{
 	color = "#98a3ab"
@@ -406,8 +400,8 @@
 /turf/closed/wall/wood,
 /area/strata/interior/wooden_hospital)
 "abj" = (
-/obj/structure/fence/slim/upp/door,
-/turf/open/gm/dirt/brown,
+/obj/structure/platform_decoration/stone/soro,
+/turf/open/gm/dirt/brown/variant_2,
 /area/strata/exterior/landing_zones/near_lz2)
 "abk" = (
 /obj/structure/bed/nest,
@@ -915,12 +909,9 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/landing_zones/near_lz2)
 "acE" = (
-/obj/structure/sign/safety/biohazard,
-/obj/structure/sign/safety/storage{
-	pixel_x = 12
-	},
-/turf/closed/wall/strata_outpost/reinforced,
-/area/strata/interior/parts_storage)
+/obj/structure/platform/stone/soro,
+/turf/open/gm/dirt/brown/variant_1,
+/area/strata/exterior/landing_zones/near_lz2)
 "acF" = (
 /obj/structure/bed/chair/office/light{
 	dir = 8
@@ -991,9 +982,9 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/far_north_outpost)
 "acP" = (
-/obj/structure/platform_decoration/stone/soro,
-/turf/open/gm/dirt/brown/variant_3,
-/area/strata/exterior/landing_zones/near_lz2)
+/obj/structure/fence/slim/upp/door,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/marsh/water_marshes)
 "acQ" = (
 /obj/effect/landmark/structure_spawner/setup/distress/xeno_weed_node,
 /obj/effect/decal/cleanable/blood,
@@ -1158,9 +1149,9 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/interior/bball_cave)
 "ado" = (
-/obj/structure/platform_decoration/stone/soro,
-/turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/landing_zones/near_lz2)
+/obj/structure/fence/slim/upp/door,
+/turf/open/gm/dirt/brown,
+/area/strata/exterior/marsh/water_marshes)
 "adp" = (
 /obj/structure/cargo_container/upp/tan/left,
 /turf/open/auto_turf/strata_grass/layer1,
@@ -1211,9 +1202,17 @@
 /turf/open/floor/strata/floor2,
 /area/strata/interior/research)
 "ady" = (
-/obj/structure/platform/stone/soro,
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 10
+	},
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d796a";
+	dir = 9;
+	pixel_x = -6;
+	pixel_y = -6
+	},
 /turf/open/gm/dirt/brown/variant_1,
-/area/strata/exterior/landing_zones/near_lz2)
+/area/strata/exterior/marsh/water_marshes)
 "adz" = (
 /obj/structure/window/framed/strata,
 /turf/open/floor/plating,
@@ -1251,9 +1250,11 @@
 /turf/open/floor/strata/fake_wood,
 /area/strata/interior/bball)
 "adE" = (
-/obj/structure/fence/slim/upp/door,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/marsh/water_marshes)
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 5
+	},
+/turf/open/gm/dirt/brown/variant_1,
+/area/strata/exterior/parts_storage_exterior)
 "adF" = (
 /obj/structure/desertdam/decals/road_edge{
 	pixel_x = 16
@@ -1276,9 +1277,18 @@
 /turf/open/floor/strata/blue1,
 /area/strata/interior/bball)
 "adH" = (
-/obj/structure/fence/slim/upp/door,
-/turf/open/gm/dirt/brown,
-/area/strata/exterior/marsh/water_marshes)
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 6
+	},
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	pixel_y = -13;
+	dir = 8;
+	pixel_x = 2
+	},
+/obj/item/lightstick/planted,
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/parts_storage_exterior)
 "adI" = (
 /turf/open/gm/dirt/brown/variant_5/east,
 /area/strata/exterior/landing_zones/near_lz2)
@@ -1301,17 +1311,11 @@
 /turf/open/floor/wood/wood_broken6,
 /area/strata/interior/wooden_ruins)
 "adN" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 10
+/obj/item/stack/catwalk{
+	color = "#c7ccca"
 	},
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d796a";
-	dir = 9;
-	pixel_x = -6;
-	pixel_y = -6
-	},
-/turf/open/gm/dirt/brown/variant_1,
-/area/strata/exterior/marsh/water_marshes)
+/turf/open/floor/strata/floor3/east,
+/area/strata/interior/parts_storage)
 "adO" = (
 /obj/structure/machinery/light/small{
 	dir = 1
@@ -1347,24 +1351,13 @@
 /turf/open/floor/strata/red1,
 /area/strata/interior/research)
 "adS" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 5
-	},
-/turf/open/gm/dirt/brown/variant_1,
-/area/strata/exterior/parts_storage_exterior)
+/obj/structure/fence/slim/upp,
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/water_marshes)
 "adT" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 6
-	},
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	pixel_y = -13;
-	dir = 8;
-	pixel_x = 2
-	},
-/obj/item/lightstick/planted,
-/turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/parts_storage_exterior)
+/obj/structure/fence/slim/upp/door,
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/water_marshes)
 "adU" = (
 /obj/structure/closet/secure_closet/security/soro,
 /obj/item/clothing/suit/storage/marine/faction/UPP/army,
@@ -1589,10 +1582,11 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/marsh/water)
 "aez" = (
-/obj/item/stack/catwalk{
-	color = "#c7ccca"
+/obj/structure/disposalpipe/segment{
+	dir = 4;
+	color = "#858680"
 	},
-/turf/open/floor/strata/floor3/east,
+/turf/open/floor/plating,
 /area/strata/interior/parts_storage)
 "aeA" = (
 /turf/open/gm/dirt/brown/variant_3,
@@ -1792,9 +1786,11 @@
 /turf/open/floor/strata/blue1,
 /area/strata/interior/research)
 "aff" = (
-/obj/structure/fence/slim/upp,
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = -4
+	},
 /turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/water_marshes)
+/area/strata/exterior/parts_storage_exterior)
 "afg" = (
 /obj/structure/machinery/door/airlock/almayer/maint/colony,
 /turf/open/floor/strata/multi_tiles,
@@ -1810,9 +1806,9 @@
 /turf/open/floor/strata/fake_wood,
 /area/strata/interior/bball)
 "afi" = (
-/obj/structure/fence/slim/upp/door,
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/water_marshes)
+/obj/structure/platform_decoration/stone/soro/east,
+/turf/open/gm/dirt/brown/variant_5,
+/area/strata/exterior/marsh/spring_marshes)
 "afj" = (
 /obj/structure/desertdam/decals/road_edge{
 	pixel_x = 16
@@ -2079,12 +2075,12 @@
 /turf/open/floor/strata/floor3/east,
 /area/strata/interior/research)
 "afU" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4;
-	color = "#858680"
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = -16;
+	pixel_y = 2
 	},
-/turf/open/floor/plating,
-/area/strata/interior/parts_storage)
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/parts_storage_exterior)
 "afV" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 1
@@ -2093,11 +2089,12 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/far_north_outpost)
 "afW" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = -4
+/obj/structure/machinery/weather_siren{
+	dir = 1;
+	pixel_y = 28
 	},
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/parts_storage_exterior)
+/turf/closed/wall/strata_outpost/reinforced,
+/area/strata/interior/parts_storage)
 "afX" = (
 /obj/structure/machinery/light/small{
 	dir = 1
@@ -2129,9 +2126,11 @@
 /turf/open/floor/strata/blue1,
 /area/strata/interior/research)
 "agb" = (
-/obj/structure/platform_decoration/stone/soro/east,
-/turf/open/gm/dirt/brown/variant_5,
-/area/strata/exterior/marsh/spring_marshes)
+/obj/structure/machinery/door/airlock/almayer/maint/colony{
+	dir = 2
+	},
+/turf/open/floor/strata/multi_tiles/southeast,
+/area/strata/interior/parts_storage)
 "agc" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 9
@@ -2397,12 +2396,9 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/far_north_outpost)
 "agS" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = -16;
-	pixel_y = 2
-	},
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/parts_storage_exterior)
+/obj/structure/platform/stone/soro/west,
+/turf/open/gm/dirt/brown,
+/area/strata/exterior/marsh/spring_marshes)
 "agT" = (
 /obj/effect/landmark/structure_spawner/setup/distress/xeno_weed_node,
 /turf/open/auto_turf/strata_grass/layer0_mud_alt,
@@ -2516,12 +2512,11 @@
 /turf/open/floor/strata/multi_tiles/southeast,
 /area/strata/interior/research)
 "ahg" = (
-/obj/structure/machinery/weather_siren{
-	dir = 1;
-	pixel_y = 28
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 6
 	},
-/turf/closed/wall/strata_outpost/reinforced,
-/area/strata/interior/parts_storage)
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/parts_storage_exterior)
 "ahh" = (
 /turf/open/floor/almayer/plate,
 /area/strata/interior/research)
@@ -2654,11 +2649,9 @@
 /turf/open/floor/strata/cyan2/east,
 /area/strata/interior/mining_outpost/canteen)
 "ahz" = (
-/obj/structure/machinery/door/airlock/almayer/maint/colony{
-	dir = 2
-	},
-/turf/open/floor/strata/multi_tiles/southeast,
-/area/strata/interior/parts_storage)
+/obj/item/lightstick/planted,
+/turf/open/gm/dirt/brown/variant_1,
+/area/strata/exterior/parts_storage_exterior)
 "ahA" = (
 /obj/effect/blocker/sorokyne_hot_water,
 /obj/effect/mist/steam{
@@ -2877,9 +2870,9 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/deep_jungle/old_tunnels)
 "aih" = (
-/obj/structure/platform/stone/soro/west,
-/turf/open/gm/dirt/brown,
-/area/strata/exterior/marsh/spring_marshes)
+/obj/structure/fence/slim/upp,
+/turf/open/asphalt/cement/cement3,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "aii" = (
 /obj/structure/machinery/computer/communications,
 /obj/structure/surface/table/reinforced/prison{
@@ -3063,11 +3056,9 @@
 /turf/closed/wall/strata_outpost/reinforced,
 /area/strata/interior/mining_outpost/canteen)
 "aiI" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 6
-	},
-/turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/parts_storage_exterior)
+/obj/structure/largecrate/random/secure,
+/turf/open/floor/strata/orange_cover,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "aiJ" = (
 /obj/structure/bed{
 	icon_state = "abed"
@@ -3075,9 +3066,12 @@
 /turf/open/floor/strata/floor3/east,
 /area/strata/interior/underground_dorms/med1)
 "aiK" = (
-/obj/item/lightstick/planted,
-/turf/open/gm/dirt/brown/variant_1,
-/area/strata/exterior/parts_storage_exterior)
+/obj/structure/largecrate/random/secure{
+	pixel_x = 5;
+	pixel_y = 3
+	},
+/turf/open/floor/strata/orange_cover,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "aiL" = (
 /obj/structure/machinery/weather_siren,
 /turf/closed/wall/strata_outpost,
@@ -3750,8 +3744,12 @@
 /turf/open/floor/strata/multi_tiles,
 /area/strata/interior/mining_outpost/maintenance)
 "akB" = (
-/obj/structure/fence/slim/upp,
-/turf/open/asphalt/cement/cement3,
+/obj/structure/surface/rack{
+	color = "#98a3ab"
+	},
+/obj/item/device/radio,
+/obj/structure/machinery/light,
+/turf/open/floor/strata/orange_cover,
 /area/strata/exterior/tcomms_engineering_parts_storage)
 "akC" = (
 /obj/effect/decal/strata_decals/mud_corner{
@@ -3804,7 +3802,11 @@
 /turf/open/gm/dirt/brown/variant_1,
 /area/strata/exterior/deep_jungle/tearlake)
 "akG" = (
-/obj/structure/largecrate/random/secure,
+/obj/structure/surface/rack{
+	color = "#98a3ab"
+	},
+/obj/effect/landmark/objective_landmark/medium,
+/obj/effect/landmark/item_pool_spawner/survivor_ammo/buckshot,
 /turf/open/floor/strata/orange_cover,
 /area/strata/exterior/tcomms_engineering_parts_storage)
 "akH" = (
@@ -3869,11 +3871,7 @@
 /turf/open/floor/strata/multi_tiles/southeast,
 /area/strata/interior/research)
 "akR" = (
-/obj/structure/largecrate/random/secure{
-	pixel_x = 5;
-	pixel_y = 3
-	},
-/turf/open/floor/strata/orange_cover,
+/turf/open/floor/strata/multi_tiles/southeast,
 /area/strata/exterior/tcomms_engineering_parts_storage)
 "akS" = (
 /obj/structure/machinery/light/small{
@@ -3890,11 +3888,8 @@
 /turf/open/floor/greengrid,
 /area/strata/interior/underground_dorms/botany)
 "akV" = (
-/obj/structure/surface/rack{
-	color = "#98a3ab"
-	},
-/obj/item/device/radio,
-/obj/structure/machinery/light,
+/obj/structure/largecrate/random/case/double,
+/obj/effect/decal/cleanable/dirt/alt_dirt,
 /turf/open/floor/strata/orange_cover,
 /area/strata/exterior/tcomms_engineering_parts_storage)
 "akW" = (
@@ -4012,13 +4007,9 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/far_north_outpost)
 "alj" = (
-/obj/structure/surface/rack{
-	color = "#98a3ab"
-	},
-/obj/effect/landmark/objective_landmark/medium,
-/obj/effect/landmark/item_pool_spawner/survivor_ammo/buckshot,
-/turf/open/floor/strata/orange_cover,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/machinery/power/power_generator/port_gen/pacman,
+/turf/open/asphalt/cement/cement14,
+/area/strata/exterior/outpost_platform)
 "alk" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
@@ -4116,8 +4107,11 @@
 /turf/open/floor/strata/floor3/east,
 /area/strata/interior/parts_storage)
 "alv" = (
-/turf/open/floor/strata/multi_tiles/southeast,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/barricade/wooden{
+	dir = 4
+	},
+/turf/open/asphalt/cement/cement12,
+/area/strata/exterior/outpost_platform)
 "alw" = (
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/cleanable/blood/gibs/core,
@@ -4181,10 +4175,9 @@
 /turf/open/floor/strata/white_cyan2/west,
 /area/strata/interior/mining_outpost)
 "alH" = (
-/obj/structure/largecrate/random/case/double,
-/obj/effect/decal/cleanable/dirt/alt_dirt,
-/turf/open/floor/strata/orange_cover,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/largecrate/random,
+/turf/open/asphalt/cement/cement12,
+/area/strata/exterior/outpost_platform)
 "alI" = (
 /obj/structure/blocker/invisible_wall,
 /obj/structure/platform/stone/soro/east,
@@ -4255,8 +4248,8 @@
 /turf/open/floor/strata/floor3/east,
 /area/strata/interior/outpost/med)
 "alR" = (
-/obj/structure/machinery/power/power_generator/port_gen/pacman,
-/turf/open/asphalt/cement/cement14,
+/obj/structure/largecrate/random,
+/turf/open/asphalt/cement/cement15,
 /area/strata/exterior/outpost_platform)
 "alS" = (
 /obj/effect/decal/strata_decals/mud_corner{
@@ -4691,11 +4684,9 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/deep_jungle/tearlake)
 "amX" = (
-/obj/structure/barricade/wooden{
-	dir = 4
-	},
-/turf/open/asphalt/cement/cement12,
-/area/strata/exterior/outpost_platform)
+/obj/structure/platform_decoration/stone/soro,
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/center)
 "amY" = (
 /obj/effect/decal/cleanable/blood{
 	layer = 3
@@ -4832,9 +4823,11 @@
 /turf/open/floor/strata/red1,
 /area/strata/interior/checkpoints/outpost)
 "anu" = (
-/obj/structure/largecrate/random,
-/turf/open/asphalt/cement/cement12,
-/area/strata/exterior/outpost_platform)
+/obj/structure/machinery/colony_floodlight,
+/obj/structure/platform/stone/soro/east,
+/obj/structure/platform/stone/soro,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/marsh/center)
 "anv" = (
 /obj/structure/surface/table/reinforced/prison{
 	color = "#98a3ab"
@@ -5010,9 +5003,9 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/marsh/water)
 "anS" = (
-/obj/structure/largecrate/random,
-/turf/open/asphalt/cement/cement15,
-/area/strata/exterior/outpost_platform)
+/obj/structure/platform/stone/soro/west,
+/turf/open/gm/dirt/brown/variant_5,
+/area/strata/exterior/marsh/spring_marshes)
 "anT" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
@@ -5260,9 +5253,8 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/restricted)
 "aoB" = (
-/obj/structure/platform_decoration/stone/soro,
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/center)
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "aoC" = (
 /obj/structure/surface/table/reinforced/prison{
 	color = "#98a3ab"
@@ -5481,11 +5473,9 @@
 /turf/open/asphalt/cement,
 /area/strata/interior/landing_zones/lz1)
 "apd" = (
-/obj/structure/machinery/colony_floodlight,
-/obj/structure/platform/stone/soro/east,
-/obj/structure/platform/stone/soro,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/marsh/center)
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "ape" = (
 /obj/effect/decal/cleanable/blood,
 /obj/item/lightstick/planted,
@@ -5522,9 +5512,11 @@
 /turf/open/asphalt/cement/cement12,
 /area/strata/interior/landing_zones/lz1)
 "apl" = (
-/obj/structure/platform/stone/soro/west,
-/turf/open/gm/dirt/brown/variant_5,
-/area/strata/exterior/marsh/spring_marshes)
+/obj/structure/fence/slim/upp/door{
+	dir = 4
+	},
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/parts_storage_cave)
 "apm" = (
 /turf/open/asphalt/cement/cement1,
 /area/strata/interior/landing_zones/lz1)
@@ -5740,8 +5732,12 @@
 /turf/open/floor/strata/floor2,
 /area/strata/interior/research)
 "apP" = (
-/turf/open/floor/strata/floor3/east,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = -14;
+	pixel_y = -2
+	},
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/parts_storage_exterior)
 "apQ" = (
 /obj/structure/platform/stone/soro/north,
 /obj/structure/platform/stone/soro/west,
@@ -5920,8 +5916,10 @@
 /turf/closed/wall/strata_outpost/reinforced,
 /area/strata/interior/checkpoints/north_armor)
 "aqq" = (
-/obj/effect/decal/cleanable/blood/oil,
-/turf/open/floor/strata/floor3/east,
+/obj/structure/fence/slim/upp/door{
+	dir = 4
+	},
+/turf/open/asphalt/cement/cement3,
 /area/strata/exterior/tcomms_engineering_parts_storage)
 "aqr" = (
 /obj/effect/decal/strata_decals/catwalk/prison,
@@ -6176,11 +6174,8 @@
 /turf/open/floor/strata/floor3,
 /area/strata/interior/research)
 "aqX" = (
-/obj/structure/fence/slim/upp/door{
-	dir = 4
-	},
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/parts_storage_cave)
+/turf/open/floor/strata/multi_tiles/west,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "aqY" = (
 /obj/structure/machinery/door/airlock/almayer/maint/colony{
 	dir = 2
@@ -6259,12 +6254,9 @@
 /turf/open/asphalt/cement,
 /area/strata/exterior/outpost_decks)
 "arl" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = -14;
-	pixel_y = -2
-	},
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/parts_storage_exterior)
+/obj/effect/decal/cleanable/dirt/alt_dirt,
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "arm" = (
 /obj/structure/pipes/standard/simple/hidden/cyan,
 /turf/open/asphalt/cement,
@@ -6285,17 +6277,18 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/relay_marshes)
 "arp" = (
-/obj/structure/fence/slim/upp/door{
-	dir = 4
-	},
-/turf/open/asphalt/cement/cement3,
+/turf/open/floor/strata/orange_edge/north,
 /area/strata/exterior/tcomms_engineering_parts_storage)
 "arq" = (
-/turf/open/floor/strata/multi_tiles/west,
+/obj/item/stool{
+	pixel_x = 2;
+	pixel_y = 15
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/strata/orange_edge/north,
 /area/strata/exterior/tcomms_engineering_parts_storage)
 "arr" = (
-/obj/effect/decal/cleanable/dirt/alt_dirt,
-/turf/open/floor/strata/floor3/east,
+/turf/open/floor/strata/orange_edge/northwest,
 /area/strata/exterior/tcomms_engineering_parts_storage)
 "ars" = (
 /obj/structure/surface/rack{
@@ -6338,8 +6331,17 @@
 /turf/open/floor/strata/red1,
 /area/strata/interior/outpost/security)
 "arw" = (
-/turf/open/floor/strata/orange_edge/north,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/barricade/wooden{
+	dir = 8
+	},
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	dir = 8;
+	pixel_y = 4;
+	pixel_x = -2
+	},
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/parts_storage_cave)
 "arx" = (
 /obj/effect/landmark/objective_landmark/far,
 /obj/structure/pipes/vents/pump{
@@ -6433,13 +6435,9 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/relay_marshes)
 "arI" = (
-/obj/item/stool{
-	pixel_x = 2;
-	pixel_y = 15
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/strata/orange_edge/north,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/platform/stone/soro/east,
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/center)
 "arJ" = (
 /obj/effect/decal/cleanable/blood/gibs/xeno/body,
 /turf/open/floor/strata/fake_wood,
@@ -6603,8 +6601,14 @@
 /turf/open/floor/prison/floor_plate,
 /area/strata/interior/mining_outpost)
 "asf" = (
-/turf/open/floor/strata/orange_edge/northwest,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 9
+	},
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 10
+	},
+/turf/open/gm/dirt/brown/variant_5/south,
+/area/strata/exterior/marsh/spring_marshes)
 "asg" = (
 /obj/structure/flora/bush/ausbushes/grassybush{
 	pixel_x = 5;
@@ -6662,17 +6666,15 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/far_north_outpost)
 "asp" = (
-/obj/structure/barricade/wooden{
-	dir = 8
-	},
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
 	dir = 8;
 	pixel_y = 4;
-	pixel_x = -2
+	pixel_x = 2
 	},
+/obj/item/lightstick/planted,
 /turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/parts_storage_cave)
+/area/strata/exterior/parts_storage_exterior)
 "asq" = (
 /obj/effect/blocker/sorokyne_hot_water,
 /obj/structure/platform/stone/soro/north,
@@ -6801,9 +6803,11 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/marsh/water)
 "asD" = (
-/obj/structure/platform/stone/soro/east,
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/center)
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 1
+	},
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/parts_storage_exterior)
 "asE" = (
 /obj/effect/blocker/sorokyne_hot_water,
 /obj/structure/platform/stone/soro/west,
@@ -7467,14 +7471,8 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/marsh/water)
 "auv" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 9
-	},
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 10
-	},
-/turf/open/gm/dirt/brown/variant_5/south,
-/area/strata/exterior/marsh/spring_marshes)
+/turf/open/floor/strata/orange_edge/east,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "auw" = (
 /obj/structure/pipes/standard/manifold/hidden/cyan{
 	dir = 8
@@ -7499,15 +7497,13 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/marsh/water)
 "auz" = (
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	dir = 8;
-	pixel_y = 4;
-	pixel_x = 2
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/generic{
+	color = "#5d524b";
+	alpha = 155
 	},
-/obj/item/lightstick/planted,
-/turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/parts_storage_exterior)
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "auA" = (
 /obj/structure/barricade/handrail/strata{
 	dir = 8
@@ -7738,11 +7734,10 @@
 /turf/open/asphalt/cement/cement15,
 /area/strata/exterior/deep_jungle/old_tunnels)
 "avg" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 1
-	},
-/turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/parts_storage_exterior)
+/obj/item/tool/wirecutters,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/strata/orange_edge/west,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "avh" = (
 /obj/structure/platform_decoration/stone/soro,
 /obj/effect/blocker/sorokyne_hot_water,
@@ -7858,8 +7853,9 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/relay_marshes)
 "avv" = (
-/turf/open/floor/strata/orange_edge/east,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/platform/stone/soro,
+/turf/open/gm/dirt/brown/variant_1,
+/area/strata/exterior/marsh/center)
 "avw" = (
 /obj/effect/landmark/structure_spawner/setup/distress/xeno_weed_node,
 /turf/open/auto_turf/strata_grass/layer0,
@@ -8094,13 +8090,9 @@
 /turf/open/floor/strata/floor3,
 /area/strata/interior/outpost/security)
 "awb" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/generic{
-	color = "#5d524b";
-	alpha = 155
-	},
-/turf/open/floor/strata/floor3/east,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/machinery/power/apc/no_power/north,
+/turf/open/floor/plating,
+/area/strata/exterior/parts_storage_exterior)
 "awc" = (
 /obj/structure/bookcase{
 	icon_state = "book-5"
@@ -8211,10 +8203,15 @@
 /turf/open/floor/plating,
 /area/strata/interior/outpost/maint)
 "awq" = (
-/obj/item/tool/wirecutters,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/strata/orange_edge/west,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/prop/hybrisa/misc/buildinggreebliessmall/smallvent2{
+	pixel_y = 25
+	},
+/obj/structure/machinery/light/small{
+	dir = 1;
+	pixel_x = -16
+	},
+/turf/open/floor/plating,
+/area/strata/exterior/parts_storage_exterior)
 "awr" = (
 /obj/structure/prop/colorable_rock/colorable/alt{
 	color = "#9d796a";
@@ -8540,9 +8537,9 @@
 /turf/open/floor/strata/floor3,
 /area/strata/interior/outpost/engi)
 "axk" = (
-/obj/structure/platform/stone/soro,
-/turf/open/gm/dirt/brown/variant_1,
-/area/strata/exterior/marsh/center)
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "axl" = (
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/deep_jungle/south)
@@ -8956,19 +8953,14 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/marsh/water)
 "ayr" = (
-/obj/structure/machinery/power/apc/no_power/north,
-/turf/open/floor/plating,
-/area/strata/exterior/parts_storage_exterior)
+/turf/open/floor/strata/orange_edge/west,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "ays" = (
-/obj/structure/prop/hybrisa/misc/buildinggreebliessmall/smallvent2{
-	pixel_y = 25
+/obj/structure/fence/slim/upp/door{
+	dir = 4
 	},
-/obj/structure/machinery/light/small{
-	dir = 1;
-	pixel_x = -16
-	},
-/turf/open/floor/plating,
-/area/strata/exterior/parts_storage_exterior)
+/turf/open/asphalt/cement,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "ayt" = (
 /obj/structure/platform_decoration/stone/soro/east,
 /obj/effect/blocker/sorokyne_hot_water,
@@ -8983,9 +8975,8 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/marsh/water)
 "ayv" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/strata/floor3/east,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/turf/open/floor/strata/orange_cover,
+/area/strata/exterior/south_outpost)
 "ayw" = (
 /obj/structure/barricade/handrail/strata{
 	dir = 4
@@ -9014,8 +9005,8 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/marsh/water)
 "ayz" = (
-/turf/open/floor/strata/orange_edge/west,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/turf/open/floor/strata/multi_tiles/southeast,
+/area/strata/exterior/south_outpost)
 "ayA" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
@@ -9034,11 +9025,9 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/landing_zones/near_lz2)
 "ayC" = (
-/obj/structure/fence/slim/upp/door{
-	dir = 4
-	},
-/turf/open/asphalt/cement,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/largecrate/random/barrel/brown,
+/turf/open/asphalt/cement/cement12,
+/area/strata/exterior/south_outpost)
 "ayD" = (
 /obj/structure/disposalpipe/junction{
 	dir = 1;
@@ -9134,8 +9123,13 @@
 /turf/open/floor/strata/floor3,
 /area/strata/interior/outpost/engi)
 "ayO" = (
-/turf/open/floor/strata/orange_cover,
-/area/strata/exterior/south_outpost)
+/obj/structure/machinery/weather_siren{
+	dir = 8;
+	pixel_x = -18;
+	pixel_y = 10
+	},
+/turf/closed/wall/strata_outpost/reinforced,
+/area/strata/exterior/tcomms_geosprings)
 "ayP" = (
 /obj/structure/flora/bush/ausbushes/grassybush,
 /obj/structure/flora/jungle/thickbush/large_jungle_bush{
@@ -9207,8 +9201,8 @@
 /turf/open/floor/strata/red1,
 /area/strata/interior/outpost/security)
 "azb" = (
-/turf/open/floor/strata/multi_tiles/southeast,
-/area/strata/exterior/south_outpost)
+/turf/closed/wall/strata_outpost/reinforced,
+/area/strata/exterior/tcomms_geosprings)
 "azc" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 9
@@ -9538,9 +9532,13 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/water_marshes)
 "azZ" = (
-/obj/structure/largecrate/random/barrel/brown,
-/turf/open/asphalt/cement/cement12,
-/area/strata/exterior/south_outpost)
+/obj/structure/pipes/standard/simple/hidden/cyan,
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = 14;
+	pixel_y = 7
+	},
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/spring_marshes)
 "aAa" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
@@ -9740,13 +9738,9 @@
 /turf/open/floor/strata/red1,
 /area/strata/interior/outpost/security)
 "aAD" = (
-/obj/structure/machinery/weather_siren{
-	dir = 8;
-	pixel_x = -18;
-	pixel_y = 10
-	},
+/obj/structure/sign/safety/storage,
 /turf/closed/wall/strata_outpost/reinforced,
-/area/strata/exterior/tcomms_geosprings)
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "aAE" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
@@ -9859,8 +9853,14 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/north_outpost)
 "aAS" = (
-/turf/closed/wall/strata_outpost/reinforced,
-/area/strata/exterior/tcomms_geosprings)
+/obj/structure/machinery/light/small{
+	dir = 8;
+	pixel_y = 8
+	},
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/spawner/random/tool,
+/turf/open/floor/strata/orange_cover,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "aAT" = (
 /obj/item/stack/sheet/wood,
 /obj/item/stack/rods,
@@ -10070,13 +10070,8 @@
 /turf/open/asphalt/cement,
 /area/strata/exterior/mining_outpost_exterior)
 "aBy" = (
-/obj/structure/pipes/standard/simple/hidden/cyan,
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = 14;
-	pixel_y = 7
-	},
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/spring_marshes)
+/turf/open/floor/strata/orange_edge/southeast,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "aBz" = (
 /obj/structure/flora/bush/ausbushes/reedbush,
 /turf/open/gm/coast/dirt/beachcorner2/south_west,
@@ -10314,8 +10309,7 @@
 /turf/open/gm/coast/dirt/beachcorner/north_east,
 /area/strata/exterior/deep_jungle/south)
 "aCl" = (
-/obj/structure/sign/safety/storage,
-/turf/closed/wall/strata_outpost/reinforced,
+/turf/open/floor/strata/orange_edge,
 /area/strata/exterior/tcomms_engineering_parts_storage)
 "aCm" = (
 /obj/effect/blocker/sorokyne_hot_water,
@@ -10373,13 +10367,7 @@
 /turf/open/floor/strata,
 /area/strata/exterior/deep_jungle/ruin)
 "aCu" = (
-/obj/structure/machinery/light/small{
-	dir = 8;
-	pixel_y = 8
-	},
-/obj/effect/decal/cleanable/blood/oil,
-/obj/effect/spawner/random/tool,
-/turf/open/floor/strata/orange_cover,
+/turf/open/floor/strata/orange_edge/southwest,
 /area/strata/exterior/tcomms_engineering_parts_storage)
 "aCv" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
@@ -10420,11 +10408,16 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/deep_jungle/north)
 "aCB" = (
-/turf/open/floor/strata/orange_edge/southeast,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/largecrate/random{
+	pixel_x = 1;
+	pixel_y = 2
+	},
+/turf/open/asphalt/cement,
+/area/strata/exterior/south_outpost)
 "aCC" = (
-/turf/open/floor/strata/orange_edge,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/structure/fence/slim/upp,
+/turf/open/asphalt/cement/cement1,
+/area/strata/exterior/south_outpost)
 "aCD" = (
 /obj/structure/closet,
 /turf/open/floor/strata,
@@ -10494,34 +10487,37 @@
 /turf/open/asphalt/cement,
 /area/strata/exterior/mining_outpost_exterior)
 "aCN" = (
-/turf/open/floor/strata/orange_edge/southwest,
-/area/strata/exterior/tcomms_engineering_parts_storage)
-"aCO" = (
-/obj/structure/largecrate/random{
-	pixel_x = 1;
-	pixel_y = 2
-	},
-/turf/open/asphalt/cement,
-/area/strata/exterior/south_outpost)
-"aCP" = (
-/obj/effect/decal/strata_decals/catwalk/prison,
-/turf/open/floor/strata/floor3,
-/area/strata/interior/research)
-"aCQ" = (
-/obj/structure/fence/slim/upp,
-/turf/open/asphalt/cement/cement1,
-/area/strata/exterior/south_outpost)
-"aCR" = (
-/obj/structure/machinery/light,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/north_outpost)
-"aCS" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = 16;
 	pixel_y = -10
 	},
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/center)
+"aCO" = (
+/obj/structure/fence/slim/upp,
+/turf/open/asphalt/cement/cement3,
+/area/strata/exterior/tcomms_geosprings)
+"aCP" = (
+/obj/effect/decal/strata_decals/catwalk/prison,
+/turf/open/floor/strata/floor3,
+/area/strata/interior/research)
+"aCQ" = (
+/obj/structure/largecrate/random,
+/obj/structure/machinery/light/small,
+/obj/item/clothing/head/hardhat{
+	pixel_x = -4;
+	pixel_y = 7
+	},
+/turf/open/floor/strata/orange_cover,
+/area/strata/exterior/tcomms_geosprings)
+"aCR" = (
+/obj/structure/machinery/light,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/north_outpost)
+"aCS" = (
+/obj/effect/landmark/static_comms/net_two,
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/tcomms_geosprings)
 "aCT" = (
 /obj/structure/prop/hybrisa/vehicles/Small_Truck/Turquoise_Cargo,
 /turf/open/floor/strata/multi_tiles/west,
@@ -10609,16 +10605,11 @@
 /turf/open/floor/strata/red1,
 /area/strata/interior/outpost/security)
 "aDh" = (
-/obj/structure/fence/slim/upp,
-/turf/open/asphalt/cement/cement3,
+/turf/open/floor/strata/floor3/east,
 /area/strata/exterior/tcomms_geosprings)
 "aDi" = (
-/obj/structure/largecrate/random,
-/obj/structure/machinery/light/small,
-/obj/item/clothing/head/hardhat{
-	pixel_x = -4;
-	pixel_y = 7
-	},
+/obj/structure/largecrate/random/barrel/brown,
+/obj/structure/machinery/power/apc/no_power/south,
 /turf/open/floor/strata/orange_cover,
 /area/strata/exterior/tcomms_geosprings)
 "aDj" = (
@@ -10710,8 +10701,8 @@
 /turf/open/floor/interior/plastic,
 /area/strata/interior/outpost/canteen)
 "aDu" = (
-/obj/effect/landmark/static_comms/net_two,
-/turf/open/floor/strata/floor3/east,
+/obj/structure/fence/slim/upp,
+/turf/open/asphalt/cement/cement1/north,
 /area/strata/exterior/tcomms_geosprings)
 "aDv" = (
 /turf/open/gm/coast/dirt/beachcorner,
@@ -10929,8 +10920,14 @@
 /turf/open/gm/dirt/brown/variant_2,
 /area/strata/exterior/deep_jungle/south)
 "aEe" = (
-/turf/open/floor/strata/floor3/east,
-/area/strata/exterior/tcomms_geosprings)
+/obj/structure/machinery/power/apc/no_power/west,
+/obj/item/stool{
+	pixel_x = 2;
+	pixel_y = 15
+	},
+/obj/effect/decal/cleanable/dirt/alt_dirt,
+/turf/open/floor/strata/orange_cover,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "aEf" = (
 /obj/structure/barricade/handrail/strata,
 /obj/structure/machinery/light{
@@ -11091,10 +11088,10 @@
 /turf/open/auto_turf/strata_grass/layer0,
 /area/strata/exterior/deep_jungle/west)
 "aEC" = (
-/obj/structure/largecrate/random/barrel/brown,
-/obj/structure/machinery/power/apc/no_power/south,
-/turf/open/floor/strata/orange_cover,
-/area/strata/exterior/tcomms_geosprings)
+/obj/effect/decal/cleanable/dirt/alt_dirt,
+/obj/structure/largecrate/random/case,
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/tcomms_engineering_parts_storage)
 "aED" = (
 /obj/structure/flora/jungle/thickbush/large_jungle_bush{
 	color = "#648c57";
@@ -11155,17 +11152,12 @@
 /area/strata/interior/mining_outpost)
 "aEM" = (
 /obj/structure/fence/slim/upp,
-/turf/open/asphalt/cement/cement1/north,
-/area/strata/exterior/tcomms_geosprings)
-"aEN" = (
-/obj/structure/machinery/power/apc/no_power/west,
-/obj/item/stool{
-	pixel_x = 2;
-	pixel_y = 15
-	},
-/obj/effect/decal/cleanable/dirt/alt_dirt,
-/turf/open/floor/strata/orange_cover,
+/turf/open/asphalt/cement,
 /area/strata/exterior/tcomms_engineering_parts_storage)
+"aEN" = (
+/obj/structure/fence/slim/upp,
+/turf/open/gm/dirt/brown,
+/area/strata/exterior/parts_storage_cave)
 "aEO" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d796a";
@@ -11190,10 +11182,11 @@
 /turf/open/asphalt/cement,
 /area/strata/exterior/mining_outpost_exterior)
 "aES" = (
-/obj/effect/decal/cleanable/dirt/alt_dirt,
-/obj/structure/largecrate/random/case,
-/turf/open/floor/strata/floor3/east,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 9
+	},
+/turf/open/gm/dirt/brown/variant_1,
+/area/strata/exterior/marsh/center)
 "aET" = (
 /obj/structure/machinery/light{
 	dir = 4
@@ -11208,9 +11201,12 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/north_outpost)
 "aEV" = (
-/obj/structure/fence/slim/upp,
-/turf/open/asphalt/cement,
-/area/strata/exterior/tcomms_engineering_parts_storage)
+/obj/item/tool/warning_cone{
+	pixel_x = 4;
+	pixel_y = -1
+	},
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/center)
 "aEW" = (
 /obj/structure/machinery/door/airlock/almayer/maint/colony{
 	dir = 2;
@@ -11605,9 +11601,9 @@
 /turf/open/floor/strata,
 /area/strata/interior/parts_storage)
 "aFV" = (
-/obj/structure/fence/slim/upp,
-/turf/open/gm/dirt/brown,
-/area/strata/exterior/parts_storage_cave)
+/obj/effect/decal/cleanable/dirt/alt_dirt,
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/tcomms_geosprings)
 "aFW" = (
 /obj/structure/machinery/big_computers/computerblack/computer3{
 	icon_state = "blacksensor_comp3_off"
@@ -11640,11 +11636,12 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/north_outpost)
 "aGc" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 9
+/obj/item/tool/warning_cone{
+	pixel_x = 4;
+	pixel_y = 9
 	},
-/turf/open/gm/dirt/brown/variant_1,
-/area/strata/exterior/marsh/center)
+/turf/open/floor/strata/orange_cover,
+/area/strata/exterior/tcomms_geosprings)
 "aGd" = (
 /obj/effect/decal/cleanable/ammo_casing/bullet,
 /turf/open/auto_turf/strata_grass/layer1,
@@ -11746,12 +11743,10 @@
 /turf/open/floor/strata,
 /area/strata/interior/outpost/engi)
 "aGs" = (
-/obj/item/tool/warning_cone{
-	pixel_x = 4;
-	pixel_y = -1
-	},
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/center)
+/obj/effect/decal/cleanable/blood,
+/obj/structure/platform_decoration/stone/soro,
+/turf/open/gm/dirt/brown,
+/area/strata/exterior/parts_storage_cave)
 "aGt" = (
 /obj/structure/platform/metal/strata/north,
 /turf/open/gm/river/soro,
@@ -12061,9 +12056,11 @@
 /turf/open/floor/strata/floor3/east,
 /area/strata/interior/underground_dorms/sec2)
 "aHm" = (
-/obj/effect/decal/cleanable/dirt/alt_dirt,
-/turf/open/floor/strata/floor3/east,
-/area/strata/exterior/tcomms_geosprings)
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 5
+	},
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/center)
 "aHn" = (
 /obj/structure/flora/jungle/thickbush/large_jungle_bush{
 	color = "#648c57";
@@ -12075,12 +12072,11 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/center)
 "aHo" = (
-/obj/item/tool/warning_cone{
-	pixel_x = 4;
-	pixel_y = 9
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 5
 	},
-/turf/open/floor/strata/orange_cover,
-/area/strata/exterior/tcomms_geosprings)
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/marsh/center)
 "aHp" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass,
 /turf/open/auto_turf/strata_grass/layer1,
@@ -12116,10 +12112,11 @@
 /turf/open/floor/plating,
 /area/strata/exterior/outpost_decks)
 "aHv" = (
-/obj/effect/decal/cleanable/blood,
-/obj/structure/platform_decoration/stone/soro,
-/turf/open/gm/dirt/brown,
-/area/strata/exterior/parts_storage_cave)
+/obj/structure/fence/slim/upp/door{
+	dir = 4
+	},
+/turf/open/asphalt/cement/cement3,
+/area/strata/exterior/tcomms_geosprings)
 "aHw" = (
 /obj/item/ammo_box/magazine/ak4047/empty{
 	pixel_x = 4;
@@ -12420,11 +12417,9 @@
 /turf/open/gm/dirt/brown/variant_1,
 /area/strata/exterior/marsh/spring_marshes)
 "aIw" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
-	dir = 5
-	},
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/center)
+/obj/effect/decal/cleanable/blood/oil/streak,
+/turf/open/floor/plating/asteroidwarning/southwest,
+/area/strata/exterior/tcomms_geosprings)
 "aIx" = (
 /obj/effect/decal/strata_decals/mud_corner{
 	dir = 6
@@ -12551,11 +12546,8 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/deep_jungle/east)
 "aIP" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 5
-	},
-/turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/marsh/center)
+/turf/open/floor/plating/asteroidwarning,
+/area/strata/exterior/tcomms_geosprings)
 "aIQ" = (
 /obj/structure/largecrate/random/case/double,
 /turf/open/floor/strata,
@@ -12579,10 +12571,7 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/flight_control_exterior)
 "aIU" = (
-/obj/structure/fence/slim/upp/door{
-	dir = 4
-	},
-/turf/open/asphalt/cement/cement3,
+/turf/open/floor/plating/asteroidwarning/southeast,
 /area/strata/exterior/tcomms_geosprings)
 "aIV" = (
 /turf/open/floor/strata/floor3,
@@ -12960,12 +12949,18 @@
 /turf/open/floor/strata/purp2,
 /area/strata/interior/planet_core_research_station)
 "aJV" = (
-/obj/effect/decal/cleanable/blood/oil/streak,
-/turf/open/floor/plating/asteroidwarning/southwest,
+/obj/structure/fence/slim/upp/door{
+	dir = 4
+	},
+/turf/open/asphalt/cement/cement1/north,
 /area/strata/exterior/tcomms_geosprings)
 "aJW" = (
-/turf/open/floor/plating/asteroidwarning,
-/area/strata/exterior/tcomms_geosprings)
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 8
+	},
+/obj/structure/platform_decoration/metal/strata,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/south_outpost)
 "aJX" = (
 /obj/structure/barricade/handrail/strata{
 	dir = 1
@@ -12988,8 +12983,9 @@
 /turf/open/floor/strata/fake_wood,
 /area/strata/interior/outpost/canteen)
 "aKa" = (
-/turf/open/floor/plating/asteroidwarning/southeast,
-/area/strata/exterior/tcomms_geosprings)
+/obj/structure/platform/metal/strata,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/south_outpost)
 "aKb" = (
 /obj/structure/bed/chair{
 	dir = 4
@@ -13174,11 +13170,15 @@
 /turf/open/floor/strata,
 /area/strata/interior/outpost/engi)
 "aKB" = (
-/obj/structure/fence/slim/upp/door{
-	dir = 4
+/obj/structure/largecrate/random,
+/obj/structure/barricade/handrail/strata{
+	dir = 1
 	},
-/turf/open/asphalt/cement/cement1/north,
-/area/strata/exterior/tcomms_geosprings)
+/obj/effect/spawner/random/powercell{
+	pixel_y = 10
+	},
+/turf/open/asphalt/cement/cement4,
+/area/strata/interior/outpost/med)
 "aKC" = (
 /obj/effect/decal/cleanable/blood/drip{
 	pixel_x = -7;
@@ -13358,12 +13358,9 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/strata/interior/outpost/canteen)
 "aKY" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
-	dir = 8
-	},
-/obj/structure/platform_decoration/metal/strata,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/south_outpost)
+/obj/structure/fence/slim/upp,
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/outpost_platform)
 "aKZ" = (
 /obj/item/reagent_container/glass/bucket/janibucket,
 /turf/open/floor/strata,
@@ -13623,9 +13620,9 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/marsh/spring_marshes)
 "aLL" = (
-/obj/structure/platform/metal/strata,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/south_outpost)
+/obj/docking_port/stationary/marine_dropship/multiz/lz2,
+/turf/open_space,
+/area/sky)
 "aLM" = (
 /obj/structure/pipes/standard/simple/hidden/cyan,
 /obj/effect/decal/strata_decals/mud_corner{
@@ -13773,9 +13770,11 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/parts_storage_cave)
 "aMi" = (
-/obj/structure/fence/slim/upp,
-/turf/open/floor/strata/floor3/east,
-/area/strata/exterior/outpost_platform)
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 4
+	},
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/marsh/center)
 "aMj" = (
 /obj/structure/pipes/vents/pump{
 	dir = 4
@@ -13968,6 +13967,10 @@
 	},
 /turf/open/asphalt/cement,
 /area/strata/exterior/mining_outpost_exterior)
+"aMP" = (
+/obj/structure/flora/grass/tallgrass/jungle_alt,
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/marsh/center)
 "aMQ" = (
 /obj/structure/pipes/standard/simple/hidden/cyan{
 	dir = 5
@@ -14111,10 +14114,16 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/mining_outpost_exterior)
 "aNm" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	pixel_x = 4;
+	pixel_y = -4;
 	dir = 4
 	},
-/turf/open/auto_turf/strata_grass/layer1,
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 9
+	},
+/turf/open/gm/dirt/brown,
 /area/strata/exterior/marsh/center)
 "aNn" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
@@ -14159,9 +14168,8 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/marsh/center)
 "aNu" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt,
-/turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/marsh/center)
+/turf/open/floor/plating/asteroidwarning/west,
+/area/strata/exterior/tcomms_geosprings)
 "aNv" = (
 /obj/structure/surface/table/woodentable,
 /obj/item/reagent_container/food/drinks/bottle/vodka,
@@ -14722,17 +14730,8 @@
 /turf/open/gm/dirt/brown/variant_5/south,
 /area/strata/exterior/parts_storage_cave)
 "aOW" = (
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	pixel_x = 4;
-	pixel_y = -4;
-	dir = 4
-	},
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
-	dir = 9
-	},
-/turf/open/gm/dirt/brown,
-/area/strata/exterior/marsh/center)
+/turf/open/floor/plating/asteroidfloor,
+/area/strata/exterior/tcomms_geosprings)
 "aOX" = (
 /obj/structure/platform/stone/soro/north,
 /obj/structure/prop/colorable_rock/colorable{
@@ -14840,7 +14839,7 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/marsh/center)
 "aPm" = (
-/turf/open/floor/plating/asteroidwarning/west,
+/turf/open/floor/plating/asteroidwarning/east,
 /area/strata/exterior/tcomms_geosprings)
 "aPn" = (
 /obj/effect/blocker/sorokyne_hot_water,
@@ -15277,8 +15276,8 @@
 /turf/open/floor/strata/multi_tiles/southwest,
 /area/strata/interior/outpost/maint)
 "aQq" = (
-/turf/open/floor/plating/asteroidfloor,
-/area/strata/exterior/tcomms_geosprings)
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/outpost_platform)
 "aQr" = (
 /obj/item/stack/sheet/wood,
 /turf/open/floor/strata/white_cyan1/east,
@@ -15504,8 +15503,14 @@
 /turf/open/floor/strata,
 /area/strata/interior/outpost/engi)
 "aRd" = (
-/turf/open/floor/plating/asteroidwarning/east,
-/area/strata/exterior/tcomms_geosprings)
+/obj/structure/flora/jungle/thickbush/large_jungle_bush{
+	color = "#648c57";
+	icon_state = "bush2";
+	pixel_x = -17;
+	pixel_y = -4
+	},
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/outpost_platform)
 "aRe" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d796a";
@@ -15523,8 +15528,11 @@
 /turf/open/floor/plating/plating_catwalk/strata,
 /area/strata/interior/outpost/admin)
 "aRg" = (
-/turf/open/floor/strata/floor3/east,
-/area/strata/exterior/outpost_platform)
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 6
+	},
+/turf/open/gm/dirt/brown/variant_1,
+/area/strata/exterior/marsh/center)
 "aRh" = (
 /obj/structure/machinery/colony_floodlight,
 /turf/open/gm/dirt/brown,
@@ -15579,14 +15587,11 @@
 /turf/closed/wall/strata_ice/rock,
 /area/sky/level4)
 "aRp" = (
-/obj/structure/flora/jungle/thickbush/large_jungle_bush{
-	color = "#648c57";
-	icon_state = "bush2";
-	pixel_x = -17;
-	pixel_y = -4
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 8
 	},
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/outpost_platform)
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/marsh/center)
 "aRq" = (
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/south_outpost)
@@ -15741,11 +15746,10 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/crash)
 "aRO" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
-	dir = 6
-	},
-/turf/open/gm/dirt/brown/variant_1,
-/area/strata/exterior/marsh/center)
+/obj/effect/decal/cleanable/dirt/alt_dirt,
+/obj/structure/largecrate/random/barrel/brown,
+/turf/open/floor/plating/asteroidwarning/northwest,
+/area/strata/exterior/tcomms_geosprings)
 "aRP" = (
 /obj/item/lightstick/planted,
 /obj/structure/platform/metal/strata/north,
@@ -15869,11 +15873,8 @@
 /turf/open/floor/prison/darkyellowfull2,
 /area/strata/interior/outpost/engi)
 "aSf" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 8
-	},
-/turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/marsh/center)
+/turf/open/floor/plating/asteroidwarning/north,
+/area/strata/exterior/tcomms_geosprings)
 "aSg" = (
 /obj/structure/platform/metal/strata,
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
@@ -16225,10 +16226,16 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/south_outpost)
 "aTe" = (
-/obj/effect/decal/cleanable/dirt/alt_dirt,
-/obj/structure/largecrate/random/barrel/brown,
-/turf/open/floor/plating/asteroidwarning/northwest,
-/area/strata/exterior/tcomms_geosprings)
+/obj/effect/decal/cleanable/generic{
+	color = "#5d524b";
+	alpha = 155
+	},
+/obj/item/tool/warning_cone{
+	pixel_x = -11;
+	pixel_y = 13
+	},
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/spring_marshes)
 "aTf" = (
 /obj/structure/machinery/door/airlock/almayer/maint/colony{
 	dir = 2;
@@ -16535,8 +16542,8 @@
 /turf/open/floor/strata/blue1,
 /area/strata/interior/outpost/admin)
 "aTV" = (
-/turf/open/floor/plating/asteroidwarning/north,
-/area/strata/exterior/tcomms_geosprings)
+/turf/closed/wall/strata_outpost/reinforced,
+/area/strata/exterior/marsh/center)
 "aTW" = (
 /obj/structure/machinery/door/airlock/almayer/generic/rusted_white{
 	dir = 1
@@ -17051,16 +17058,17 @@
 /turf/open/asphalt/cement,
 /area/strata/exterior/flight_control_exterior)
 "aVm" = (
-/obj/effect/decal/cleanable/generic{
-	color = "#5d524b";
-	alpha = 155
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	pixel_x = -3;
+	pixel_y = 4;
+	dir = 4
 	},
-/obj/item/tool/warning_cone{
-	pixel_x = -11;
-	pixel_y = 13
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 8
 	},
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/spring_marshes)
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/marsh/center)
 "aVn" = (
 /obj/structure/filingcabinet,
 /obj/structure/barricade/handrail/strata{
@@ -17126,8 +17134,9 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/outpost_platform)
 "aVv" = (
-/turf/closed/wall/strata_outpost/reinforced,
-/area/strata/exterior/marsh/center)
+/obj/structure/fence/slim/upp,
+/turf/open/asphalt/cement/cement4,
+/area/strata/exterior/tcomms_geosprings)
 "aVw" = (
 /obj/structure/platform/metal/strata/north,
 /turf/open/auto_turf/strata_grass/layer1,
@@ -17327,17 +17336,9 @@
 /turf/open/floor/strata/orange_cover,
 /area/strata/exterior/marsh/river)
 "aVZ" = (
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	pixel_x = -3;
-	pixel_y = 4;
-	dir = 4
-	},
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 8
-	},
-/turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/marsh/center)
+/obj/structure/fence/slim/upp/door,
+/turf/open/asphalt/cement/cement4,
+/area/strata/exterior/tcomms_geosprings)
 "aWa" = (
 /obj/structure/bed/hybrisa/hospital/hospitaldivider,
 /turf/open/auto_turf/strata_grass/layer0_mud,
@@ -17369,8 +17370,12 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/river)
 "aWg" = (
-/obj/structure/fence/slim/upp,
-/turf/open/asphalt/cement/cement4,
+/obj/structure/machinery/weather_siren{
+	dir = 4;
+	pixel_x = 18;
+	pixel_y = 10
+	},
+/turf/closed/wall/strata_outpost/reinforced,
 /area/strata/exterior/tcomms_geosprings)
 "aWh" = (
 /obj/structure/prop/colorable_rock/colorable{
@@ -17486,9 +17491,9 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/south_outpost)
 "aWy" = (
-/obj/structure/fence/slim/upp/door,
-/turf/open/asphalt/cement/cement4,
-/area/strata/exterior/tcomms_geosprings)
+/obj/docking_port/stationary/marine_dropship/multiz/lz1,
+/turf/open_space,
+/area/sky)
 "aWz" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = 11;
@@ -17742,13 +17747,12 @@
 /turf/open/floor/strata/multi_tiles/southwest,
 /area/strata/interior/outpost/maint)
 "aXo" = (
-/obj/structure/machinery/weather_siren{
-	dir = 4;
-	pixel_x = 18;
-	pixel_y = 10
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = 13;
+	pixel_y = -13
 	},
-/turf/closed/wall/strata_outpost/reinforced,
-/area/strata/exterior/tcomms_geosprings)
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/center)
 "aXp" = (
 /turf/closed/wall/strata_outpost,
 /area/strata/interior/underground_dorms/admin4)
@@ -17796,6 +17800,12 @@
 /obj/structure/machinery/power/apc/no_power/east,
 /turf/open/floor/strata/floor3,
 /area/strata/interior/landing_zones/near_lz1)
+"aXy" = (
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 5
+	},
+/turf/open/gm/dirt/brown/variant_3,
+/area/strata/exterior/marsh/center)
 "aXz" = (
 /obj/structure/machinery/colony_floodlight,
 /turf/open/gm/dirt/brown/variant_2,
@@ -17986,11 +17996,16 @@
 /turf/open/gm/dirt/brown/variant_2,
 /area/strata/exterior/lz_caves)
 "aYe" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = 13;
-	pixel_y = -13
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	pixel_y = -5;
+	dir = 8;
+	pixel_x = -31
 	},
-/turf/open/auto_turf/strata_grass/layer0_mud,
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 9
+	},
+/turf/open/gm/dirt/brown,
 /area/strata/exterior/marsh/center)
 "aYf" = (
 /obj/structure/machinery/door/airlock/dropship_hatch{
@@ -18328,10 +18343,11 @@
 /turf/open/floor/strata/white_cyan2/west,
 /area/strata/interior/outpost/canteen/bar)
 "aZc" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
-	dir = 5
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = 19;
+	pixel_y = 13
 	},
-/turf/open/gm/dirt/brown/variant_3,
+/turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/center)
 "aZd" = (
 /turf/closed/shuttle/ert{
@@ -18376,28 +18392,23 @@
 /turf/open/gm/dirt/brown/variant_5,
 /area/strata/exterior/marsh/spring_marshes)
 "aZj" = (
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	pixel_y = -5;
-	dir = 8;
-	pixel_x = -31
-	},
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 9
-	},
-/turf/open/gm/dirt/brown,
-/area/strata/exterior/marsh/center)
-"aZk" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = 19;
-	pixel_y = 13
-	},
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/center)
-"aZl" = (
 /obj/item/trash/cigbutt,
 /turf/open/floor/strata/multi_tiles/southeast,
 /area/strata/exterior/outpost_platform)
+"aZk" = (
+/obj/effect/spawner/random/powercell,
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/planet_core_research_station)
+"aZl" = (
+/obj/effect/decal/cleanable/generic{
+	color = "#5d524b";
+	alpha = 155
+	},
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 6
+	},
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/marsh/center)
 "aZm" = (
 /obj/structure/machinery/landinglight/delayone{
 	dir = 1
@@ -18435,14 +18446,13 @@
 /turf/open/floor/strata/white_cyan2/west,
 /area/strata/interior/outpost/canteen/bar)
 "aZs" = (
-/obj/effect/decal/cleanable/generic{
-	color = "#5d524b";
-	alpha = 155
-	},
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+/obj/effect/decal/strata_decals/mud_corner{
 	dir = 6
 	},
-/turf/open/auto_turf/strata_grass/layer1,
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 10
+	},
+/turf/open/gm/dirt/brown/variant_2,
 /area/strata/exterior/marsh/center)
 "aZt" = (
 /obj/structure/pipes/standard/simple/hidden/cyan{
@@ -18834,12 +18844,9 @@
 /area/strata/exterior/flight_control_exterior)
 "baw" = (
 /obj/effect/decal/strata_decals/mud_corner{
-	dir = 6
+	dir = 8
 	},
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
-	dir = 10
-	},
-/turf/open/gm/dirt/brown/variant_2,
+/turf/open/gm/dirt/brown/variant_1,
 /area/strata/exterior/marsh/center)
 "bax" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
@@ -18866,21 +18873,19 @@
 /turf/open/floor/strata/floor3/east,
 /area/strata/interior/underground_dorms/sec2)
 "baA" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 8
-	},
-/turf/open/gm/dirt/brown/variant_1,
-/area/strata/exterior/marsh/center)
-"baB" = (
-/turf/open/gm/dirt/brown/variant_5/south,
-/area/strata/exterior/deep_jungle/platform_east)
-"baC" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = -11;
 	pixel_y = 20
 	},
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/center)
+"baB" = (
+/turf/open/gm/dirt/brown/variant_5/south,
+/area/strata/exterior/deep_jungle/platform_east)
+"baC" = (
+/obj/structure/platform_decoration/metal/strata/west,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/marsh/spring_marshes)
 "baD" = (
 /obj/structure/flora/jungle/thickbush/large_jungle_bush{
 	color = "#648c57";
@@ -18923,9 +18928,9 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/lz_caves)
 "baK" = (
-/obj/structure/platform_decoration/metal/strata/west,
+/obj/structure/platform/metal/strata/north,
 /turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/marsh/spring_marshes)
+/area/strata/exterior/south_outpost)
 "baL" = (
 /obj/structure/surface/table/reinforced/prison{
 	color = "#98a3ab"
@@ -19028,7 +19033,10 @@
 /turf/open/floor/strata/floor3,
 /area/strata/interior/outpost/engi/drome)
 "bba" = (
-/obj/structure/platform/metal/strata/north,
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 9
+	},
+/obj/structure/platform_decoration/metal/strata/east,
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/south_outpost)
 "bbb" = (
@@ -19056,12 +19064,10 @@
 /turf/closed/wall/strata_outpost/reinforced,
 /area/strata/interior/outpost/med)
 "bbe" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
-	dir = 9
-	},
-/obj/structure/platform_decoration/metal/strata/east,
+/obj/structure/flora/bush/ausbushes/var3/fullgrass,
+/obj/structure/platform_decoration/metal/strata/north,
 /turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/south_outpost)
+/area/strata/exterior/outpost_platform)
 "bbf" = (
 /obj/structure/flora/bush/ausbushes/grassybush{
 	icon_state = "fernybush_3"
@@ -19073,10 +19079,12 @@
 /turf/open/gm/dirt/brown/variant_1,
 /area/strata/exterior/deep_jungle/platform_east)
 "bbh" = (
-/obj/structure/flora/bush/ausbushes/var3/fullgrass,
-/obj/structure/platform_decoration/metal/strata/north,
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = 19;
+	pixel_y = 13
+	},
 /turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/outpost_platform)
+/area/strata/exterior/marsh/center)
 "bbi" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 5
@@ -19244,12 +19252,9 @@
 /turf/open/floor/strata,
 /area/strata/exterior/outpost_decks)
 "bbJ" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = 19;
-	pixel_y = 13
-	},
+/obj/structure/platform/metal/strata/east,
 /turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/marsh/center)
+/area/strata/exterior/marsh/spring_marshes)
 "bbK" = (
 /obj/structure/machinery/light/small{
 	dir = 1
@@ -19271,9 +19276,9 @@
 /turf/open/floor/strata/floor2,
 /area/strata/interior/underground_dorms/admin4)
 "bbO" = (
-/obj/structure/platform/metal/strata/east,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/marsh/spring_marshes)
+/obj/structure/fence/slim/upp,
+/turf/open/asphalt/cement/cement3,
+/area/strata/exterior/tcomms_vehicle_yard)
 "bbP" = (
 /obj/structure/machinery/door/airlock/almayer/generic/glass/rusted_window,
 /turf/open/floor/strata/multi_tiles/west,
@@ -19304,9 +19309,9 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/outpost_decks)
 "bbT" = (
-/obj/structure/fence/slim/upp,
-/turf/open/asphalt/cement/cement3,
-/area/strata/exterior/tcomms_vehicle_yard)
+/obj/structure/machinery/power/apc/no_power/west,
+/turf/open/floor/strata/orange_cover,
+/area/strata/exterior/marsh/crash)
 "bbU" = (
 /obj/effect/landmark/structure_spawner/setup/distress/xeno_weed_node,
 /turf/open/gm/dirt/brown,
@@ -19337,9 +19342,9 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/river)
 "bca" = (
-/obj/structure/machinery/power/apc/no_power/west,
-/turf/open/floor/strata/orange_cover,
-/area/strata/exterior/marsh/crash)
+/obj/structure/fence/slim/upp,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/marsh/center)
 "bcb" = (
 /obj/structure/sign/nosmoking_2,
 /turf/closed/wall/strata_outpost,
@@ -19359,8 +19364,8 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/deep_jungle/carplake_east)
 "bcg" = (
-/obj/structure/fence/slim/upp,
-/turf/open/auto_turf/strata_grass/layer1,
+/obj/structure/fence/slim/upp/door,
+/turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/center)
 "bch" = (
 /obj/structure/pipes/standard/simple/hidden/cyan,
@@ -19435,7 +19440,7 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/river)
 "bct" = (
-/obj/structure/fence/slim/upp/door,
+/obj/structure/fence/slim/upp,
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/center)
 "bcu" = (
@@ -19451,26 +19456,26 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/river)
 "bcw" = (
-/obj/structure/fence/slim/upp,
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/center)
-"bcx" = (
 /obj/effect/decal/strata_decals/mud_corner{
 	dir = 9
 	},
 /turf/open/gm/dirt/brown/variant_2,
 /area/strata/exterior/marsh/center)
-"bcy" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer0,
-/area/strata/exterior/deep_jungle/platform)
-"bcz" = (
+"bcx" = (
 /obj/effect/decal/strata_decals/mud_corner{
 	dir = 9
 	},
 /obj/structure/fence/slim/upp,
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/marsh/center)
+"bcy" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/strata_grass/layer0,
+/area/strata/exterior/deep_jungle/platform)
+"bcA" = (
+/obj/structure/fence/slim/upp,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/marsh/crash)
 "bcB" = (
 /obj/structure/pipes/standard/simple/hidden/cyan,
 /turf/open/auto_turf/strata_grass/layer0_mud,
@@ -19774,9 +19779,14 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/flight_control_exterior)
 "bdx" = (
-/obj/structure/fence/slim/upp,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/marsh/crash)
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	dir = 8;
+	pixel_y = 3;
+	pixel_x = -1
+	},
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/marsh/spring_marshes)
 "bdy" = (
 /turf/open/gm/dirt/brown/variant_5/south,
 /area/strata/exterior/deep_jungle/carplake_east)
@@ -19896,13 +19906,8 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/shed_five_caves)
 "bdQ" = (
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	dir = 8;
-	pixel_y = 3;
-	pixel_x = -1
-	},
-/turf/open/gm/dirt/brown/variant_2,
+/obj/item/lightstick/planted,
+/turf/open/gm/dirt/brown/variant_5/east,
 /area/strata/exterior/marsh/spring_marshes)
 "bdR" = (
 /obj/structure/inflatable/door,
@@ -20028,9 +20033,9 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/marsh/river)
 "bep" = (
-/obj/item/lightstick/planted,
-/turf/open/gm/dirt/brown/variant_5/east,
-/area/strata/exterior/marsh/spring_marshes)
+/obj/structure/fence/slim/upp,
+/turf/open/gm/dirt/brown,
+/area/strata/exterior/marsh/crash)
 "beq" = (
 /obj/structure/pipes/standard/simple/hidden/cyan,
 /obj/structure/machinery/door/airlock/hybrisa/generic{
@@ -20057,9 +20062,12 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/crash)
 "bev" = (
-/obj/structure/fence/slim/upp,
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 9
+	},
+/obj/structure/platform_decoration/stone/soro/west,
 /turf/open/gm/dirt/brown,
-/area/strata/exterior/marsh/crash)
+/area/strata/exterior/marsh/spring_marshes)
 "bew" = (
 /obj/effect/decal/cleanable/generic{
 	color = "#5d524b";
@@ -20085,10 +20093,10 @@
 /area/strata/interior/research)
 "bez" = (
 /obj/effect/decal/strata_decals/mud_corner{
-	dir = 9
+	dir = 6
 	},
-/obj/structure/platform_decoration/stone/soro/west,
-/turf/open/gm/dirt/brown,
+/obj/structure/platform/stone/soro/north,
+/turf/open/gm/dirt/brown/variant_5/east,
 /area/strata/exterior/marsh/spring_marshes)
 "beA" = (
 /obj/structure/bed{
@@ -20180,12 +20188,8 @@
 /turf/closed/wall/strata_outpost,
 /area/strata/interior/landing_zones/near_lz1)
 "beM" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 6
-	},
-/obj/structure/platform/stone/soro/north,
 /turf/open/gm/dirt/brown/variant_5/east,
-/area/strata/exterior/marsh/spring_marshes)
+/area/strata/exterior/marsh/crash)
 "beN" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = -3;
@@ -20194,14 +20198,14 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/spring_marshes)
 "beO" = (
-/turf/open/gm/dirt/brown/variant_5/east,
-/area/strata/exterior/marsh/crash)
-"beP" = (
 /obj/structure/fence/slim/upp/door{
 	dir = 4
 	},
 /turf/open/gm/dirt/brown/variant_5/east,
 /area/strata/exterior/marsh/crash)
+"beP" = (
+/turf/open/gm/dirt/brown/variant_3,
+/area/strata/exterior/marsh/spring_marshes)
 "beQ" = (
 /obj/item/lightstick/planted,
 /turf/open/auto_turf/strata_grass/layer1,
@@ -20266,7 +20270,8 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/spring_marshes)
 "beZ" = (
-/turf/open/gm/dirt/brown/variant_3,
+/obj/item/lightstick/planted,
+/turf/open/gm/dirt/brown/variant_1,
 /area/strata/exterior/marsh/spring_marshes)
 "bfa" = (
 /obj/structure/machinery/colony_floodlight,
@@ -20315,8 +20320,8 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/deep_jungle/platform_east)
 "bfk" = (
-/obj/item/lightstick/planted,
-/turf/open/gm/dirt/brown/variant_1,
+/obj/structure/platform_decoration/metal/strata,
+/turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/spring_marshes)
 "bfl" = (
 /turf/open/gm/dirt/brown/variant_1,
@@ -20357,9 +20362,10 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/spring_marshes)
 "bfq" = (
-/obj/structure/platform_decoration/metal/strata,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/marsh/spring_marshes)
+/obj/structure/platform/metal/strata/east,
+/obj/structure/platform/metal/strata,
+/turf/open/asphalt/cement/cement7,
+/area/strata/interior/vanyard)
 "bfr" = (
 /obj/structure/bed/chair{
 	dir = 8
@@ -20552,17 +20558,13 @@
 /turf/open/floor/plating,
 /area/strata/interior/outpost/admin)
 "bfW" = (
-/obj/structure/platform/metal/strata/east,
-/obj/structure/platform/metal/strata,
-/turf/open/asphalt/cement/cement7,
-/area/strata/interior/vanyard)
-"bfX" = (
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/tcomms_crashed_dropship)
 "bfY" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/west)
+/obj/structure/barricade/handrail/strata,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/asphalt/cement/cement12,
+/area/strata/exterior/outpost_platform)
 "bfZ" = (
 /obj/structure/pipes/standard/simple/hidden/cyan,
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
@@ -20575,9 +20577,10 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/flight_control_exterior)
 "bgb" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/auto_turf/strata_grass/layer0,
-/area/strata/exterior/deep_jungle/west)
+/obj/structure/machinery/light/small,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/asphalt/cement/cement12,
+/area/strata/exterior/outpost_platform)
 "bgc" = (
 /obj/effect/decal/strata_decals/mud_corner{
 	dir = 9
@@ -20604,6 +20607,10 @@
 	},
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/shed_five_caves)
+"bgf" = (
+/obj/item/lightstick/planted,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/tcomms_crashed_dropship)
 "bgg" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = -12
@@ -20855,9 +20862,12 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/crash)
 "bgT" = (
-/obj/item/lightstick/planted,
+/obj/structure/flora/bush/ausbushes/var3/fullgrass{
+	pixel_x = 10
+	},
+/obj/structure/platform/stone/soro/west,
 /turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/tcomms_crashed_dropship)
+/area/strata/exterior/marsh/spring_marshes)
 "bgU" = (
 /obj/structure/pipes/standard/simple/hidden/cyan{
 	dir = 4
@@ -20956,11 +20966,11 @@
 /turf/open/gm/coast/dirt/beachcorner/south_east,
 /area/strata/exterior/deep_jungle/carplake_east)
 "bhh" = (
-/obj/structure/flora/bush/ausbushes/var3/fullgrass{
-	pixel_x = 10
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = -10;
+	pixel_y = -5
 	},
-/obj/structure/platform/stone/soro/west,
-/turf/open/auto_turf/strata_grass/layer1,
+/turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/spring_marshes)
 "bhi" = (
 /obj/structure/pipes/standard/simple/hidden/cyan{
@@ -21067,12 +21077,8 @@
 /turf/open/floor/strata/floor3,
 /area/strata/interior/outpost/engi/drome)
 "bhw" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = -10;
-	pixel_y = -5
-	},
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/spring_marshes)
+/turf/open/floor/strata/orange_cover,
+/area/strata/interior/vanyard)
 "bhx" = (
 /obj/structure/machinery/weather_siren{
 	dir = 8;
@@ -21237,7 +21243,7 @@
 /turf/open/gm/dirt/brown/variant_2,
 /area/strata/exterior/shed_five_caves)
 "bhU" = (
-/turf/open/floor/strata/orange_cover,
+/turf/open/asphalt/cement/cement3,
 /area/strata/interior/vanyard)
 "bhV" = (
 /obj/structure/flora/pottedplant{
@@ -21280,7 +21286,8 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/deep_jungle/carplake_east)
 "bic" = (
-/turf/open/asphalt/cement/cement3,
+/obj/structure/platform/metal/strata/east,
+/turf/open/asphalt/cement/cement7,
 /area/strata/interior/vanyard)
 "bid" = (
 /obj/structure/prop/colorable_rock/colorable{
@@ -21419,10 +21426,9 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/carplake_center)
 "biw" = (
-/obj/structure/flora/bush/ausbushes/var3/fullgrass,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/west)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/asphalt/cement/cement12,
+/area/strata/exterior/outpost_platform)
 "bix" = (
 /obj/structure/machinery/light{
 	dir = 4
@@ -21434,9 +21440,8 @@
 /turf/open/asphalt/cement/cement4,
 /area/strata/exterior/tcomms_vehicle_yard)
 "biy" = (
-/obj/structure/platform/metal/strata/east,
-/turf/open/asphalt/cement/cement7,
-/area/strata/interior/vanyard)
+/turf/open/floor/plating,
+/area/strata/exterior/tcomms_crashed_dropship)
 "biz" = (
 /obj/structure/flora/bush/ausbushes/var3/fullgrass{
 	pixel_x = -16;
@@ -21654,9 +21659,9 @@
 /turf/open/floor/strata/orange_cover,
 /area/strata/interior/outpost/engi/drome)
 "bjh" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/west)
+/area/strata/exterior/outpost_platform)
 "bji" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = 5;
@@ -21735,7 +21740,12 @@
 /turf/open/asphalt/cement,
 /area/strata/exterior/outpost_platform)
 "bjs" = (
-/turf/open/floor/plating,
+/obj/structure/machinery/weather_siren{
+	dir = 8;
+	pixel_x = -18;
+	pixel_y = 10
+	},
+/turf/closed/wall/strata_outpost/reinforced,
 /area/strata/exterior/tcomms_crashed_dropship)
 "bjt" = (
 /obj/structure/flora/bush/ausbushes/reedbush{
@@ -21771,13 +21781,12 @@
 /turf/open/gm/coast/dirt/beachcorner2/south_east,
 /area/strata/exterior/carplake_center)
 "bjz" = (
-/obj/structure/machinery/weather_siren{
-	dir = 8;
-	pixel_x = -18;
-	pixel_y = 10
+/obj/structure/pipes/standard/simple/hidden/cyan{
+	dir = 4
 	},
-/turf/closed/wall/strata_outpost/reinforced,
-/area/strata/exterior/tcomms_crashed_dropship)
+/obj/structure/platform_decoration/stone/soro,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/marsh/spring_marshes)
 "bjA" = (
 /obj/structure/flora/bush/ausbushes/reedbush{
 	pixel_x = -3;
@@ -21886,7 +21895,7 @@
 /obj/structure/pipes/standard/simple/hidden/cyan{
 	dir = 4
 	},
-/obj/structure/platform_decoration/stone/soro,
+/obj/structure/platform/stone/soro,
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/spring_marshes)
 "bjQ" = (
@@ -21922,19 +21931,20 @@
 /obj/structure/pipes/standard/simple/hidden/cyan{
 	dir = 4
 	},
-/obj/structure/platform/stone/soro,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/marsh/spring_marshes)
-"bjV" = (
-/obj/structure/pipes/standard/simple/hidden/cyan{
-	dir = 4
-	},
 /obj/structure/platform_decoration/stone/soro/north,
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/spring_marshes)
-"bjW" = (
+"bjV" = (
 /turf/closed/wall/strata_outpost/reinforced,
 /area/strata/exterior/tcomms_crashed_dropship)
+"bjW" = (
+/obj/structure/platform_decoration/metal/strata/west,
+/obj/item/tool/warning_cone{
+	pixel_x = 4;
+	pixel_y = 2
+	},
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/marsh/spring_marshes)
 "bjX" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 10
@@ -22003,12 +22013,15 @@
 /turf/open/floor/strata/orange_cover,
 /area/strata/exterior/marsh/spring_marshes)
 "bki" = (
-/obj/structure/platform_decoration/metal/strata/west,
+/obj/item/tool/warning_cone{
+	pixel_x = 4;
+	pixel_y = -1
+	},
 /obj/item/tool/warning_cone{
 	pixel_x = 4;
 	pixel_y = 2
 	},
-/turf/open/auto_turf/strata_grass/layer1,
+/turf/open/floor/strata/multi_tiles/west,
 /area/strata/exterior/marsh/spring_marshes)
 "bkj" = (
 /obj/structure/flora/bush/ausbushes/reedbush{
@@ -22067,10 +22080,12 @@
 /turf/open/gm/coast/dirt/beachcorner2/north_west,
 /area/strata/exterior/carplake_center)
 "bkr" = (
-/obj/structure/flora/bush/ausbushes/lavendergrass,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/west)
+/obj/structure/barricade/handrail/strata{
+	dir = 4
+	},
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/asphalt/cement/cement1,
+/area/strata/exterior/outpost_platform)
 "bks" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 9
@@ -22169,27 +22184,20 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/deep_jungle/carplake_east)
 "bkF" = (
-/obj/item/tool/warning_cone{
-	pixel_x = 4;
-	pixel_y = -1
-	},
-/obj/item/tool/warning_cone{
-	pixel_x = 4;
-	pixel_y = 2
-	},
-/turf/open/floor/strata/multi_tiles/west,
-/area/strata/exterior/marsh/spring_marshes)
-"bkG" = (
 /obj/structure/platform/metal/strata/north,
 /obj/structure/platform/metal/strata/east,
 /turf/open/asphalt/cement/cement7,
 /area/strata/interior/vanyard)
-"bkH" = (
+"bkG" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = 10;
 	pixel_y = 21
 	},
 /turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/spring_marshes)
+"bkH" = (
+/obj/structure/fence/slim/upp,
+/turf/open/asphalt/cement/cement3,
 /area/strata/exterior/marsh/spring_marshes)
 "bkI" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
@@ -22257,13 +22265,16 @@
 /turf/open/floor/strata/orange_cover,
 /area/strata/interior/mining_outpost)
 "bkS" = (
-/obj/structure/flora/bush/ausbushes/var3/fullgrass,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/west)
-"bkT" = (
-/obj/structure/fence/slim/upp,
+/obj/structure/barricade/handrail/strata{
+	dir = 8
+	},
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/asphalt/cement/cement3,
+/area/strata/exterior/outpost_platform)
+"bkT" = (
+/obj/structure/pipes/standard/simple/hidden/cyan,
+/obj/structure/fence/slim/upp/door,
+/turf/open/asphalt/cement/cement12,
 /area/strata/exterior/marsh/spring_marshes)
 "bkU" = (
 /obj/effect/decal/strata_decals/mud_corner{
@@ -22313,9 +22324,8 @@
 /turf/open/floor/strata,
 /area/strata/exterior/outpost_decks)
 "bla" = (
-/obj/structure/pipes/standard/simple/hidden/cyan,
-/obj/structure/fence/slim/upp/door,
-/turf/open/asphalt/cement/cement12,
+/obj/structure/fence/slim/upp,
+/turf/open/asphalt/cement/cement15,
 /area/strata/exterior/marsh/spring_marshes)
 "blb" = (
 /turf/closed/wall/strata_outpost,
@@ -22338,8 +22348,9 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/center)
 "blf" = (
-/obj/structure/fence/slim/upp,
-/turf/open/asphalt/cement/cement15,
+/obj/effect/decal/cleanable/dirt/alt_dirt,
+/obj/item/stack/sheet/wood,
+/turf/open/floor/strata/orange_cover,
 /area/strata/exterior/marsh/spring_marshes)
 "blg" = (
 /obj/structure/pipes/standard/simple/hidden/cyan,
@@ -22360,8 +22371,7 @@
 /turf/open/floor/strata,
 /area/strata/interior/landing_zones/near_lz1)
 "blk" = (
-/obj/effect/decal/cleanable/dirt/alt_dirt,
-/obj/item/stack/sheet/wood,
+/obj/structure/largecrate/random,
 /turf/open/floor/strata/orange_cover,
 /area/strata/exterior/marsh/spring_marshes)
 "bll" = (
@@ -22499,8 +22509,8 @@
 /turf/open/gm/dirt/brown/variant_1,
 /area/strata/exterior/deep_jungle/hot_springs)
 "blF" = (
-/obj/structure/largecrate/random,
-/turf/open/floor/strata/orange_cover,
+/obj/structure/fence/slim/upp,
+/turf/open/asphalt/cement/cement4,
 /area/strata/exterior/marsh/spring_marshes)
 "blG" = (
 /obj/structure/reagent_dispensers/water_cooler,
@@ -22712,8 +22722,8 @@
 /turf/open/gm/dirt/brown,
 /area/strata/interior/bball)
 "bmr" = (
-/obj/structure/fence/slim/upp,
-/turf/open/asphalt/cement/cement4,
+/obj/structure/largecrate/hunter_games_ammo/good,
+/turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/spring_marshes)
 "bms" = (
 /obj/structure/flora/bush/ausbushes/reedbush{
@@ -22754,15 +22764,18 @@
 /turf/open/gm/coast/dirt/east,
 /area/strata/exterior/carplake_center)
 "bmA" = (
-/obj/structure/largecrate/hunter_games_ammo/good,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/marsh/spring_marshes)
-"bmB" = (
 /obj/structure/pipes/standard/simple/hidden/cyan{
 	dir = 4
 	},
 /obj/structure/platform_decoration/metal/strata,
 /turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/flight_control_exterior)
+"bmB" = (
+/obj/structure/platform/metal/strata,
+/obj/structure/pipes/standard/simple/hidden/cyan{
+	dir = 4
+	},
+/turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/flight_control_exterior)
 "bmC" = (
 /obj/structure/flora/bush/ausbushes/var3/fullgrass{
@@ -22782,10 +22795,10 @@
 /turf/open/gm/dirt/brown/variant_5,
 /area/strata/exterior/south_outpost)
 "bmF" = (
-/obj/structure/platform/metal/strata,
 /obj/structure/pipes/standard/simple/hidden/cyan{
 	dir = 4
 	},
+/obj/structure/platform/metal/strata,
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/flight_control_exterior)
 "bmG" = (
@@ -22826,7 +22839,7 @@
 /obj/structure/pipes/standard/simple/hidden/cyan{
 	dir = 4
 	},
-/obj/structure/platform/metal/strata,
+/obj/structure/platform_decoration/metal/strata/north,
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/flight_control_exterior)
 "bmL" = (
@@ -22910,12 +22923,14 @@
 /turf/open/gm/dirt/brown/variant_2,
 /area/strata/exterior/south_outpost)
 "bmW" = (
-/obj/structure/pipes/standard/simple/hidden/cyan{
-	dir = 4
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	pixel_y = 2;
+	dir = 8;
+	pixel_x = -2
 	},
-/obj/structure/platform_decoration/metal/strata/north,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/flight_control_exterior)
+/turf/open/gm/dirt/brown,
+/area/strata/exterior/marsh/spring_marshes)
 "bmX" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
@@ -22967,17 +22982,15 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/deep_jungle/carplake_east)
 "bng" = (
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	pixel_y = 2;
-	dir = 8;
-	pixel_x = -2
-	},
-/turf/open/gm/dirt/brown,
-/area/strata/exterior/marsh/spring_marshes)
-"bnh" = (
 /obj/structure/platform/stone/soro/west,
 /obj/structure/platform/stone/soro,
+/obj/effect/mist/steam,
+/obj/effect/blocker/sorokyne_hot_water,
+/turf/open/gm/river/soro,
+/area/strata/exterior/marsh/spring_marshes)
+"bnh" = (
+/obj/structure/platform/stone/soro,
+/obj/structure/platform/metal/strata/east,
 /obj/effect/mist/steam,
 /obj/effect/blocker/sorokyne_hot_water,
 /turf/open/gm/river/soro,
@@ -23045,18 +23058,18 @@
 /turf/open/asphalt/cement,
 /area/strata/interior/outpost/engi)
 "bnr" = (
-/obj/structure/platform/stone/soro,
-/obj/structure/platform/metal/strata/east,
-/obj/effect/mist/steam,
-/obj/effect/blocker/sorokyne_hot_water,
-/turf/open/gm/river/soro,
-/area/strata/exterior/marsh/spring_marshes)
-"bns" = (
 /obj/structure/platform/stone/soro/west,
 /obj/structure/platform/stone/soro,
 /obj/effect/blocker/sorokyne_hot_water,
 /obj/structure/platform/stone/soro/north,
 /obj/effect/mist/steam,
+/turf/open/gm/river/soro,
+/area/strata/exterior/marsh/spring_marshes)
+"bns" = (
+/obj/structure/platform/stone/soro/north,
+/obj/structure/platform_decoration/stone/soro/north,
+/obj/effect/mist/steam,
+/obj/effect/blocker/sorokyne_hot_water,
 /turf/open/gm/river/soro,
 /area/strata/exterior/marsh/spring_marshes)
 "bnt" = (
@@ -23065,7 +23078,7 @@
 /area/strata/exterior/south_outpost)
 "bnu" = (
 /obj/structure/platform/stone/soro/north,
-/obj/structure/platform_decoration/stone/soro/north,
+/obj/structure/platform/metal/strata/east,
 /obj/effect/mist/steam,
 /obj/effect/blocker/sorokyne_hot_water,
 /turf/open/gm/river/soro,
@@ -23081,10 +23094,13 @@
 /area/strata/exterior/lz_caves)
 "bnx" = (
 /obj/structure/platform/stone/soro/north,
-/obj/structure/platform/metal/strata/east,
-/obj/effect/mist/steam,
-/obj/effect/blocker/sorokyne_hot_water,
-/turf/open/gm/river/soro,
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	pixel_x = 2;
+	pixel_y = -11
+	},
+/obj/structure/platform/stone/soro/east,
+/turf/open/gm/dirt/brown,
 /area/strata/exterior/marsh/spring_marshes)
 "bny" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
@@ -23158,16 +23174,6 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/south_outpost)
 "bnJ" = (
-/obj/structure/platform/stone/soro/north,
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	pixel_x = 2;
-	pixel_y = -11
-	},
-/obj/structure/platform/stone/soro/east,
-/turf/open/gm/dirt/brown,
-/area/strata/exterior/marsh/spring_marshes)
-"bnK" = (
 /obj/structure/sign/calendar/upp{
 	pixel_y = 29
 	},
@@ -23179,6 +23185,22 @@
 /obj/item/reagent_container/food/drinks/coffeecup{
 	pixel_x = 4;
 	pixel_y = -5
+	},
+/turf/open/floor/strata/red1,
+/area/strata/interior/checkpoints/north)
+"bnK" = (
+/obj/structure/surface/table/almayer,
+/obj/item/clock{
+	pixel_x = -14;
+	pixel_y = 16
+	},
+/obj/item/storage/fancy/cigar{
+	pixel_x = 2;
+	pixel_y = 2
+	},
+/obj/effect/landmark/objective_landmark/close,
+/obj/structure/machinery/light/small{
+	dir = 1
 	},
 /turf/open/floor/strata/red1,
 /area/strata/interior/checkpoints/north)
@@ -23205,21 +23227,15 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/center)
 "bnO" = (
-/obj/structure/surface/table/almayer,
-/obj/item/clock{
-	pixel_x = -14;
-	pixel_y = 16
-	},
-/obj/item/storage/fancy/cigar{
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	dir = 1;
 	pixel_x = 2;
-	pixel_y = 2
+	pixel_y = -6
 	},
-/obj/effect/landmark/objective_landmark/close,
-/obj/structure/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/strata/red1,
-/area/strata/interior/checkpoints/north)
+/obj/structure/platform/stone/soro/east,
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/lz_caves)
 "bnP" = (
 /obj/structure/flora/pottedplant{
 	icon_state = "pottedplant_21"
@@ -23275,14 +23291,8 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/south_outpost)
 "bnX" = (
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	dir = 1;
-	pixel_x = 2;
-	pixel_y = -6
-	},
-/obj/structure/platform/stone/soro/east,
-/turf/open/gm/dirt/brown/variant_2,
+/obj/structure/platform_decoration/stone/soro,
+/turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/lz_caves)
 "bnY" = (
 /obj/structure/inflatable/door,
@@ -23331,7 +23341,8 @@
 /turf/open/floor/interior/plastic,
 /area/strata/interior/wooden_hospital)
 "bof" = (
-/obj/structure/platform_decoration/stone/soro,
+/obj/structure/platform/stone/soro/east,
+/obj/structure/platform/stone/soro,
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/lz_caves)
 "bog" = (
@@ -23389,10 +23400,8 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/deep_jungle/old_tunnels)
 "boo" = (
-/obj/structure/platform/stone/soro/east,
-/obj/structure/platform/stone/soro,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/lz_caves)
+/turf/closed/wall/strata_outpost/reinforced,
+/area/strata/exterior/tcomms_mining_caves)
 "bop" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -23626,7 +23635,8 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/carplake_center)
 "boS" = (
-/turf/closed/wall/strata_outpost/reinforced,
+/obj/effect/landmark/static_comms/net_one,
+/turf/open/floor/strata/floor3/east,
 /area/strata/exterior/tcomms_mining_caves)
 "boT" = (
 /obj/structure/prop/colorable_rock/colorable{
@@ -23694,13 +23704,16 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/flight_control_exterior)
 "bpc" = (
-/obj/effect/landmark/static_comms/net_one,
-/turf/open/floor/strata/floor3/east,
-/area/strata/exterior/tcomms_mining_caves)
-"bpd" = (
 /obj/effect/decal/cleanable/dirt/alt_dirt,
 /turf/open/floor/strata/floor3/east,
 /area/strata/exterior/tcomms_mining_caves)
+"bpd" = (
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 6
+	},
+/obj/structure/platform/stone/soro,
+/turf/open/gm/dirt/brown,
+/area/strata/exterior/lz_caves)
 "bpe" = (
 /obj/structure/closet/emcloset,
 /obj/item/coin/marine/engineer,
@@ -23746,11 +23759,13 @@
 /turf/open/floor/strata/fake_wood,
 /area/strata/interior/outpost/canteen)
 "bpm" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 6
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	pixel_x = 2;
+	pixel_y = -7
 	},
 /obj/structure/platform/stone/soro,
-/turf/open/gm/dirt/brown,
+/turf/open/gm/dirt/brown/variant_1,
 /area/strata/exterior/lz_caves)
 "bpn" = (
 /obj/structure/bed/roller,
@@ -23826,14 +23841,11 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/south_outpost)
 "bpB" = (
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	pixel_x = 2;
-	pixel_y = -7
+/obj/structure/machinery/door/airlock/almayer/maint/colony{
+	dir = 2
 	},
-/obj/structure/platform/stone/soro,
-/turf/open/gm/dirt/brown/variant_1,
-/area/strata/exterior/lz_caves)
+/turf/open/floor/strata/multi_tiles/southeast,
+/area/strata/interior/checkpoints/north)
 "bpC" = (
 /obj/structure/flora/bush/ausbushes/var3/fullgrass,
 /obj/structure/flora/jungle/thickbush/large_jungle_bush{
@@ -24001,17 +24013,17 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/south_outpost)
 "bqb" = (
-/obj/structure/machinery/door/airlock/almayer/maint/colony{
-	dir = 2
-	},
-/turf/open/floor/strata/multi_tiles/southeast,
-/area/strata/interior/checkpoints/north)
-"bqc" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = -10;
 	pixel_y = 7
 	},
 /turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/lz_caves)
+"bqc" = (
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 8
+	},
+/turf/open/gm/dirt/brown/variant_2,
 /area/strata/exterior/lz_caves)
 "bqd" = (
 /obj/structure/machinery/light/small{
@@ -24088,9 +24100,9 @@
 /area/strata/exterior/carplake_center)
 "bqo" = (
 /obj/effect/decal/strata_decals/mud_corner{
-	dir = 8
+	dir = 4
 	},
-/turf/open/gm/dirt/brown/variant_2,
+/turf/open/gm/dirt/brown/variant_5/south,
 /area/strata/exterior/lz_caves)
 "bqp" = (
 /obj/structure/prop/colorable_rock/colorable{
@@ -24166,11 +24178,8 @@
 /turf/open/gm/dirt/brown/variant_5/south,
 /area/strata/exterior/parts_storage_cave)
 "bqA" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 4
-	},
-/turf/open/gm/dirt/brown/variant_5/south,
-/area/strata/exterior/lz_caves)
+/turf/open/floor/strata/multi_tiles/west,
+/area/strata/exterior/tcomms_mining_caves)
 "bqB" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
@@ -24213,7 +24222,17 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/south_outpost)
 "bqH" = (
-/turf/open/floor/strata/multi_tiles/west,
+/obj/structure/bed/chair{
+	dir = 8
+	},
+/obj/effect/decal/strata_decals/grime/grime2{
+	dir = 8
+	},
+/obj/structure/machinery/light/small{
+	dir = 4
+	},
+/obj/effect/decal/strata_decals/grime/grime3,
+/turf/open/asphalt/cement/cement1,
 /area/strata/exterior/tcomms_mining_caves)
 "bqI" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
@@ -24227,18 +24246,17 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/south_outpost)
 "bqK" = (
-/obj/structure/bed/chair{
-	dir = 8
-	},
-/obj/effect/decal/strata_decals/grime/grime2{
-	dir = 8
-	},
-/obj/structure/machinery/light/small{
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	pixel_x = -5;
+	pixel_y = -5;
 	dir = 4
 	},
-/obj/effect/decal/strata_decals/grime/grime3,
-/turf/open/asphalt/cement/cement1,
-/area/strata/exterior/tcomms_mining_caves)
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 10
+	},
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/lz_caves)
 "bqL" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 9
@@ -24345,16 +24363,10 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/south_outpost)
 "bra" = (
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	pixel_x = -5;
-	pixel_y = -5;
-	dir = 4
-	},
 /obj/effect/decal/strata_decals/mud_corner{
-	dir = 10
+	dir = 6
 	},
-/turf/open/gm/dirt/brown/variant_2,
+/turf/open/gm/dirt/brown/variant_5/south,
 /area/strata/exterior/lz_caves)
 "brb" = (
 /obj/effect/blocker/sorokyne_hot_water,
@@ -24364,11 +24376,13 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/marsh/river)
 "brc" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 6
+/obj/structure/machinery/weather_siren{
+	dir = 8;
+	pixel_x = -18;
+	pixel_y = 10
 	},
-/turf/open/gm/dirt/brown/variant_5/south,
-/area/strata/exterior/lz_caves)
+/turf/closed/wall/strata_outpost/reinforced,
+/area/strata/exterior/tcomms_mining_caves)
 "brd" = (
 /obj/structure/bed/chair{
 	dir = 8
@@ -24449,12 +24463,8 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/south_outpost)
 "brq" = (
-/obj/structure/machinery/weather_siren{
-	dir = 8;
-	pixel_x = -18;
-	pixel_y = 10
-	},
-/turf/closed/wall/strata_outpost/reinforced,
+/obj/structure/fence/slim/upp,
+/turf/open/asphalt/cement/cement9,
 /area/strata/exterior/tcomms_mining_caves)
 "brr" = (
 /obj/structure/closet,
@@ -24527,9 +24537,13 @@
 /turf/open/floor/strata/multi_tiles/southwest,
 /area/strata/interior/outpost/foyer)
 "brC" = (
-/obj/structure/fence/slim/upp,
-/turf/open/asphalt/cement/cement9,
-/area/strata/exterior/tcomms_mining_caves)
+/obj/structure/machinery/weather_siren{
+	dir = 4;
+	pixel_x = 18;
+	pixel_y = 10
+	},
+/turf/closed/wall/strata_outpost/reinforced,
+/area/strata/interior/checkpoints/north)
 "brD" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d796a";
@@ -24580,13 +24594,14 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/marsh/center)
 "brL" = (
-/obj/structure/machinery/weather_siren{
-	dir = 4;
-	pixel_x = 18;
-	pixel_y = 10
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d796a";
+	dir = 9;
+	pixel_x = -5;
+	pixel_y = 2
 	},
-/turf/closed/wall/strata_outpost/reinforced,
-/area/strata/interior/checkpoints/north)
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/lz_caves)
 "brM" = (
 /obj/item/reagent_container/food/snacks/donkpocket,
 /turf/open/gm/dirt/brown,
@@ -24604,13 +24619,11 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/south_outpost)
 "brQ" = (
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d796a";
-	dir = 9;
-	pixel_x = -5;
-	pixel_y = 2
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = 35;
+	pixel_y = 16
 	},
-/turf/open/gm/dirt/brown/variant_2,
+/turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/lz_caves)
 "brR" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
@@ -24638,11 +24651,8 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/deep_jungle/platform_east)
 "brV" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = 35;
-	pixel_y = 16
-	},
-/turf/open/auto_turf/strata_grass/layer0_mud,
+/obj/structure/platform_decoration/stone/soro/west,
+/turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/lz_caves)
 "brW" = (
 /obj/structure/flora/bush/ausbushes/reedbush{
@@ -24707,12 +24717,17 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/carplake_center)
 "bsf" = (
-/obj/structure/platform_decoration/stone/soro/west,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/lz_caves)
-"bsg" = (
 /obj/structure/platform/stone/soro/north,
 /turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/lz_caves)
+"bsg" = (
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 5
+	},
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 6
+	},
+/turf/open/gm/dirt/brown/variant_5/east,
 /area/strata/exterior/lz_caves)
 "bsh" = (
 /obj/structure/flora/bush/ausbushes/var3/fullgrass{
@@ -24752,14 +24767,12 @@
 /turf/open/floor/strata/floor3/east,
 /area/strata/interior/outpost/med)
 "bsm" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 5
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	pixel_x = 13;
+	pixel_y = -20
 	},
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 6
-	},
-/turf/open/gm/dirt/brown/variant_5/east,
-/area/strata/exterior/lz_caves)
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/flight_control_exterior)
 "bsn" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
@@ -24986,12 +24999,19 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/crash)
 "bsV" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	pixel_x = 13;
-	pixel_y = -20
+/obj/effect/decal/strata_decals/mud_corner{
+	dir = 5
 	},
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/flight_control_exterior)
+/obj/structure/prop/colorable_rock/colorable{
+	color = "#9d7766";
+	pixel_x = 5;
+	pixel_y = 4;
+	dir = 4
+	},
+/obj/structure/platform/stone/soro/north,
+/obj/structure/platform/stone/soro/east,
+/turf/open/gm/dirt/brown/variant_2,
+/area/strata/exterior/lz_caves)
 "bsW" = (
 /obj/structure/pipes/standard/simple/hidden/cyan{
 	dir = 4
@@ -25044,22 +25064,12 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/marsh/center)
 "bte" = (
-/obj/effect/decal/strata_decals/mud_corner{
-	dir = 5
-	},
-/obj/structure/prop/colorable_rock/colorable{
-	color = "#9d7766";
-	pixel_x = 5;
-	pixel_y = 4;
-	dir = 4
-	},
-/obj/structure/platform/stone/soro/north,
-/obj/structure/platform/stone/soro/east,
-/turf/open/gm/dirt/brown/variant_2,
-/area/strata/exterior/lz_caves)
-"btf" = (
 /obj/structure/platform/stone/soro/east,
 /turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/lz_caves)
+"btf" = (
+/obj/structure/platform/stone/soro/west,
+/turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/lz_caves)
 "btg" = (
 /obj/structure/flora/bush/ausbushes/var3/fullgrass{
@@ -25118,10 +25128,6 @@
 /turf/open/gm/dirt/brown/variant_2,
 /area/strata/exterior/deep_jungle/carplake_east)
 "bto" = (
-/obj/structure/platform/stone/soro/west,
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/lz_caves)
-"btp" = (
 /obj/structure/flora/jungle/thickbush/large_jungle_bush{
 	color = "#648c57";
 	icon_state = "bush3";
@@ -25130,6 +25136,10 @@
 	},
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/lz_caves)
+"btp" = (
+/obj/structure/platform_decoration/stone/soro,
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/marsh/river)
 "btq" = (
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/parts_storage_exterior)
@@ -25137,9 +25147,8 @@
 /turf/open/gm/dirt/brown/variant_3,
 /area/strata/exterior/deep_jungle/hot_springs)
 "bts" = (
-/obj/structure/platform_decoration/stone/soro,
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/marsh/river)
+/turf/open/floor/strata/multi_tiles/southeast,
+/area/strata/exterior/lz_caves)
 "btt" = (
 /obj/structure/prop/colorable_rock/colorable{
 	color = "#9d7766";
@@ -25281,6 +25290,7 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/lz_caves)
 "btO" = (
+/obj/structure/machinery/power/apc/no_power/east,
 /turf/open/floor/strata/multi_tiles/southeast,
 /area/strata/exterior/lz_caves)
 "btP" = (
@@ -25327,9 +25337,9 @@
 /turf/open/gm/coast/dirt/beachcorner,
 /area/strata/exterior/carplake_center)
 "btX" = (
-/obj/structure/machinery/power/apc/no_power/east,
-/turf/open/floor/strata/multi_tiles/southeast,
-/area/strata/exterior/lz_caves)
+/obj/structure/platform_decoration/stone/soro,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/marsh/river)
 "btY" = (
 /obj/structure/bed/chair,
 /obj/structure/prop/colorable_rock/colorable{
@@ -25529,8 +25539,8 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/center)
 "buC" = (
-/obj/structure/platform_decoration/stone/soro,
-/turf/open/auto_turf/strata_grass/layer1,
+/obj/structure/platform/stone/soro,
+/turf/open/gm/dirt/brown,
 /area/strata/exterior/marsh/river)
 "buD" = (
 /obj/structure/flora/bush/ausbushes/var3/fullgrass{
@@ -25563,13 +25573,20 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/marsh/water_marshes)
 "buI" = (
-/obj/structure/platform/stone/soro,
-/turf/open/gm/dirt/brown,
-/area/strata/exterior/marsh/river)
-"buJ" = (
 /obj/structure/platform_decoration/stone/soro/north,
 /turf/open/gm/dirt/brown/variant_5,
 /area/strata/exterior/marsh/river)
+"buJ" = (
+/obj/structure/machinery/power/power_generator/port_gen/pacman/super,
+/obj/structure/sign/poster/upp{
+	pixel_y = 33
+	},
+/obj/structure/sign/poster/safety{
+	pixel_x = 10;
+	pixel_y = 31
+	},
+/turf/open/floor/strata/orange_cover,
+/area/strata/exterior/lz_caves)
 "buK" = (
 /obj/structure/flora/bush/ausbushes/var3/fullgrass{
 	pixel_x = 9;
@@ -25607,12 +25624,8 @@
 /area/strata/exterior/lz_caves)
 "buN" = (
 /obj/structure/machinery/power/power_generator/port_gen/pacman/super,
-/obj/structure/sign/poster/upp{
-	pixel_y = 33
-	},
-/obj/structure/sign/poster/safety{
-	pixel_x = 10;
-	pixel_y = 31
+/obj/structure/machinery/light/small{
+	dir = 1
 	},
 /turf/open/floor/strata/orange_cover,
 /area/strata/exterior/lz_caves)
@@ -25731,9 +25744,9 @@
 /turf/open/floor/strata/floor2,
 /area/strata/interior/outpost/med)
 "bvi" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/cyan2/east,
-/area/strata/interior/outpost/med)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/strata_grass/layer0,
+/area/strata/exterior/outpost_platform)
 "bvj" = (
 /obj/structure/filingcabinet,
 /obj/effect/landmark/objective_landmark/science,
@@ -25755,16 +25768,16 @@
 /turf/open/gm/dirt/brown/variant_5/east,
 /area/strata/exterior/lz_caves)
 "bvn" = (
-/obj/structure/machinery/power/power_generator/port_gen/pacman/super,
-/obj/structure/machinery/light/small{
-	dir = 1
+/obj/structure/sign/safety/storage,
+/obj/structure/sign/safety/three{
+	pixel_x = 12
 	},
-/turf/open/floor/strata/orange_cover,
+/turf/closed/wall/strata_outpost/reinforced,
 /area/strata/exterior/lz_caves)
 "bvo" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/exterior/outpost_decks)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/asphalt/cement/cement4,
+/area/strata/exterior/outpost_platform)
 "bvp" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = -8;
@@ -25826,12 +25839,12 @@
 /turf/open/floor/strata,
 /area/strata/interior/outpost/engi/drome)
 "bvC" = (
-/obj/structure/sign/safety/storage,
-/obj/structure/sign/safety/three{
-	pixel_x = 12
+/obj/structure/pipes/standard/simple/hidden/cyan,
+/obj/effect/landmark/nightmare{
+	insert_tag = "flamer_bodypile"
 	},
-/turf/closed/wall/strata_outpost/reinforced,
-/area/strata/exterior/lz_caves)
+/turf/open/floor/strata,
+/area/strata/exterior/outpost_decks)
 "bvD" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = -8;
@@ -26125,9 +26138,9 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/landing_zones/near_lz2)
 "bww" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/platform_east)
+/area/strata/exterior/deep_jungle/west)
 "bwx" = (
 /obj/effect/decal/strata_decals/mud_corner{
 	dir = 6
@@ -26158,9 +26171,9 @@
 /turf/open/floor/strata/multi_tiles/west,
 /area/strata/interior/secure_checkpoint)
 "bwB" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/outpost/med)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/strata_grass/layer0,
+/area/strata/exterior/deep_jungle/west)
 "bwC" = (
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
 	pixel_x = 6;
@@ -26378,9 +26391,9 @@
 /turf/open/gm/dirt/brown/variant_2,
 /area/strata/exterior/lz_caves)
 "bxj" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata,
-/area/strata/interior/outpost/med)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/asphalt/cement,
+/area/strata/exterior/outpost_platform)
 "bxk" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 8
@@ -26418,9 +26431,9 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/lz_caves)
 "bxq" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/platform_east)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/asphalt/cement/cement3,
+/area/strata/exterior/outpost_platform)
 "bxr" = (
 /obj/structure/surface/rack{
 	color = "#98a3ab"
@@ -26625,12 +26638,10 @@
 /turf/open/gm/dirt/brown/variant_5/east,
 /area/strata/exterior/lz_caves)
 "bxX" = (
-/obj/structure/pipes/standard/simple/hidden/cyan{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/floor2,
-/area/strata/interior/outpost/med)
+/obj/structure/flora/bush/ausbushes/var3/fullgrass,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/west)
 "bxY" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 10
@@ -26686,16 +26697,16 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/restricted)
 "byi" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/gm/dirt/brown/variant_5/south,
-/area/strata/exterior/deep_jungle/platform_east)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/west)
 "byj" = (
 /turf/open/gm/coast/dirt/beachcorner,
 /area/strata/exterior/carplake_center)
 "byk" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/prison/darkyellowfull2,
-/area/strata/exterior/outpost_decks)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/asphalt/cement/cement1,
+/area/strata/exterior/outpost_platform)
 "byl" = (
 /obj/effect/landmark/xeno_hive_spawn,
 /obj/effect/landmark/ert_spawns/groundside_xeno,
@@ -26708,20 +26719,19 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/restricted)
 "byn" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/cyan1/east,
-/area/strata/interior/outpost/med)
+/obj/structure/flora/bush/ausbushes/lavendergrass,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/west)
 "byo" = (
-/obj/structure/pipes/standard/manifold/hidden/cyan{
-	dir = 1
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata,
-/area/strata/exterior/outpost_decks)
+/obj/structure/platform/metal/strata/east,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/outpost_platform)
 "byp" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/white_cyan3,
-/area/strata/interior/outpost/med)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/outpost/engi/drome)
 "byq" = (
 /obj/structure/flora/bush/ausbushes/reedbush{
 	pixel_x = 4;
@@ -26734,12 +26744,10 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/landing_zones/near_lz2)
 "bys" = (
-/obj/structure/pipes/standard/simple/hidden/cyan{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/white_cyan3/north,
-/area/strata/interior/outpost/med)
+/obj/structure/flora/bush/ausbushes/var3/fullgrass,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/west)
 "byt" = (
 /obj/structure/flora/bush/ausbushes/reedbush{
 	pixel_x = 11;
@@ -27239,9 +27247,8 @@
 /turf/open/floor/strata/floor3,
 /area/strata/interior/bball)
 "bzN" = (
-/obj/structure/pipes/standard/simple/hidden/cyan,
 /obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/floor2,
+/turf/open/floor/strata/cyan2/east,
 /area/strata/interior/outpost/med)
 "bzO" = (
 /obj/structure/flora/bush/ausbushes/var3/fullgrass,
@@ -27478,8 +27485,8 @@
 /area/strata/exterior/deep_jungle/hot_springs)
 "bAz" = (
 /obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/fake_wood,
-/area/strata/interior/outpost/med)
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/exterior/outpost_decks)
 "bAA" = (
 /obj/effect/blocker/sorokyne_hot_water,
 /obj/structure/platform_decoration/stone/soro,
@@ -27627,9 +27634,9 @@
 /turf/open/gm/dirt/brown/variant_1,
 /area/strata/exterior/deep_jungle/carplake_north)
 "bAS" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/white_cyan3/west,
-/area/strata/interior/outpost/med)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/platform_east)
 "bAT" = (
 /obj/structure/flora/bush/ausbushes/ausbush,
 /turf/open/gm/dirt/brown,
@@ -28267,10 +28274,9 @@
 /turf/open/floor/strata/blue1,
 /area/strata/interior/outpost/admin)
 "bCz" = (
-/obj/structure/flora/bush/ausbushes/var3/fullgrass,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/platform_east)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/outpost/med)
 "bCA" = (
 /obj/structure/barricade/handrail/strata{
 	dir = 1
@@ -28734,9 +28740,9 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/deep_jungle/carplake_east)
 "bDQ" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/special_gear,
-/turf/open/floor/strata/fake_wood,
-/area/strata/interior/administration)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/strata,
+/area/strata/interior/outpost/engi/drome)
 "bDR" = (
 /obj/item/weapon/twohanded/folded_metal_chair{
 	pixel_y = -8
@@ -29464,9 +29470,9 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/flight_control_exterior)
 "bFW" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer0,
-/area/strata/exterior/deep_jungle/platform_east)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata,
+/area/strata/interior/outpost/med)
 "bFX" = (
 /obj/structure/flora/bush/ausbushes/grassybush{
 	icon_state = "sunnybush_1"
@@ -29577,10 +29583,9 @@
 /turf/closed/wall/strata_outpost/reinforced,
 /area/strata/interior/outpost/admin)
 "bGr" = (
-/obj/structure/pipes/standard/simple/hidden/cyan,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/white_cyan3/east,
-/area/strata/interior/outpost/med)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/strata/floor3/east,
+/area/strata/interior/outpost/engi/drome)
 "bGs" = (
 /obj/structure/surface/table/reinforced/prison{
 	color = "#98a3ab"
@@ -30270,9 +30275,10 @@
 /turf/open/floor/strata/floor3/east,
 /area/strata/interior/outpost/engi/drome)
 "bIq" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/strata/floor3,
-/area/strata/interior/outpost/admin)
+/obj/structure/flora/bush/ausbushes/var3/fullgrass,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/strata_grass/layer0,
+/area/strata/exterior/outpost_platform)
 "bIr" = (
 /obj/structure/pipes/standard/simple/hidden/cyan,
 /obj/structure/machinery/door/airlock/almayer/engineering/colony{
@@ -30362,9 +30368,6 @@
 /turf/open/floor/greengrid,
 /area/strata/interior/mining_outpost/maintenance)
 "bIE" = (
-/obj/structure/flora/bush/ausbushes/grassybush{
-	icon_state = "fernybush_3"
-	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/deep_jungle/platform_east)
@@ -30744,9 +30747,12 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/north_outpost)
 "bJL" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata/floor3/east,
-/area/strata/exterior/outpost_decks)
+/obj/structure/pipes/standard/simple/hidden/cyan{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata/floor2,
+/area/strata/interior/outpost/med)
 "bJM" = (
 /obj/structure/blocker/forcefield/multitile_vehicles,
 /obj/structure/flora/bush/ausbushes/var3/sparsegrass{
@@ -31283,9 +31289,9 @@
 /turf/open/floor/strata/orange_cover,
 /area/strata/interior/outpost/engi/drome)
 "bLj" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata/blue1,
-/area/strata/interior/outpost/admin)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/gm/dirt/brown/variant_5/south,
+/area/strata/exterior/deep_jungle/platform_east)
 "bLk" = (
 /obj/structure/machinery/door/poddoor/hybrisa/secure_red_door{
 	name = "Secure Lockdown";
@@ -31383,12 +31389,9 @@
 /turf/open/auto_turf/strata_grass/layer0_mud_alt,
 /area/strata/exterior/deep_jungle/old_tunnels)
 "bLz" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
-	dir = 9
-	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/carplake_north)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/prison/darkyellowfull2,
+/area/strata/exterior/outpost_decks)
 "bLA" = (
 /obj/structure/machinery/photocopier,
 /obj/structure/machinery/light/small,
@@ -32018,9 +32021,9 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/deep_jungle/old_tunnels)
 "bNq" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/carplake_north)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata/cyan1/east,
+/area/strata/interior/outpost/med)
 "bNr" = (
 /obj/structure/flora/bush/ausbushes/var3/fullgrass{
 	pixel_x = 3;
@@ -32349,9 +32352,12 @@
 /turf/closed/wall/strata_outpost/reinforced,
 /area/strata/interior/checkpoints/north_armor)
 "bOq" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/outpost/foyer)
+/obj/structure/pipes/standard/simple/hidden/cyan{
+	dir = 4
+	},
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/strata/orange_cover,
+/area/strata/interior/outpost/engi/drome)
 "bOr" = (
 /obj/item/weapon/twohanded/folded_metal_chair,
 /turf/open/floor/strata/floor3,
@@ -32360,9 +32366,11 @@
 /turf/open/floor/strata/cyan2/east,
 /area/strata/interior/mining_outpost/canteen)
 "bOt" = (
-/obj/structure/pipes/standard/simple/hidden/cyan,
+/obj/structure/pipes/standard/manifold/hidden/cyan{
+	dir = 1
+	},
 /obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/prison/darkyellowfull2,
+/turf/open/floor/strata,
 /area/strata/exterior/outpost_decks)
 "bOu" = (
 /obj/item/clothing/mask/gas/upp_pfb,
@@ -32573,10 +32581,9 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/far_north_outpost)
 "bOZ" = (
-/obj/structure/pipes/standard/simple/hidden/cyan,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata,
-/area/strata/interior/outpost/admin)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata/white_cyan3,
+/area/strata/interior/outpost/med)
 "bPa" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood/wood_broken6,
@@ -33712,9 +33719,12 @@
 /turf/open/auto_turf/strata_grass/layer0_mud,
 /area/strata/exterior/far_north_outpost)
 "bRY" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata,
-/area/strata/interior/outpost/engi)
+/obj/structure/pipes/standard/simple/hidden/cyan{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata/white_cyan3/north,
+/area/strata/interior/outpost/med)
 "bRZ" = (
 /obj/structure/machinery/light{
 	dir = 1
@@ -33975,9 +33985,10 @@
 /turf/open/floor/wood/wood_broken,
 /area/strata/interior/wooden_ruins)
 "bSE" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/strata/blue1,
-/area/strata/interior/outpost/admin)
+/obj/structure/pipes/standard/simple/hidden/cyan,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata/floor2,
+/area/strata/interior/outpost/med)
 "bSF" = (
 /obj/structure/barricade/handrail/strata{
 	dir = 8
@@ -34121,9 +34132,9 @@
 /turf/open/asphalt/brown,
 /area/strata/interior/secure_checkpoint)
 "bTa" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata/floor3,
-/area/strata/interior/outpost/engi)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata/fake_wood,
+/area/strata/interior/outpost/med)
 "bTb" = (
 /obj/item/weapon/twohanded/folded_metal_chair{
 	pixel_x = -4;
@@ -34486,10 +34497,9 @@
 /turf/open/gm/river/soro,
 /area/strata/exterior/far_north_outpost)
 "bTS" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/carplake_north)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata/white_cyan3/west,
+/area/strata/interior/outpost/med)
 "bTT" = (
 /obj/effect/blocker/sorokyne_hot_water,
 /obj/effect/mist/steam{
@@ -34782,12 +34792,10 @@
 /turf/open/floor/wood,
 /area/strata/interior/wooden_ruins)
 "bUF" = (
-/obj/structure/pipes/standard/simple/hidden/cyan{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata,
-/area/strata/exterior/outpost_decks)
+/obj/structure/flora/bush/ausbushes/var3/fullgrass,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/platform_east)
 "bUG" = (
 /obj/effect/landmark/structure_spawner/setup/distress/xeno_weed_node,
 /turf/open/floor/wood/wood_broken6,
@@ -35110,9 +35118,9 @@
 /turf/open/floor/wood,
 /area/strata/interior/wooden_ruins)
 "bVu" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/strata/red1,
-/area/strata/interior/outpost/security)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/special_gear,
+/turf/open/floor/strata/fake_wood,
+/area/strata/interior/administration)
 "bVv" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/item/weapon/gun/launcher/grenade/m81/m85a1,
@@ -35135,9 +35143,9 @@
 /turf/open/floor/strata/yellow3/north,
 /area/strata/interior/secure_checkpoint)
 "bVz" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/strata,
-/area/strata/interior/outpost/security)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/strata_grass/layer0,
+/area/strata/exterior/deep_jungle/platform_east)
 "bVA" = (
 /obj/structure/cargo_container/hd/mid,
 /turf/open/floor/strata/yellow3/north,
@@ -36533,12 +36541,10 @@
 /turf/open/gm/dirt/brown,
 /area/strata/interior/bball_cave)
 "bZq" = (
-/obj/structure/pipes/standard/simple/hidden/cyan{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/prison/darkyellowfull2,
-/area/strata/interior/outpost/engi)
+/obj/structure/pipes/standard/simple/hidden/cyan,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata/white_cyan3/east,
+/area/strata/interior/outpost/med)
 "bZr" = (
 /obj/effect/decal/strata_decals/mud_corner{
 	dir = 9
@@ -36686,9 +36692,9 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/far_north_outpost)
 "bZN" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata,
-/area/strata/exterior/outpost_decks)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/strata/floor3,
+/area/strata/interior/outpost/admin)
 "bZO" = (
 /obj/effect/decal/cleanable/ammo_casing/bullet,
 /turf/open/auto_turf/strata_grass/layer1,
@@ -36999,12 +37005,12 @@
 /turf/open/gm/dirt/brown,
 /area/strata/interior/bball_cave)
 "caC" = (
-/obj/structure/pipes/standard/simple/hidden/cyan{
-	dir = 4
+/obj/structure/flora/bush/ausbushes/grassybush{
+	icon_state = "fernybush_3"
 	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata,
-/area/strata/interior/outpost/engi)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/platform_east)
 "caD" = (
 /obj/item/clothing/mask/gas/upp_pfb,
 /turf/open/floor/strata/multi_tiles/southwest,
@@ -37169,10 +37175,12 @@
 /turf/open/floor/strata,
 /area/strata/exterior/deep_jungle/ruin)
 "caX" = (
-/obj/effect/decal/cleanable/blood/oil,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/strata,
-/area/strata/interior/outpost/engi)
+/obj/structure/pipes/standard/simple/hidden/cyan{
+	dir = 10
+	},
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/strata/floor3/east,
+/area/strata/interior/outpost/engi/drome)
 "caY" = (
 /obj/structure/fence/slim/upp,
 /turf/open/gm/dirt/brown,
@@ -37314,10 +37322,9 @@
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/far_north_outpost)
 "cbu" = (
-/obj/effect/decal/cleanable/blood,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/outpost/engi)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/strata/floor3/east,
+/area/strata/exterior/outpost_decks)
 "cbv" = (
 /obj/structure/barricade/handrail/strata,
 /turf/open/floor/strata/floor3,
@@ -37396,9 +37403,9 @@
 /turf/open/floor/strata,
 /area/strata/exterior/deep_jungle/old_tunnels)
 "cbF" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/strata/fake_wood,
-/area/strata/interior/outpost/security)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/asphalt/cement/cement7,
+/area/strata/exterior/outpost_platform)
 "cbG" = (
 /obj/effect/decal/strata_decals/mud_corner{
 	dir = 6
@@ -37432,9 +37439,9 @@
 /turf/open/gm/dirt/brown/variant_1,
 /area/strata/interior/bball_cave)
 "cbL" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/outpost/engi)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/strata/blue1,
+/area/strata/interior/outpost/admin)
 "cbM" = (
 /obj/effect/decal/remains/xeno,
 /obj/effect/decal/strata_decals/mud_corner{
@@ -37592,20 +37599,18 @@
 /turf/open/floor/strata/multi_tiles/west,
 /area/strata/exterior/outpost_decks)
 "ccd" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/strata/fake_wood,
-/area/strata/interior/outpost/security)
-"cce" = (
-/obj/structure/machinery/light/small{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/strata/red1,
-/area/strata/interior/outpost/security)
-"ccf" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/old_tunnels)
+/area/strata/exterior/deep_jungle/platform_east)
+"cce" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/outpost/maint)
+"ccf" = (
+/obj/structure/flora/bush/ausbushes/grassybush,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/platform_east)
 "ccg" = (
 /obj/item/stool{
 	pixel_y = 11
@@ -37623,9 +37628,12 @@
 /turf/open/floor/strata/floor3,
 /area/strata/interior/bball)
 "ccj" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/outpost/engi)
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 9
+	},
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/carplake_north)
 "cck" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -37633,16 +37641,13 @@
 /turf/open/auto_turf/strata_grass/layer0,
 /area/strata/exterior/outpost_platform)
 "ccl" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/strata/red1,
-/area/strata/interior/outpost/security)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/carplake_north)
 "ccm" = (
-/obj/structure/pipes/standard/simple/hidden/cyan{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/strata/red1,
-/area/strata/interior/outpost/security)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/outpost/foyer)
 "ccn" = (
 /obj/structure/machinery/camera/autoname{
 	dir = 4
@@ -37650,26 +37655,27 @@
 /turf/open/floor/strata/red1,
 /area/strata/interior/outpost/security)
 "cco" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/strata/floor3,
-/area/strata/interior/outpost/security)
+/obj/structure/pipes/standard/simple/hidden/cyan,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/prison/darkyellowfull2,
+/area/strata/exterior/outpost_decks)
 "ccp" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/strata/floor3,
-/area/strata/interior/outpost/security)
-"ccq" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/strata/floor3,
-/area/strata/interior/outpost/security)
-"ccr" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/old_tunnels)
-"ccs" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/obj/structure/pipes/standard/simple/hidden/cyan,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
 /turf/open/floor/strata,
-/area/strata/interior/outpost/security)
+/area/strata/interior/outpost/admin)
+"ccq" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/strata,
+/area/strata/interior/outpost/engi)
+"ccr" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/strata/blue1,
+/area/strata/interior/outpost/admin)
+"ccs" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/strata/floor3,
+/area/strata/interior/outpost/engi)
 "cct" = (
 /obj/effect/decal/cleanable/blood,
 /obj/structure/machinery/door/airlock/almayer/maint/colony,
@@ -37680,17 +37686,21 @@
 /turf/open/floor/strata/multi_tiles/southwest,
 /area/strata/interior/outpost/maint)
 "ccv" = (
+/obj/structure/flora/grass/tallgrass/jungle_alt,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer0_mud_alt,
-/area/strata/exterior/deep_jungle/old_tunnels)
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/carplake_north)
 "ccw" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/deep_jungle/old_tunnels)
+/obj/structure/pipes/standard/simple/hidden/cyan{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/strata,
+/area/strata/exterior/outpost_decks)
 "ccx" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/special_gear,
-/turf/open/floor/strata/fake_wood,
-/area/strata/interior/bball)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/strata/red1,
+/area/strata/interior/outpost/security)
 "ccy" = (
 /obj/structure/fence/slim/upp,
 /turf/open/floor/strata/floor3/east,
@@ -37704,18 +37714,20 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/deep_jungle/north)
 "ccA" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/far_north_outpost)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/strata,
+/area/strata/interior/outpost/security)
 "ccB" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/far_north_outpost)
+/obj/structure/pipes/standard/simple/hidden/cyan{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/prison/darkyellowfull2,
+/area/strata/interior/outpost/engi)
 "ccC" = (
-/obj/item/lightstick/planted,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/far_north_outpost)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/strata,
+/area/strata/exterior/outpost_decks)
 "ccD" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 1
@@ -37723,106 +37735,85 @@
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/deep_jungle/north)
 "ccE" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/far_north_outpost)
-"ccF" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
-	dir = 10
-	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/far_north_outpost)
-"ccG" = (
-/obj/structure/flora/bush/ausbushes/var3/fullgrass,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/far_north_outpost)
-"ccH" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/bball)
-"ccI" = (
-/obj/structure/blocker/forcefield/multitile_vehicles,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/far_north_outpost)
-"ccJ" = (
-/obj/structure/machinery/light/small{
-	dir = 8
-	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/bball)
-"ccK" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "N";
-	pixel_y = 1
-	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/floor/strata/multi_tiles/southeast,
-/area/strata/interior/secure_checkpoint)
-"ccL" = (
-/obj/effect/decal/warning_stripes{
-	icon_state = "N";
-	pixel_y = 1
-	},
-/obj/effect/decal/hybrisa/dirt,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/floor/strata/multi_tiles/southeast,
-/area/strata/interior/secure_checkpoint)
-"ccM" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/asphalt/brown,
-/area/strata/interior/secure_checkpoint)
-"ccN" = (
-/obj/effect/decal/hybrisa/road/lines2,
-/obj/effect/decal/hybrisa/road/road_edge{
-	icon_state = "road_edge_decal4"
-	},
-/obj/structure/prop/hybrisa/misc/buildinggreebliessmall{
-	pixel_y = 21
-	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/asphalt/brown,
-/area/strata/interior/secure_checkpoint)
-"ccO" = (
-/obj/structure/barricade/handrail/strata,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/cement/cement12,
-/area/strata/exterior/outpost_platform)
-"ccP" = (
-/obj/structure/machinery/light/small,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/cement/cement12,
-/area/strata/exterior/outpost_platform)
-"ccQ" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/cement/cement12,
-/area/strata/exterior/outpost_platform)
-"ccR" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/outpost_platform)
-"ccS" = (
-/obj/structure/barricade/handrail/strata{
+/obj/structure/pipes/standard/simple/hidden/cyan{
 	dir = 4
 	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/cement/cement1,
-/area/strata/exterior/outpost_platform)
-"ccT" = (
-/obj/structure/barricade/handrail/strata{
-	dir = 8
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/strata,
+/area/strata/interior/outpost/engi)
+"ccF" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/strata,
+/area/strata/interior/outpost/engi)
+"ccG" = (
+/obj/effect/decal/cleanable/blood,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/outpost/engi)
+"ccH" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/strata/fake_wood,
+/area/strata/interior/outpost/security)
+"ccI" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/outpost/engi)
+"ccJ" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/strata/fake_wood,
+/area/strata/interior/outpost/security)
+"ccK" = (
+/obj/structure/machinery/light/small{
+	dir = 4
 	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/strata/red1,
+/area/strata/interior/outpost/security)
+"ccL" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/cement/cement3,
-/area/strata/exterior/outpost_platform)
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/deep_jungle/old_tunnels)
+"ccM" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/strata_grass/layer0_mud_alt,
+/area/strata/exterior/deep_jungle/old_tunnels)
+"ccN" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/old_tunnels)
+"ccO" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/outpost/engi)
+"ccP" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/strata/red1,
+/area/strata/interior/outpost/security)
+"ccQ" = (
+/obj/structure/pipes/standard/simple/hidden/cyan{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/strata/red1,
+/area/strata/interior/outpost/security)
+"ccR" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/strata/floor3,
+/area/strata/interior/outpost/security)
+"ccS" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/strata/floor3,
+/area/strata/interior/outpost/security)
+"ccT" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/strata/floor3,
+/area/strata/interior/outpost/security)
 "ccU" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/strata_grass/layer0,
-/area/strata/exterior/outpost_platform)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/old_tunnels)
 "ccV" = (
 /obj/structure/machinery/weather_siren{
 	dir = 1;
@@ -37846,16 +37837,16 @@
 /area/strata/interior/bball)
 "ccZ" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/cement/cement4,
-/area/strata/exterior/outpost_platform)
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/north_outpost)
 "cda" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/cement,
-/area/strata/exterior/outpost_platform)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/strata,
+/area/strata/interior/outpost/security)
 "cdb" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/cement/cement3,
-/area/strata/exterior/outpost_platform)
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/north_outpost)
 "cdc" = (
 /obj/structure/bed/chair/office/light,
 /turf/open/floor/strata/red1,
@@ -37873,25 +37864,24 @@
 /area/strata/interior/outpost/security)
 "cde" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/cement/cement1,
-/area/strata/exterior/outpost_platform)
+/turf/open/floor/strata/floor3,
+/area/strata/exterior/north_outpost)
 "cdf" = (
-/obj/structure/platform/metal/strata/east,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/outpost_platform)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/strata_grass/layer0_mud_alt,
+/area/strata/exterior/deep_jungle/old_tunnels)
 "cdg" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/outpost/engi/drome)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/deep_jungle/old_tunnels)
 "cdh" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata,
-/area/strata/interior/outpost/engi/drome)
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/outpost/canteen)
 "cdi" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/floor3/east,
-/area/strata/interior/outpost/engi/drome)
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/bball)
 "cdj" = (
 /obj/structure/bed/chair{
 	dir = 4
@@ -37899,10 +37889,9 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/strata/interior/outpost/canteen)
 "cdk" = (
-/obj/structure/flora/bush/ausbushes/var3/fullgrass,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/strata_grass/layer0,
-/area/strata/exterior/outpost_platform)
+/turf/open/floor/strata/floor3,
+/area/strata/interior/bball)
 "cdl" = (
 /obj/structure/machinery/door/poddoor/hybrisa/secure_red_door{
 	name = "Secure Lockdown";
@@ -37920,62 +37909,60 @@
 /turf/open/gm/dirt/brown,
 /area/strata/interior/bball_cave)
 "cdp" = (
-/obj/structure/pipes/standard/simple/hidden/cyan{
-	dir = 4
-	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/orange_cover,
-/area/strata/interior/outpost/engi/drome)
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/far_north_outpost)
 "cdq" = (
-/obj/structure/pipes/standard/simple/hidden/cyan{
-	dir = 10
-	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/floor3/east,
-/area/strata/interior/outpost/engi/drome)
-"cdr" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/cement/cement7,
-/area/strata/exterior/outpost_platform)
-"cds" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/platform_east)
-"cdt" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/outpost/maint)
-"cdu" = (
-/obj/structure/flora/bush/ausbushes/grassybush,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/platform_east)
-"cdv" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/deep_jungle/old_tunnels)
-"cdw" = (
+/area/strata/exterior/far_north_outpost)
+"cdr" = (
+/obj/effect/decal/hybrisa/dirt,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/strata_grass/layer0_mud_alt,
-/area/strata/exterior/deep_jungle/old_tunnels)
+/turf/open/asphalt/brown,
+/area/strata/interior/secure_checkpoint)
+"cds" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/gm/dirt/brown,
+/area/strata/exterior/far_north_outpost)
+"cdt" = (
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 6
+	},
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/far_north_outpost)
+"cdu" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/strata/white_cyan2/west,
+/area/strata/interior/bball)
+"cdv" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/strata/fake_wood,
+/area/strata/interior/bball)
+"cdw" = (
+/obj/effect/decal/cleanable/blood,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/asphalt/brown,
+/area/strata/interior/secure_checkpoint)
 "cdx" = (
 /turf/open/gm/dirt/brown,
 /area/strata/exterior/deep_jungle/north)
 "cdy" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/north_outpost)
+/obj/effect/landmark/item_pool_spawner/survivor_mode/special_gear,
+/turf/open/floor/strata/fake_wood,
+/area/strata/interior/bball)
 "cdz" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/north_outpost)
+/area/strata/exterior/far_north_outpost)
 "cdA" = (
 /turf/closed/wall/strata_outpost,
 /area/strata/interior/bball)
 "cdB" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/floor3,
-/area/strata/exterior/north_outpost)
+/turf/open/gm/dirt/brown/variant_5,
+/area/strata/exterior/far_north_outpost)
 "cdC" = (
 /obj/structure/closet/secure_closet/chemical{
 	req_access = null
@@ -37994,9 +37981,9 @@
 /turf/closed/wall/strata_outpost,
 /area/strata/interior/outpost/med)
 "cdE" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/outpost/canteen)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/far_north_outpost)
 "cdF" = (
 /obj/structure/surface/rack{
 	color = "#98a3ab"
@@ -38013,13 +38000,15 @@
 /turf/closed/wall/strata_outpost,
 /area/strata/interior/mining_outpost)
 "cdI" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/bball)
+/obj/item/lightstick/planted,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/far_north_outpost)
 "cdJ" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/floor3,
-/area/strata/interior/bball)
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/far_north_outpost)
 "cdK" = (
 /obj/structure/prop/hybrisa/xenobiology/small/cracked1{
 	pixel_y = 3
@@ -38029,32 +38018,39 @@
 /turf/open/floor/strata/cyan1/east,
 /area/strata/interior/mining_outpost)
 "cdL" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
+	dir = 10
+	},
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/far_north_outpost)
 "cdM" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/far_north_outpost)
-"cdN" = (
-/obj/effect/decal/hybrisa/dirt,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/brown,
-/area/strata/interior/secure_checkpoint)
-"cdO" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/gm/dirt/brown,
-/area/strata/exterior/far_north_outpost)
-"cdP" = (
-/obj/structure/flora/grass/tallgrass/jungle_alt/corner{
-	dir = 6
-	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/obj/structure/flora/bush/ausbushes/var3/fullgrass,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/strata_grass/layer1,
 /area/strata/exterior/far_north_outpost)
-"cdQ" = (
+"cdN" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/bball)
+"cdO" = (
+/obj/structure/blocker/forcefield/multitile_vehicles,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/far_north_outpost)
+"cdP" = (
+/obj/structure/barricade/handrail/strata{
+	dir = 8
+	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/white_cyan2/west,
+/turf/open/floor/strata/fake_wood,
+/area/strata/exterior/far_north_outpost)
+"cdQ" = (
+/obj/structure/machinery/light/small{
+	dir = 8
+	},
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/floor/strata/multi_tiles/southwest,
 /area/strata/interior/bball)
 "cdR" = (
 /obj/structure/largecrate/random/barrel/brown,
@@ -38062,9 +38058,10 @@
 /turf/open/floor/strata/multi_tiles/west,
 /area/strata/exterior/outpost_decks)
 "cdS" = (
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/fake_wood,
-/area/strata/interior/bball)
+/turf/open/auto_turf/strata_grass/layer0_mud,
+/area/strata/exterior/far_north_outpost)
 "cdT" = (
 /obj/effect/decal/strata_decals/catwalk/prison,
 /obj/structure/machinery/light{
@@ -38073,13 +38070,12 @@
 /turf/open/floor/greengrid,
 /area/strata/interior/outpost/med)
 "cdU" = (
-/obj/effect/decal/cleanable/blood,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/brown,
-/area/strata/interior/secure_checkpoint)
+/turf/open/floor/strata/multi_tiles/southwest,
+/area/strata/interior/bball_cave)
 "cdV" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/gm/dirt/brown/variant_5,
+/turf/open/floor/strata/fake_wood,
 /area/strata/exterior/far_north_outpost)
 "cdW" = (
 /obj/structure/surface/table/reinforced/prison{
@@ -38115,21 +38111,26 @@
 /turf/open/floor/plating,
 /area/strata/interior/outpost/security)
 "ceb" = (
-/obj/structure/barricade/handrail/strata{
-	dir = 8
+/obj/effect/decal/warning_stripes{
+	icon_state = "N";
+	pixel_y = 1
 	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/fake_wood,
-/area/strata/exterior/far_north_outpost)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/floor/strata/multi_tiles/southeast,
+/area/strata/interior/secure_checkpoint)
 "cec" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/strata_grass/layer0_mud,
-/area/strata/exterior/far_north_outpost)
+/obj/effect/decal/warning_stripes{
+	icon_state = "N";
+	pixel_y = 1
+	},
+/obj/effect/decal/hybrisa/dirt,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/floor/strata/multi_tiles/southeast,
+/area/strata/interior/secure_checkpoint)
 "ced" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/multi_tiles/southwest,
-/area/strata/interior/bball_cave)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/asphalt/brown,
+/area/strata/interior/secure_checkpoint)
 "cee" = (
 /obj/structure/closet/crate/freezer/rations,
 /obj/structure/machinery/light/small{
@@ -38139,8 +38140,8 @@
 /area/strata/interior/outpost/maint)
 "cef" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/strata/fake_wood,
-/area/strata/exterior/far_north_outpost)
+/turf/open/asphalt/brown,
+/area/strata/interior/secure_checkpoint)
 "ceg" = (
 /obj/structure/machinery/door/airlock/almayer/maint/colony{
 	dir = 2
@@ -38148,17 +38149,24 @@
 /turf/open/floor/strata/multi_tiles/southeast,
 /area/strata/interior/research)
 "ceh" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/asphalt/brown,
-/area/strata/interior/secure_checkpoint)
-"cei" = (
-/turf/open/auto_turf/strata_grass/layer1,
-/area/strata/exterior/deep_jungle/carplake_north)
-"cej" = (
 /obj/item/stack/rods,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/dirt/brown/variant_5/east,
 /area/strata/interior/bball_cave)
+"cei" = (
+/turf/open/auto_turf/strata_grass/layer1,
+/area/strata/exterior/deep_jungle/carplake_north)
+"cej" = (
+/obj/effect/decal/hybrisa/road/lines2,
+/obj/effect/decal/hybrisa/road/road_edge{
+	icon_state = "road_edge_decal4"
+	},
+/obj/structure/prop/hybrisa/misc/buildinggreebliessmall{
+	pixel_y = 21
+	},
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/asphalt/brown,
+/area/strata/interior/secure_checkpoint)
 "cek" = (
 /obj/structure/flora/grass/tallgrass/jungle_alt/corner{
 	dir = 10
@@ -38177,14 +38185,6 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/dirt/brown,
 /area/strata/interior/bball_cave)
-"cen" = (
-/obj/docking_port/stationary/marine_dropship/multiz/lz2,
-/turf/open_space,
-/area/sky)
-"ceo" = (
-/obj/docking_port/stationary/marine_dropship/multiz/lz1,
-/turf/open_space,
-/area/sky)
 "ceq" = (
 /obj/item/weapon/twohanded/folded_metal_chair{
 	pixel_y = -8
@@ -57590,7 +57590,7 @@ jnH
 aYF
 aYF
 jnH
-bca
+bbT
 btA
 aac
 aac
@@ -58488,7 +58488,7 @@ dqi
 dqi
 azc
 wXw
-adH
+ado
 wXw
 aAg
 wXw
@@ -58663,7 +58663,7 @@ wXw
 wXw
 wXw
 qPu
-adE
+acP
 qPu
 wXw
 aBG
@@ -59158,9 +59158,9 @@ aZx
 aZx
 bhO
 bgS
-bfX
 bfW
-bfX
+bfq
+bfW
 okM
 mpk
 xVQ
@@ -59333,8 +59333,8 @@ aZx
 aZx
 beu
 bhO
-bfW
-bfW
+bfq
+bfq
 hQP
 aZU
 aYV
@@ -59508,9 +59508,9 @@ aWf
 bfL
 bhO
 bhO
-bfW
-bfW
-bfW
+bfq
+bfq
+bfq
 aZU
 aZa
 gZp
@@ -59683,8 +59683,8 @@ biG
 biG
 bhO
 bhO
-bfX
-bfX
+bfW
+bfW
 aZW
 aZV
 aZd
@@ -59858,10 +59858,10 @@ biG
 biG
 bia
 bgS
-bgT
-bfX
-bfX
+bgf
 bfW
+bfW
+bfq
 tKS
 blW
 aYf
@@ -60033,9 +60033,9 @@ biG
 biG
 bgS
 bgS
-bfX
-bfX
-bfX
+bfW
+bfW
+bfW
 aZW
 aZe
 bhO
@@ -60208,10 +60208,10 @@ biG
 biG
 bgS
 bgS
-bfX
-bfX
-bfX
-bfX
+bfW
+bfW
+bfW
+bfW
 bgS
 bgS
 aWY
@@ -60383,10 +60383,10 @@ biG
 biG
 bgS
 bgS
-bfX
+bfW
 haU
-bjs
-bfX
+biy
+bfW
 bgS
 bgS
 bgS
@@ -60558,13 +60558,13 @@ bgE
 biG
 bgS
 bgS
-bgT
-bjW
-bjz
-bgT
-beO
+bgf
+bjV
+bjs
+bgf
+beM
 bgS
-bcz
+bcx
 bgS
 bgS
 bgS
@@ -60718,8 +60718,8 @@ usP
 usP
 blR
 blR
-bra
-bqo
+bqK
+bqc
 usP
 aZx
 aZx
@@ -60731,15 +60731,15 @@ biR
 olk
 beo
 bgk
-bdx
-bdx
-bdx
+bcA
+bcA
+bcA
 acc
 acc
 aZX
-beP
-bev
-bdx
+beO
+bep
+bcA
 bhO
 bhO
 aWq
@@ -60887,8 +60887,8 @@ bzE
 beo
 biG
 bzh
-bts
-btf
+btp
+bte
 bxe
 vmk
 bAx
@@ -61061,12 +61061,12 @@ bAD
 bAm
 aWf
 beo
-buC
+btX
 byD
 acc
 acc
-bte
-bsf
+bsV
+brV
 usP
 usP
 usP
@@ -61236,12 +61236,12 @@ aWi
 aUu
 bkK
 biG
-buI
+buC
 acc
 acc
 acc
 acc
-bsg
+bsf
 usP
 usP
 usP
@@ -61411,7 +61411,7 @@ cty
 ctx
 beo
 biG
-buJ
+buI
 byE
 acc
 acc
@@ -61588,7 +61588,7 @@ bkK
 lvj
 biG
 byG
-bto
+btf
 bxf
 bwq
 jQj
@@ -61641,7 +61641,7 @@ nWa
 qfV
 qfV
 wXw
-adE
+acP
 qPu
 wXw
 aBd
@@ -61787,7 +61787,7 @@ smV
 vlu
 hVY
 bac
-beZ
+beP
 djr
 aYg
 aHH
@@ -61816,7 +61816,7 @@ npS
 bjL
 aFe
 wXw
-adE
+acP
 aCY
 wXw
 wXw
@@ -62684,7 +62684,7 @@ bnj
 bme
 buu
 buz
-aff
+adS
 qfV
 qfV
 aGk
@@ -62859,7 +62859,7 @@ bme
 bnj
 buv
 buA
-afi
+adT
 qfV
 aGz
 acc
@@ -63034,10 +63034,10 @@ bnj
 bme
 bme
 buB
-afi
+adT
 qfV
 qfV
-adN
+ady
 acc
 aac
 aac
@@ -63048,7 +63048,7 @@ aBL
 aBl
 bvE
 azf
-acP
+aaM
 ezG
 iTu
 awd
@@ -63167,7 +63167,7 @@ usP
 bWa
 usP
 usP
-brQ
+brL
 hlZ
 aXO
 usP
@@ -63209,7 +63209,7 @@ bme
 aJc
 buw
 bnj
-aff
+adS
 qfV
 acc
 acc
@@ -63222,7 +63222,7 @@ acc
 aBN
 bvE
 acD
-ado
+abj
 ayA
 acc
 iTu
@@ -63244,7 +63244,7 @@ bvE
 bvE
 acD
 bvE
-abj
+aau
 acD
 adQ
 bvE
@@ -63397,7 +63397,7 @@ acc
 aBP
 aen
 bvE
-ady
+acE
 acc
 acc
 iTu
@@ -63511,7 +63511,7 @@ cnB
 acc
 acc
 rtX
-buN
+buJ
 bnv
 brn
 blR
@@ -63686,8 +63686,8 @@ cjw
 acc
 acc
 rtX
-bvn
-btO
+buN
+bts
 crk
 blR
 usP
@@ -63720,7 +63720,7 @@ btk
 aNx
 bnj
 aKf
-aVv
+aTV
 acc
 hAq
 qxp
@@ -63862,7 +63862,7 @@ acc
 acc
 rtX
 cqI
-btO
+bts
 brn
 bxp
 blR
@@ -63872,9 +63872,9 @@ bsC
 hlZ
 blR
 bqk
-bof
 bnX
-bnJ
+bnO
+bnx
 mZh
 tFA
 fCD
@@ -63890,7 +63890,7 @@ vlu
 gUM
 tFA
 wSb
-bcg
+bca
 bnj
 bnj
 aJa
@@ -64035,9 +64035,9 @@ aXH
 cjw
 acc
 acc
-bvC
+bvn
 bnw
-btO
+bts
 crk
 blR
 usP
@@ -64046,13 +64046,13 @@ ohf
 isx
 jQj
 blR
+bnX
 bof
-boo
 acc
 acc
-bns
+bnr
 aHI
-bng
+bmW
 tFA
 bfp
 tFA
@@ -64065,9 +64065,9 @@ wSb
 wSb
 wSb
 aYi
-bct
+bcg
 bme
-bbJ
+bbh
 bnj
 bnj
 oqQ
@@ -64212,21 +64212,21 @@ acc
 acc
 rtX
 tfB
-btX
+btO
 brn
 blR
 bwx
-bsm
+bsg
 btR
 bsD
 blR
 blR
-bpm
+bpd
 acc
 acc
 acc
-bnu
-bnh
+bns
+bng
 aHH
 aHI
 aYv
@@ -64240,7 +64240,7 @@ tUh
 tFA
 tFA
 wSb
-bcw
+bct
 bme
 bme
 bme
@@ -64393,16 +64393,16 @@ usP
 usP
 bvm
 blR
-brc
-bqA
-bqc
-bpB
+bra
+bqo
+bqb
+bpm
 acc
 acc
 acc
-bnx
-bnr
-bng
+bnu
+bnh
+bmW
 beQ
 tFA
 wSb
@@ -64568,11 +64568,11 @@ usP
 usP
 blR
 blR
-brq
+brc
 hOX
 bai
-boS
-boS
+boo
+boo
 mvm
 mvm
 cow
@@ -64594,7 +64594,7 @@ acc
 bnj
 bnj
 bme
-aYe
+aXo
 bme
 bme
 bme
@@ -64738,7 +64738,7 @@ acc
 aac
 acc
 aac
-btp
+bto
 usP
 bwz
 blR
@@ -64747,14 +64747,14 @@ aWp
 bMd
 cbi
 cbi
-bpc
+boS
 mvm
-bnK
+bnJ
 eNz
 ioM
 cow
 beY
-bmA
+bmr
 wSb
 wSb
 bdK
@@ -64917,14 +64917,14 @@ usP
 usP
 blR
 blR
-brV
+brQ
 jJq
 cbi
 cbi
 cbi
-bpd
+bpc
 mvm
-bnO
+bnK
 eOK
 iry
 cow
@@ -64940,22 +64940,22 @@ beQ
 tFA
 acc
 acc
-bcx
+bcw
 bme
 wjv
-aZs
-aZc
+aZl
+aXy
 oqQ
-aRO
-aNm
-aIw
+aRg
+aMi
+aHm
 bme
 bme
 bnj
 bme
 bme
 bme
-aoB
+amX
 heA
 heA
 wfm
@@ -65094,7 +65094,7 @@ blR
 blR
 usP
 aWp
-bqH
+bqA
 bRf
 mvm
 mvm
@@ -65105,10 +65105,10 @@ isa
 mvm
 ryw
 eYE
-bkT
+bkH
 bcJ
 tFA
-bkH
+bkG
 wSb
 wSb
 tFA
@@ -65118,19 +65118,19 @@ aYj
 aWN
 aWN
 bnN
-baw
+aZs
 aVb
 xPz
 fKi
-aNu
+aMP
 aNx
 aRZ
 bme
 aPw
-aoB
-asD
+amX
+arI
 heA
-apd
+anu
 acc
 acc
 tOi
@@ -65297,7 +65297,7 @@ aVG
 tKx
 mty
 jiw
-aOW
+aNm
 bnj
 bnj
 bme
@@ -65441,12 +65441,12 @@ bgN
 bga
 bga
 bgN
-bsV
+bsm
 usP
-brC
-bqK
+brq
+bqH
 bRh
-bqb
+bpB
 cmq
 cmq
 eYE
@@ -65456,7 +65456,7 @@ lHH
 ofd
 qgc
 sSv
-bla
+bkT
 bhe
 bhe
 bhe
@@ -65470,19 +65470,19 @@ bDl
 aQn
 mSp
 aTu
-aVZ
-aSf
+aVm
+aRp
 boE
 bnj
-aGc
-aCS
+aES
+aCN
 bnj
 tBi
 aNz
-apl
-apl
-aih
-agb
+anS
+anS
+agS
+afi
 aHI
 uLF
 aGJ
@@ -65618,7 +65618,7 @@ bxv
 bga
 bga
 bgN
-brL
+brC
 mvm
 mvm
 mvm
@@ -65643,16 +65643,16 @@ acc
 acc
 bnj
 oqQ
-baA
-aZj
+baw
+aYe
 bme
 bme
 aRY
-aIP
-aGs
+aHo
+aEV
 bnj
 bnj
-axk
+avv
 gWg
 aLI
 aKl
@@ -65806,7 +65806,7 @@ mvm
 mvm
 eYE
 fYk
-blf
+bla
 tFA
 wSb
 wSb
@@ -65814,19 +65814,19 @@ bjO
 tFA
 aac
 acc
-bdQ
-bcz
+bdx
+bcx
 bme
 bnj
 bme
-aZk
-aAS
-aDh
-aDh
-aIU
-aDh
-aDh
-aAD
+aZc
+azb
+aCO
+aCO
+aHv
+aCO
+aCO
+ayO
 acc
 acc
 aLJ
@@ -65987,21 +65987,21 @@ bcC
 wSb
 bjO
 tFA
-bfk
+beZ
 gWg
 aYl
-bct
+bcg
 bme
 bme
-baC
+baA
 bme
-aWg
-aTe
-aPm
-aJV
+aVv
+aRO
+aNu
+aIw
 jFO
-aDi
-aAS
+aCQ
+azb
 acc
 acc
 acc
@@ -66160,23 +66160,23 @@ tFA
 tFA
 wSb
 wSb
-bjP
+bjz
 tDH
 aZi
-bez
+bev
 wSb
 aXL
 bnj
 bme
 bme
 bme
-aWy
-aTV
-aQq
-aJW
-aHm
-aDu
-aAS
+aVZ
+aSf
+aOW
+aIP
+aFV
+aCS
+azb
 acc
 acc
 aac
@@ -66335,23 +66335,23 @@ tFA
 tFA
 wSb
 tFA
-bjU
+bjP
 acc
 acc
-beM
+bez
 aYn
 acc
 acc
 aVf
 bnj
 bnj
-aWg
-aTV
-aQq
-aJW
-aEe
-aEe
-aAS
+aVv
+aSf
+aOW
+aIP
+aDh
+aDh
+azb
 acc
 acc
 aac
@@ -66510,23 +66510,23 @@ beQ
 tFA
 wSb
 tFA
-bjU
+bjP
 acc
 acc
 aYI
-bep
+bdQ
 acc
 aac
 aac
 acc
 acc
-aWg
+aVv
 gSz
-aRd
-aKa
-aHo
-aEC
-aAS
+aPm
+aIU
+aGc
+aDi
+azb
 acc
 aac
 aLK
@@ -66685,8 +66685,8 @@ tFA
 bdM
 wSb
 wSb
-bjV
-bhh
+bjU
+bgT
 vlu
 gUM
 fCD
@@ -66695,13 +66695,13 @@ wyV
 aac
 aac
 acc
-aXo
-aEM
-aEM
-aKB
-aEM
-aEM
-aAS
+aWg
+aDu
+aDu
+aJV
+aDu
+aDu
+azb
 aac
 aac
 aKo
@@ -66871,7 +66871,7 @@ wsn
 wsn
 wsn
 tcN
-aVm
+aTe
 wSb
 wSb
 aSa
@@ -67226,7 +67226,7 @@ bha
 bhe
 aRj
 bha
-aBy
+azZ
 bha
 aNB
 aLM
@@ -67403,7 +67403,7 @@ wSb
 wSb
 tFA
 wSb
-auv
+asf
 wSb
 aKr
 aJi
@@ -67554,21 +67554,21 @@ bga
 bga
 bga
 bga
-bmB
-bbO
-bbO
-bbO
-bbO
-bki
+bmA
+bbJ
+bbJ
+bbJ
+bbJ
+bjW
 bgx
-bhw
-bfq
-bbO
-bbO
-bbO
-bbO
-bbO
-baK
+bhh
+bfk
+bbJ
+bbJ
+bbJ
+bbJ
+bbJ
+baC
 aVk
 wSb
 tFA
@@ -67729,19 +67729,19 @@ bga
 bga
 aZP
 bgN
-bmF
+bmB
 bUQ
-bkT
-bkT
+bkH
+bkH
 bcJ
 iQb
 bjR
 bkh
 hsq
 dOO
-bbT
-bbT
-bbT
+bbO
+bbO
+bbO
 dOO
 knu
 tFA
@@ -67904,9 +67904,9 @@ bga
 bga
 bgN
 bgN
-bmF
-bmr
-blk
+bmB
+blF
+blf
 bhR
 qkS
 bak
@@ -68079,9 +68079,9 @@ bga
 bga
 bgN
 bgN
-bmF
-bmr
+bmB
 blF
+blk
 bhR
 mDF
 bak
@@ -68240,7 +68240,7 @@ csm
 boj
 chX
 buQ
-bDQ
+bVu
 bAK
 ctS
 qbK
@@ -68254,12 +68254,12 @@ bga
 bka
 bgN
 bfa
-bmK
-bmr
+bmF
 blF
+blk
 aWP
 bcM
-bkF
+bki
 bjS
 bak
 voK
@@ -68429,21 +68429,21 @@ bga
 bga
 bgN
 bgN
-bmK
+bmF
 dOO
 dOO
 dOO
 dOO
 bbE
 iQi
-bhU
+bhw
 jmy
 dOO
 eMZ
 unE
 dOO
 dOO
-bba
+baK
 aVo
 blJ
 blJ
@@ -68604,21 +68604,21 @@ bga
 bga
 bga
 bgN
-bmW
+bmK
 aac
 acc
 acc
 dOO
 bbH
 oeT
-bic
+bhU
 eBr
 dOO
 qTV
 bFv
 ibE
 sbW
-bba
+baK
 aNP
 blJ
 aNP
@@ -68633,7 +68633,7 @@ aac
 aHQ
 btq
 btq
-afW
+aff
 btq
 btq
 lTG
@@ -68784,10 +68784,10 @@ aac
 acc
 acc
 dOO
-bkG
+bkF
 baU
-biy
-bfW
+bic
+bfq
 jvl
 ajl
 opg
@@ -68978,7 +68978,7 @@ brZ
 aac
 acc
 acc
-auz
+asp
 btq
 btq
 aJj
@@ -69153,15 +69153,15 @@ aac
 acc
 acc
 acc
-avg
-arl
+asD
+apP
 btv
-aiI
-agS
+ahg
+afU
 aac
 aac
-adT
-adS
+adH
+adE
 kNZ
 tRC
 tRC
@@ -69318,7 +69318,7 @@ acc
 acc
 acc
 aac
-bbe
+bba
 bpy
 blJ
 aTw
@@ -69327,8 +69327,8 @@ bqy
 aac
 aac
 aKs
-ayr
-avg
+awb
+asD
 btv
 btv
 btq
@@ -69498,15 +69498,15 @@ aNP
 blJ
 blJ
 bre
-aKY
+aJW
 acc
 acc
 aKs
-ays
+awq
 btu
 btv
-aiI
-aiK
+ahg
+ahz
 hYc
 acc
 acc
@@ -69673,15 +69673,15 @@ aNP
 bnD
 blJ
 aNP
-aLL
+aKa
 aKt
 aKt
-aCl
-akB
-arp
-arp
-akB
-akB
+aAD
+aih
+aqq
+aqq
+aih
+aih
 hYc
 hYc
 xyz
@@ -69850,13 +69850,13 @@ blJ
 aNP
 aSb
 aKu
-aEN
-aCu
+aEe
+aAS
 xre
-arq
-arq
+aqX
+aqX
 xre
-akG
+aiI
 hYc
 vmm
 aft
@@ -69874,7 +69874,7 @@ olh
 vlG
 vlG
 srQ
-acE
+aav
 apH
 awl
 apH
@@ -70027,12 +70027,12 @@ cwA
 wDq
 xTw
 fOX
-apP
-apP
-arr
-apP
-akR
-ahg
+aoB
+aoB
+arl
+aoB
+aiK
+afW
 jVU
 aGT
 aGV
@@ -70201,12 +70201,12 @@ aNP
 aSg
 fiD
 uul
-aCB
-avv
-avv
+aBy
+auv
+auv
 aLY
-aqq
-akV
+apd
+akB
 hYc
 aHS
 vxd
@@ -70376,12 +70376,12 @@ aNP
 cwA
 fiD
 gAv
-aCC
-arr
+aCl
+arl
 kwu
-arw
-apP
-alj
+arp
+aoB
+akG
 hYc
 xZk
 xKr
@@ -70551,13 +70551,13 @@ aNP
 cwA
 fiD
 tWJ
-aCC
-ayv
-awb
-arI
-apP
-alv
-ahz
+aCl
+axk
+auz
+arq
+aoB
+akR
+agb
 ndS
 fNH
 tRC
@@ -70725,16 +70725,16 @@ vXt
 aNP
 cwA
 fiD
-aES
-aCN
-ayz
-awq
-asf
-apP
-alv
-ahz
+aEC
+aCu
+ayr
+avg
+arr
+aoB
+akR
+agb
 vrH
-afU
+aez
 gFf
 vxd
 tEf
@@ -70900,17 +70900,17 @@ gOi
 aNP
 cwA
 fiD
-apP
-apP
-apP
-apP
+aoB
+aoB
+aoB
+aoB
 hLf
 uad
-alH
+akV
 hYc
 bfQ
 vlG
-aez
+adN
 mrp
 aTP
 bss
@@ -71075,9 +71075,9 @@ tAs
 aNP
 cwA
 svP
-aEV
-ayC
-ayC
+aEM
+ays
+ays
 fhl
 fhW
 fhl
@@ -71776,8 +71776,8 @@ aSY
 blJ
 lDF
 sSM
-ayO
-ayO
+ayv
+ayv
 jIz
 tRC
 tdr
@@ -71894,7 +71894,7 @@ foN
 foN
 cuP
 cuP
-bUF
+ccw
 cuP
 iLJ
 bDj
@@ -72068,14 +72068,14 @@ auw
 cuX
 cuX
 cuX
-aaM
+bvC
 cfZ
 cuX
 aPx
 aNZ
 aNZ
 aNZ
-bOt
+cco
 cuX
 cuX
 aTn
@@ -72084,7 +72084,7 @@ sMj
 aYm
 bal
 foN
-bJL
+cbu
 fxM
 foN
 foN
@@ -72126,8 +72126,8 @@ blJ
 blJ
 blJ
 wfv
-azb
-azb
+ayz
+ayz
 vjc
 tRC
 tRC
@@ -72275,7 +72275,7 @@ fBC
 cva
 fBC
 cuP
-byo
+bOt
 bhk
 bhk
 bhk
@@ -72301,8 +72301,8 @@ blJ
 blJ
 tKA
 tMC
-ayO
-ayO
+ayv
+ayv
 doO
 vxd
 vxd
@@ -72651,8 +72651,8 @@ blJ
 aSj
 cwA
 wni
-aCO
-azZ
+aCB
+ayC
 tEf
 itG
 xeo
@@ -72826,7 +72826,7 @@ blJ
 aNP
 cwA
 wPI
-aCQ
+aCC
 gRK
 vxd
 vxd
@@ -73286,7 +73286,7 @@ aac
 aac
 aac
 aac
-bZN
+ccC
 ccc
 pil
 pUY
@@ -73295,7 +73295,7 @@ uab
 ccc
 cuP
 oKo
-bTa
+ccs
 aUV
 aUV
 aUV
@@ -73465,7 +73465,7 @@ cuP
 ccc
 ccc
 cuP
-bZN
+ccC
 ccc
 ccc
 cuP
@@ -73476,7 +73476,7 @@ aUV
 aUV
 fdL
 blb
-bOq
+ccm
 agf
 bfy
 bfy
@@ -73492,7 +73492,7 @@ bsk
 vlm
 bxN
 oFc
-bAz
+bTa
 bJX
 vlm
 foN
@@ -73771,8 +73771,8 @@ acc
 acc
 acc
 bKr
-ccN
-ccM
+cej
+ced
 bYj
 bKr
 bKr
@@ -73842,7 +73842,7 @@ bsq
 buV
 bxP
 bvr
-bAz
+bTa
 hwo
 bOE
 foN
@@ -73950,7 +73950,7 @@ bZl
 bMs
 bYn
 bXH
-ccK
+ceb
 cdl
 bWA
 bMO
@@ -74122,10 +74122,10 @@ acc
 acc
 bKr
 bTA
-ceh
+cef
 bMq
 bLX
-ccL
+cec
 bWR
 bWC
 bWt
@@ -74136,7 +74136,7 @@ bUq
 bTO
 bSY
 bSs
-cdU
+cdw
 bQU
 bKr
 acc
@@ -74172,7 +74172,7 @@ bDj
 aHt
 aIV
 aIV
-bRY
+ccq
 bDI
 bDk
 aPD
@@ -74202,7 +74202,7 @@ cnc
 cvc
 jkp
 aFk
-byk
+bLz
 foN
 cva
 uvz
@@ -74337,7 +74337,7 @@ bGU
 aHh
 avN
 axd
-bRY
+ccq
 dgB
 roI
 dgB
@@ -74539,7 +74539,7 @@ cwr
 woo
 nYA
 pnD
-bGr
+bZq
 rJX
 nYH
 nsB
@@ -74574,7 +74574,7 @@ bpU
 bnD
 aTa
 gPL
-aHv
+aGs
 exj
 iOF
 iOF
@@ -74656,7 +74656,7 @@ abu
 bWu
 bap
 baL
-ccJ
+cdQ
 yah
 ajN
 bKr
@@ -74665,14 +74665,14 @@ bRL
 bQX
 bQf
 bPx
-cdN
+cdr
 bLX
 bLI
 bNC
 bNd
 bIA
 bIA
-cdy
+ccZ
 bLm
 aGa
 azS
@@ -74717,7 +74717,7 @@ bsx
 nsB
 bye
 ePE
-bAS
+bTS
 brO
 brO
 lHk
@@ -74826,12 +74826,12 @@ bwR
 bmt
 yah
 csk
-ccH
+cdN
 ajN
 yah
 aby
 ajN
-ccH
+cdN
 ajN
 ajN
 adi
@@ -74898,7 +74898,7 @@ nYA
 nYA
 nYA
 pzX
-byp
+bOZ
 nsB
 cdG
 nsB
@@ -75105,7 +75105,7 @@ aac
 aac
 acc
 aMo
-aqX
+apl
 aJq
 acc
 acc
@@ -75243,11 +75243,11 @@ abq
 byF
 bBX
 ryK
-byn
+bNq
 bOx
 ryK
 nsB
-bys
+bRY
 mJu
 nsB
 cdG
@@ -75279,7 +75279,7 @@ acc
 acc
 acc
 acc
-asp
+arw
 aKz
 aJl
 aHX
@@ -75374,7 +75374,7 @@ bMA
 awJ
 bLN
 bIA
-cdy
+ccZ
 bKz
 bKf
 awJ
@@ -75522,7 +75522,7 @@ aam
 aHz
 bZE
 bXt
-cej
+ceh
 bYp
 dWm
 dWm
@@ -75531,7 +75531,7 @@ yah
 ajN
 bFg
 csk
-ccH
+cdN
 ajN
 yah
 ajN
@@ -75713,7 +75713,7 @@ ajN
 cdA
 adB
 bOn
-cdQ
+cdu
 bOn
 bOn
 bOn
@@ -75740,7 +75740,7 @@ oKo
 ayK
 aAo
 aBS
-caC
+ccE
 aIV
 bEX
 aGr
@@ -75904,11 +75904,11 @@ bKB
 awJ
 bJe
 bJo
-cdy
+ccZ
 bIA
 tab
 bXq
-bRY
+ccq
 dgB
 bXq
 tBc
@@ -75956,7 +75956,7 @@ woo
 hQq
 qYm
 vgW
-bxj
+bFW
 bdS
 wzZ
 dvV
@@ -76083,7 +76083,7 @@ bJh
 awJ
 tab
 bXq
-bRY
+ccq
 dgB
 bXq
 oKa
@@ -76097,7 +76097,7 @@ vBs
 dCb
 oKo
 aKA
-bRY
+ccq
 aNc
 aNc
 aPI
@@ -76112,7 +76112,7 @@ bdi
 bfV
 biD
 bll
-bIq
+bZN
 cik
 cik
 cik
@@ -76233,7 +76233,7 @@ acc
 acc
 dWm
 cci
-cdJ
+cdk
 xKC
 cci
 cci
@@ -76250,9 +76250,9 @@ aAR
 ayX
 awJ
 bIA
-cdz
+cdb
 bIA
-cdy
+ccZ
 bIA
 awJ
 awJ
@@ -76298,7 +76298,7 @@ msG
 bTE
 nsB
 dVb
-byp
+bOZ
 vlm
 jkf
 jkf
@@ -76311,7 +76311,7 @@ rwD
 nfU
 cva
 xqv
-bvo
+bAz
 cva
 jyO
 bqr
@@ -76416,7 +76416,7 @@ upO
 xyC
 xyC
 upO
-cdJ
+cdk
 ccY
 eXK
 aAR
@@ -76427,7 +76427,7 @@ awJ
 awJ
 bIA
 bIA
-cdy
+ccZ
 bJp
 awJ
 awJ
@@ -76620,7 +76620,7 @@ tWO
 bIN
 rxB
 dgB
-bRY
+ccq
 dgB
 dgB
 dgB
@@ -76766,7 +76766,7 @@ upO
 wol
 bHS
 bJg
-cdJ
+cdk
 bKp
 dWm
 dWm
@@ -76800,7 +76800,7 @@ bbs
 bbs
 uBw
 bbs
-bOZ
+ccp
 oJm
 bbs
 oJm
@@ -76960,13 +76960,13 @@ bVM
 ast
 oKo
 auD
-ccj
+ccO
 aIV
 bXq
 aAt
 aBW
 dgB
-bRY
+ccq
 aFf
 nvd
 biH
@@ -76981,7 +76981,7 @@ jIV
 blN
 blN
 blN
-bLj
+cbL
 bsK
 blN
 bfP
@@ -77025,7 +77025,7 @@ aNP
 aTd
 aRq
 aNP
-aFV
+aEN
 aPU
 vxc
 aKI
@@ -77170,7 +77170,7 @@ qQx
 rJJ
 qQx
 woo
-bzN
+bSE
 buY
 ltw
 mJu
@@ -77287,7 +77287,7 @@ cci
 upO
 meu
 bQk
-cdS
+cdv
 bQk
 bHT
 bOU
@@ -77315,7 +77315,7 @@ axp
 bXq
 bXq
 ufI
-caX
+ccF
 dgB
 aMX
 jiH
@@ -77339,7 +77339,7 @@ aMc
 bll
 ugT
 bll
-bIq
+bZN
 bll
 wdr
 wdr
@@ -77701,8 +77701,8 @@ dVb
 mJu
 nsB
 bOE
-byn
-byn
+bNq
+bNq
 dvq
 ryK
 vnC
@@ -77811,7 +77811,7 @@ cdA
 cci
 bBg
 bSz
-ccx
+cdy
 bQk
 bQk
 bHV
@@ -77842,7 +77842,7 @@ ubj
 qAq
 scp
 oKo
-bZq
+ccB
 dgB
 bfM
 biH
@@ -78048,12 +78048,12 @@ bOG
 bOG
 ceY
 ltw
-byp
+bOZ
 oWt
 nsB
 nsB
 nsB
-bxX
+bJL
 nsB
 vlm
 xAF
@@ -78184,7 +78184,7 @@ ijo
 awh
 asA
 gAm
-ccm
+ccQ
 avZ
 aEc
 aSX
@@ -78193,7 +78193,7 @@ dLT
 bFA
 aEc
 ceI
-bVu
+ccx
 cik
 aJo
 aOu
@@ -78344,13 +78344,13 @@ aQJ
 bKp
 cdA
 awU
-cdI
+cdi
 aiL
 aOK
 bIA
 bIA
 bIA
-cdz
+cdb
 bGT
 aAR
 aAR
@@ -78364,7 +78364,7 @@ awa
 bDj
 aQV
 bFA
-cbu
+ccG
 bXq
 oKo
 ceI
@@ -78525,7 +78525,7 @@ awJ
 bIA
 bIA
 bJh
-cdz
+cdb
 bGT
 aAR
 aUR
@@ -78538,7 +78538,7 @@ twi
 awc
 bDj
 bFA
-cbL
+ccI
 bXq
 bXq
 aUS
@@ -78682,7 +78682,7 @@ aar
 aac
 hHm
 dWm
-ccH
+cdN
 bzM
 bFl
 adF
@@ -78693,7 +78693,7 @@ afj
 aQJ
 cci
 cci
-cdJ
+cdk
 cci
 bOV
 bIA
@@ -78773,7 +78773,7 @@ hkC
 vtz
 vtz
 xLK
-aau
+aKB
 vlm
 acc
 acc
@@ -78854,10 +78854,10 @@ bXy
 acc
 bWG
 aar
-ced
+cdU
 hmw
 bwR
-ccH
+cdN
 bTQ
 bFl
 ucl
@@ -79032,15 +79032,15 @@ seb
 csG
 abM
 bwR
-ccH
-cdJ
+cdN
+cdk
 adj
 cci
 cci
-cdJ
+cdk
 cci
 adj
-cdJ
+cdk
 bKp
 cdA
 awY
@@ -79048,7 +79048,7 @@ ajN
 cdA
 bIA
 bIA
-cdz
+cdb
 awJ
 awJ
 bVV
@@ -79062,9 +79062,9 @@ ddK
 bWM
 ijo
 isj
-ccd
+ccJ
 gAm
-cbF
+ccH
 cdc
 cdW
 ceI
@@ -79109,10 +79109,10 @@ vtz
 xlg
 xlg
 xlg
-bwB
+bCz
 voe
 mCx
-bvi
+bzN
 nIS
 vlm
 mCx
@@ -79238,7 +79238,7 @@ bWM
 ijo
 abG
 gAm
-ccd
+ccJ
 gAm
 cdd
 cdX
@@ -79402,17 +79402,17 @@ awJ
 awJ
 dZl
 cea
-ccl
+ccP
 aoD
 gAm
-cbF
+ccH
 arz
 aCe
 bXw
 auI
 ijo
 ceI
-cce
+ccK
 cdZ
 cdZ
 cdc
@@ -79455,7 +79455,7 @@ csQ
 bWZ
 ckG
 rpA
-bwB
+bCz
 ryK
 ryK
 uFT
@@ -79747,7 +79747,7 @@ cdA
 ayb
 bwb
 bMj
-cdy
+ccZ
 awJ
 bIA
 bTk
@@ -79765,7 +79765,7 @@ caf
 lOI
 aAB
 aCb
-bVz
+ccA
 cfx
 ceI
 igf
@@ -79908,12 +79908,12 @@ aac
 aac
 afZ
 bUu
-ccA
+cdz
 jXV
 bOn
 bOn
 bOn
-cdQ
+cdu
 bOn
 bOn
 bOn
@@ -79925,7 +79925,7 @@ bIA
 bIA
 bIA
 bIA
-cdB
+cde
 wto
 cdZ
 cdZ
@@ -79943,7 +79943,7 @@ uau
 cdY
 cdY
 bIh
-bVz
+ccA
 cik
 cgT
 cik
@@ -79994,11 +79994,11 @@ dXQ
 dXQ
 dXQ
 kqt
-aZl
-aRg
-aRg
+aZj
+aQq
+aQq
 ace
-aMi
+aKY
 rpX
 tiU
 wjq
@@ -80083,7 +80083,7 @@ acc
 aac
 afZ
 bUu
-ccB
+cdE
 adk
 bFl
 aee
@@ -80105,15 +80105,15 @@ wto
 cdZ
 cdZ
 cdZ
-bVu
+ccx
 cdZ
 cdZ
 xRA
 ceI
-ccl
+ccP
 ceI
 wto
-bVu
+ccx
 cdZ
 cdZ
 cdZ
@@ -80170,11 +80170,11 @@ isY
 oyy
 iEU
 aVt
-aZc
-aRO
-aRO
-aNu
-ccZ
+aXy
+aRg
+aRg
+aMP
+bvo
 tiU
 wjq
 bmv
@@ -80278,7 +80278,7 @@ awJ
 bTk
 lOI
 cfx
-ccs
+cda
 tJJ
 cfx
 arB
@@ -80345,10 +80345,10 @@ iEU
 iEU
 iEU
 iEU
-aMi
-aMi
-aMi
-aMi
+aKY
+aKY
+aKY
+aKY
 rpX
 tiU
 wjq
@@ -80518,11 +80518,11 @@ qWc
 brd
 iEU
 aWD
-bbh
+bbe
 tHb
 oPN
 oPN
-cdb
+bxq
 oPN
 bjr
 tiU
@@ -80623,17 +80623,17 @@ bNM
 ayX
 bIA
 bIA
-cdy
+ccZ
 awJ
 awJ
 jdC
-cbF
+ccH
 atJ
 ijo
 aqz
 arC
 aqz
-cco
+ccR
 ijo
 awf
 ceI
@@ -80783,7 +80783,7 @@ aac
 afZ
 agR
 iKI
-ccE
+cdJ
 aiZ
 aac
 agR
@@ -80806,9 +80806,9 @@ gAm
 atJ
 ijo
 bII
-ccq
-cco
-ccp
+ccT
+ccR
+ccS
 ijo
 bVU
 cah
@@ -80878,7 +80878,7 @@ tnM
 lUv
 dva
 bmv
-ccR
+bjh
 aac
 acc
 acc
@@ -80958,13 +80958,13 @@ aac
 agc
 agR
 bUv
-ccF
+cdL
 ali
 agc
 bRS
 ahZ
 bQn
-cdO
+cds
 bOX
 acc
 acc
@@ -80987,7 +80987,7 @@ asG
 ijo
 bYR
 axA
-cbF
+ccH
 gAm
 gAm
 cdZ
@@ -80996,7 +80996,7 @@ jUG
 cfx
 cdZ
 ugT
-bSE
+ccr
 otZ
 nzU
 bDo
@@ -81041,7 +81041,7 @@ wij
 wZZ
 htD
 wZZ
-ccR
+bjh
 wZZ
 aWb
 aac
@@ -81133,9 +81133,9 @@ agR
 agR
 ahZ
 iKI
-ccA
+cdz
 agR
-cdV
+cdB
 bRV
 bRb
 bNT
@@ -81305,10 +81305,10 @@ aeK
 abo
 afV
 agR
-cec
+cdS
 bNT
-ccI
-ccB
+cdO
+cdE
 bTe
 gZI
 uoB
@@ -81316,13 +81316,13 @@ bRc
 bQo
 bNT
 agR
-cdM
+cdq
 bNS
 acc
 rBp
 aAR
 aAV
-cdz
+cdb
 awJ
 awJ
 bKI
@@ -81398,7 +81398,7 @@ aac
 acc
 acc
 bjr
-cda
+bxj
 tnM
 dxe
 vol
@@ -81509,7 +81509,7 @@ arF
 arG
 ijo
 bGY
-bVz
+ccA
 bZD
 ijo
 cea
@@ -81580,7 +81580,7 @@ aac
 wij
 wZZ
 rpX
-ccO
+bfY
 iUj
 vPQ
 aac
@@ -81738,7 +81738,7 @@ dGv
 shr
 oJD
 qDg
-ccU
+bvi
 bmv
 bmv
 bmv
@@ -81829,7 +81829,7 @@ aac
 aac
 aac
 afZ
-cdL
+cdp
 aac
 aac
 aac
@@ -81850,7 +81850,7 @@ aac
 aac
 awJ
 bLd
-cdy
+ccZ
 bIA
 bIA
 awJ
@@ -82018,7 +82018,7 @@ aac
 afZ
 agR
 bNT
-cdL
+cdp
 aka
 aac
 aac
@@ -82271,7 +82271,7 @@ wZZ
 bmv
 bmv
 bmv
-ccR
+bjh
 wZZ
 wZZ
 wZZ
@@ -82353,9 +82353,9 @@ aac
 aac
 aac
 aac
-ccA
-ccA
-ccB
+cdz
+cdz
+cdE
 acc
 acc
 acc
@@ -82439,7 +82439,7 @@ snV
 srk
 wZZ
 aYN
-cdf
+byo
 aWd
 aWd
 aWd
@@ -82453,7 +82453,7 @@ wZZ
 iZr
 bjr
 bjr
-ccS
+bkr
 cxS
 qQu
 iwH
@@ -82529,7 +82529,7 @@ aUp
 aUp
 aac
 bOW
-cdL
+cdp
 ahZ
 acc
 xEl
@@ -82541,7 +82541,7 @@ aac
 afZ
 agR
 bOY
-cdL
+cdp
 aka
 aac
 acc
@@ -82705,7 +82705,7 @@ aUp
 aac
 aac
 agR
-cdM
+cdq
 agR
 dOM
 acO
@@ -82781,7 +82781,7 @@ orL
 orL
 bWZ
 bvz
-cdh
+bDQ
 bdV
 cfg
 wsm
@@ -83239,7 +83239,7 @@ tVB
 ahZ
 agR
 amm
-cdP
+cdt
 aac
 aac
 acc
@@ -83306,7 +83306,7 @@ gSP
 uII
 sjp
 bzl
-cdi
+bGr
 bzl
 ekZ
 vhv
@@ -83325,7 +83325,7 @@ wZZ
 wZZ
 wZZ
 wZZ
-ccZ
+bvo
 bjr
 tNQ
 lRU
@@ -83488,7 +83488,7 @@ bvz
 bml
 cfg
 cfg
-cdg
+byp
 cfg
 cfg
 aWV
@@ -83497,13 +83497,13 @@ acc
 acc
 aac
 mMR
-ccR
+bjh
 wZZ
 wZZ
 taW
 bjr
 bjr
-ccT
+bkS
 nyB
 rhJ
 iUj
@@ -83580,7 +83580,7 @@ akH
 ahZ
 bWv
 ahZ
-cdM
+cdq
 eQo
 bUw
 bTi
@@ -83659,7 +83659,7 @@ vOi
 lJz
 iDq
 bvz
-cdh
+bDQ
 aWV
 dEy
 iZw
@@ -84112,7 +84112,7 @@ bTX
 gqV
 aka
 afZ
-cdL
+cdp
 agR
 aac
 acc
@@ -84177,7 +84177,7 @@ bCK
 csQ
 haw
 ePf
-cdp
+bOq
 bvz
 vOs
 aac
@@ -84278,7 +84278,7 @@ bog
 aUp
 aiZ
 afZ
-cdL
+cdp
 agR
 amw
 bVg
@@ -84380,7 +84380,7 @@ onr
 wBI
 jWz
 rpX
-ccP
+bgb
 ygq
 ygq
 ygq
@@ -84462,7 +84462,7 @@ bTi
 bTm
 ahZ
 agR
-cdL
+cdp
 amw
 agR
 aac
@@ -84547,7 +84547,7 @@ bmv
 wZZ
 wZZ
 htD
-aRp
+aRd
 jWz
 lyv
 qcV
@@ -84556,7 +84556,7 @@ qTF
 jWz
 aNe
 bjr
-alR
+alj
 ygq
 ygq
 meS
@@ -84731,7 +84731,7 @@ wTv
 jWz
 rpX
 bjr
-amX
+alv
 ygq
 oIx
 sQA
@@ -84804,7 +84804,7 @@ agR
 agR
 agR
 agR
-cdM
+cdq
 agR
 bVh
 aaU
@@ -84877,7 +84877,7 @@ bvz
 bvz
 bvz
 bvz
-cdh
+bDQ
 bvz
 etQ
 bmv
@@ -84906,7 +84906,7 @@ iZa
 jWz
 rpX
 bjr
-anu
+alH
 ygq
 aIc
 aHy
@@ -84991,13 +84991,13 @@ agR
 amw
 bPI
 amm
-cdL
+cdp
 ahZ
 amw
 ahZ
 syh
 vkG
-cdE
+cdh
 bLv
 htf
 qIi
@@ -85035,7 +85035,7 @@ lZo
 mnW
 rEL
 bzl
-cdq
+caX
 uII
 iCd
 uII
@@ -85056,7 +85056,7 @@ bvz
 bvz
 bLo
 bmv
-cdk
+bIq
 bmv
 bmv
 bmv
@@ -85081,7 +85081,7 @@ aWB
 jWz
 rpX
 bjr
-anS
+alR
 ygq
 ygq
 kEl
@@ -85150,7 +85150,7 @@ bZx
 agR
 agR
 bYc
-cdM
+cdq
 bXb
 ahZ
 ahZ
@@ -85163,7 +85163,7 @@ ajh
 aiZ
 afZ
 agR
-cdM
+cdq
 ahZ
 ahZ
 bOI
@@ -85343,7 +85343,7 @@ agR
 ajc
 aiW
 akH
-cdL
+cdp
 agR
 iJG
 sTF
@@ -85502,7 +85502,7 @@ ahZ
 ahZ
 ahZ
 agR
-cdL
+cdp
 agH
 ahZ
 ahZ
@@ -85602,10 +85602,10 @@ bmv
 bmv
 bmv
 wZZ
-ccU
+bvi
 wZZ
 rpX
-ccQ
+biw
 jPV
 oDL
 vPQ
@@ -85689,7 +85689,7 @@ amm
 ahZ
 bRe
 bQz
-cdL
+cdp
 aka
 bom
 acc
@@ -85742,13 +85742,13 @@ wZZ
 wZZ
 bqf
 mMR
-ccR
+bjh
 wZZ
 wZZ
 bmv
 bmv
 bmv
-ccU
+bvi
 bmv
 bmv
 bmv
@@ -85846,7 +85846,7 @@ ahZ
 cas
 ahZ
 ahZ
-cdL
+cdp
 agR
 ahZ
 ahZ
@@ -85854,10 +85854,10 @@ ahZ
 bXh
 ahZ
 bna
-cef
+cdV
 abP
 abP
-ceb
+cdP
 bUc
 bAi
 are
@@ -85926,12 +85926,12 @@ oPN
 oPN
 oPN
 oPN
-cdb
+bxq
 oPN
 oPN
 oPN
 oPN
-cdb
+bxq
 oPN
 oPN
 dGO
@@ -86036,7 +86036,7 @@ abQ
 bUc
 bna
 ahZ
-cdM
+cdq
 bRi
 ape
 are
@@ -86079,12 +86079,12 @@ jgI
 ckS
 ckS
 ckS
-cdt
+cce
 aHT
 aZD
 oPN
 oPN
-cdr
+cbF
 tnM
 bmw
 bqs
@@ -86123,7 +86123,7 @@ pri
 wZZ
 bmv
 aTj
-ccR
+bjh
 aRF
 aQU
 aac
@@ -86271,7 +86271,7 @@ btE
 wZZ
 rpX
 bjr
-cda
+bxj
 tiU
 jhb
 wKl
@@ -86459,12 +86459,12 @@ aWI
 bdZ
 bcc
 oSN
-cda
+bxj
 oPN
 oPN
 oPN
 oPN
-cdb
+bxq
 oPN
 oPN
 oPN
@@ -86595,7 +86595,7 @@ cpU
 lsP
 cpU
 aHR
-cdt
+cce
 aHT
 cpU
 cpU
@@ -86643,7 +86643,7 @@ uVv
 szX
 uVv
 uVv
-cde
+byk
 uVv
 cxS
 cxS
@@ -86734,7 +86734,7 @@ bTi
 bVl
 ajh
 ali
-cdL
+cdp
 bSC
 agR
 agR
@@ -86770,7 +86770,7 @@ lsP
 lsP
 lsP
 aHT
-cdt
+cce
 aLb
 ckS
 ckS
@@ -86781,7 +86781,7 @@ cpU
 aac
 aWI
 bdZ
-cds
+ccd
 bmv
 bmv
 rpX
@@ -86825,7 +86825,7 @@ aRG
 aRG
 aRG
 aRG
-bfY
+bww
 dSU
 vPQ
 otl
@@ -86959,7 +86959,7 @@ aWI
 bdZ
 wZZ
 wZZ
-ccZ
+bvo
 tnM
 wZZ
 btE
@@ -86996,11 +86996,11 @@ aWI
 iMn
 aac
 aac
-biw
-bfY
-bfY
-bfY
-bgb
+bxX
+bww
+bww
+bww
+bwB
 kjc
 vit
 vPQ
@@ -87139,13 +87139,13 @@ bjr
 oPN
 oPN
 oPN
-cdb
+bxq
 oPN
 oPN
 oPN
 oPN
 bjr
-cda
+bxj
 bjr
 tNQ
 tax
@@ -87155,9 +87155,9 @@ bdZ
 aWI
 bit
 bhp
-bxq
-bxq
-bww
+bIE
+bIE
+bAS
 aac
 aac
 cxW
@@ -87258,10 +87258,10 @@ bWo
 bVQ
 gqV
 agR
-ccG
-ccB
+cdM
+cdE
 bmZ
-ccA
+cdz
 aac
 aac
 acc
@@ -87325,14 +87325,14 @@ uVv
 kdm
 tax
 bho
-bxq
-bxq
+bIE
+bIE
 bjo
-byi
+bLj
 cxJ
 baB
 cxJ
-bww
+bAS
 aac
 aac
 cxW
@@ -87433,8 +87433,8 @@ acc
 aQT
 bMD
 kcq
-ccB
-ccC
+cdE
+cdI
 agR
 aex
 civ
@@ -87479,7 +87479,7 @@ cpU
 cpU
 aac
 bdZ
-cds
+ccd
 baD
 aXp
 bbL
@@ -87499,15 +87499,15 @@ aac
 aac
 aac
 fTd
-bxq
-bxq
+bIE
+bIE
 bdc
 oqc
 pJA
 pJA
 pJA
 bfh
-bww
+bAS
 aac
 cxW
 fBG
@@ -87682,8 +87682,8 @@ hJE
 hJE
 hJE
 bfi
-bww
-bww
+bAS
+bAS
 cxW
 ugH
 baz
@@ -87694,7 +87694,7 @@ hsX
 viA
 viA
 amF
-bjh
+byi
 vit
 aEB
 vit
@@ -87858,7 +87858,7 @@ bhr
 wne
 cFp
 cxK
-bww
+bAS
 cxW
 hmA
 baz
@@ -87869,7 +87869,7 @@ viA
 viA
 viA
 amF
-bjh
+byi
 aEB
 vit
 acc
@@ -87974,19 +87974,19 @@ bFY
 bFY
 bon
 vVK
-ccf
+ccN
 aac
 aac
 bJO
 bFY
-cdw
+ccM
 bon
 aSh
 ukK
 bHb
 ukK
 ybS
-cdw
+ccM
 bFY
 bon
 vVK
@@ -88002,7 +88002,7 @@ xjr
 aWI
 xjr
 aWI
-cdu
+ccf
 xjr
 aWI
 aXp
@@ -88033,7 +88033,7 @@ bhs
 dNq
 hJE
 kLM
-bww
+bAS
 cxW
 cxW
 eiV
@@ -88044,7 +88044,7 @@ sgq
 cxW
 jrs
 cxW
-bgb
+bwB
 vit
 acc
 acc
@@ -88149,8 +88149,8 @@ aac
 aac
 bFY
 aoa
-ccf
-ccf
+ccN
+ccN
 bDm
 vVK
 bGt
@@ -88162,18 +88162,18 @@ bGt
 vVK
 bon
 bFY
-cdv
+ccL
 bFY
 vVK
 vhG
 bFo
 bdZ
 aWI
-cds
+ccd
 xjr
 aWI
 cis
-cds
+ccd
 xjr
 aWI
 aWI
@@ -88188,11 +88188,11 @@ aXp
 aXp
 aXp
 aac
-bCz
-bxq
-bFW
-bCz
-bxq
+bUF
+bIE
+bVz
+bUF
+bIE
 aac
 aWI
 bdZ
@@ -88208,7 +88208,7 @@ aWI
 bgo
 bfj
 kLM
-bww
+bAS
 aac
 cxW
 cxW
@@ -88217,9 +88217,9 @@ cxW
 cxW
 cxW
 cxW
-bjh
-bkr
-bgb
+byi
+byn
+bwB
 vit
 acc
 acc
@@ -88324,8 +88324,8 @@ aac
 bDm
 bFY
 bLx
-ccf
-ccf
+ccN
+ccN
 vVK
 vVK
 arM
@@ -88383,16 +88383,16 @@ aWI
 bgo
 hJE
 bdX
-bww
-bww
+bAS
+bAS
 bbf
-bww
-bjh
-bkS
-bjh
-bjh
-bkr
-bjh
+bAS
+byi
+bys
+byi
+byi
+byn
+byi
 kjc
 aEB
 aEB
@@ -88499,7 +88499,7 @@ vVK
 vVK
 bFY
 bFY
-ccw
+cdg
 bKQ
 vVK
 aoT
@@ -88674,7 +88674,7 @@ vVK
 bon
 bFY
 bFY
-ccw
+cdg
 bFY
 vVK
 vVK
@@ -88712,7 +88712,7 @@ beD
 aWI
 bdZ
 aWI
-bxq
+bIE
 aWI
 aWI
 aWI
@@ -88849,7 +88849,7 @@ bJO
 bMk
 bFY
 bon
-ccv
+cdf
 bFY
 bon
 vVK
@@ -88887,7 +88887,7 @@ beE
 aZH
 aWI
 bdZ
-bIE
+caC
 aWI
 aWI
 aWI
@@ -89023,8 +89023,8 @@ bNn
 vVK
 vVK
 vVK
-ccf
-ccf
+ccN
+ccN
 bKT
 bFY
 bFY
@@ -89062,7 +89062,7 @@ bdZ
 aWI
 bzO
 aWI
-bxq
+bIE
 aWI
 bxD
 bwG
@@ -89197,9 +89197,9 @@ bND
 bFY
 vVK
 bFX
-ccf
-ccf
-ccf
+ccN
+ccN
+ccN
 vVK
 vVK
 arM
@@ -89236,8 +89236,8 @@ aac
 wkv
 bdZ
 aWI
-bCz
-bCz
+bUF
+bUF
 byg
 bxG
 bwI
@@ -89410,8 +89410,8 @@ aac
 aac
 aac
 bho
-bCz
-bxq
+bUF
+bIE
 jRc
 byj
 blx
@@ -89585,7 +89585,7 @@ acc
 acc
 aac
 aac
-bxq
+bIE
 aWI
 bdf
 byq
@@ -90277,7 +90277,7 @@ chg
 chg
 chg
 chg
-bLz
+ccj
 cei
 bBV
 cei
@@ -90452,7 +90452,7 @@ aac
 aac
 aac
 aac
-bNq
+ccl
 bBF
 bzR
 bBC
@@ -90795,7 +90795,7 @@ aac
 aac
 aac
 aac
-bTS
+ccv
 aac
 aac
 aac
@@ -91136,7 +91136,7 @@ vVK
 aoT
 vVK
 arM
-ccf
+ccN
 cay
 aac
 acc
@@ -91656,7 +91656,7 @@ vVK
 vVK
 vVK
 aac
-ccr
+ccU
 aac
 bDm
 aac
@@ -92174,10 +92174,10 @@ vVK
 aob
 bWe
 aac
-ccr
-ccv
+ccU
+cdf
 bKk
-ccr
+ccU
 aac
 aac
 chg
@@ -93119,7 +93119,7 @@ khT
 rJf
 wbK
 khT
-aav
+aZk
 aLj
 khT
 oZt
@@ -103391,7 +103391,7 @@ vCe
 vCe
 vCe
 vCe
-ceo
+aWy
 vCe
 vCe
 vCe
@@ -109781,7 +109781,7 @@ vCe
 vCe
 vCe
 vCe
-cen
+aLL
 vCe
 vCe
 vCe

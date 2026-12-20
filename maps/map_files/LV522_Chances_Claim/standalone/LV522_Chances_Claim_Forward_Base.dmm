@@ -1827,12 +1827,6 @@
 	},
 /turf/open/antre/plating/direction_west/east_north,
 /area/forward_base/chances/hallways/lower_north)
-"eB" = (
-/obj/docking_port/stationary/marine_dropship/multiz/lz1{
-	id = "chances-claim-fb-hangar"
-	},
-/turf/open_space,
-/area/template_noop)
 "eC" = (
 /obj/structure/machinery/power/apc/almayer/south,
 /obj/structure/machinery/vending/cigarette/koorlander,
@@ -5379,6 +5373,12 @@
 "mF" = (
 /turf/open/floor/almayer,
 /area/forward_base/chances/command/corporateliaison)
+"mG" = (
+/obj/docking_port/stationary/marine_dropship/multiz/lz1{
+	id = "chances-claim-fb-hangar"
+	},
+/turf/open_space,
+/area/template_noop)
 "mK" = (
 /turf/open/asphalt/cement/cement2,
 /area/lv522/outdoors/colony_streets/central_streets)
@@ -100832,7 +100832,7 @@ aa
 aa
 aa
 aa
-eB
+mG
 aa
 aa
 aa

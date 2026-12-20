@@ -419,41 +419,41 @@
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior_protected/caves/swcaves)
 "abB" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior_protected/caves/central)
+/area/varadero/interior_protected/caves/swcaves)
 "abC" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/gm/grass/grass1/weedable,
-/area/varadero/interior_protected/caves/central)
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior_protected/maintenance/south)
 "abD" = (
+/obj/item/device/flashlight/lamp/tripod,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior_protected/caves/swcaves)
 "abE" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/sand_white/layer1,
+/area/varadero/interior_protected/caves/central)
+"abF" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/gm/grass/grass1/weedable,
+/area/varadero/interior_protected/caves/central)
+"abG" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/gm/grass/grass1/weedable,
 /area/varadero/interior_protected/caves/central)
-"abF" = (
+"abH" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/sand_white/layer1,
+/area/varadero/interior_protected/maintenance/south)
+"abI" = (
 /obj/structure/prop/rock/brown,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior_protected/caves/central)
-"abG" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior_protected/maintenance/south)
-"abH" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior_protected/maintenance/south)
-"abI" = (
-/obj/effect/landmark/structure_spawner/setup/distress/xeno_weed_node,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior_protected/maintenance/south)
 "abJ" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/floor/plating/icefloor/asteroidplating,
 /area/varadero/interior_protected/maintenance/south)
 "abK" = (
@@ -467,345 +467,73 @@
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior_protected/caves/swcaves)
 "abM" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior_protected/maintenance/south)
 "abN" = (
+/obj/effect/landmark/structure_spawner/setup/distress/xeno_weed_node,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior_protected/maintenance/south)
+"abO" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/dirt,
 /area/varadero/interior_protected/caves/swcaves)
-"abO" = (
+"abP" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/gm/dirt,
 /area/varadero/interior_protected/caves/swcaves)
-"abP" = (
+"abQ" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/sand_white/layer1,
+/area/varadero/interior_protected/caves)
+"abR" = (
 /obj/effect/landmark/structure_spawner/setup/distress/xeno_weed_node,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior_protected/caves/central)
-"abQ" = (
+"abS" = (
 /obj/structure/prop/rock/brown,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior_protected/caves/central)
-"abR" = (
-/obj/docking_port/stationary/marine_dropship/multiz/lz1{
-	name = "LZ1: Pontoon Dock"
+"abT" = (
+/obj/structure/pipes/standard/simple/hidden/green{
+	dir = 4
 	},
-/turf/open_space,
-/area/sky)
-"abS" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior_protected/maintenance/south)
+"abU" = (
 /obj/structure/flora/bush/ausbushes/var3/fullgrass,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior_protected/caves/central)
-"abT" = (
+"abV" = (
 /obj/effect/landmark/structure_spawner/setup/distress/xeno_weed_node,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/grass/grass1/weedable,
 /area/varadero/interior_protected/caves/central)
-"abU" = (
+"abW" = (
 /obj/structure/blocker/forcefield/multitile_vehicles,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
 /turf/open/gm/grass/grass1/weedable,
 /area/varadero/interior_protected/caves/central)
-"abV" = (
+"abX" = (
 /obj/structure/flora/bush/ausbushes/var3/fernybush,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior_protected/caves/central)
-"abW" = (
+"abY" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/sand_white/layer1,
+/area/varadero/interior/caves/east)
+"abZ" = (
 /obj/structure/prop/rock/brown,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior/caves/east)
-"abX" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior_protected/caves/digsite)
-"abY" = (
-/obj/structure/closet,
-/turf/open/floor/shiva/greenfull/west,
-/area/varadero/interior/hall_SE)
-"abZ" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior/caves/east)
 "aca" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/gm/dirt,
-/area/varadero/interior_protected/caves/digsite)
-"acb" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
-/turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior_protected/caves/digsite)
-"acc" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
-/turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior_protected/caves/swcaves)
-"acd" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/shiva/snow_mat,
-/area/varadero/interior/security)
-"ace" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/security)
-"acf" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/security)
-"acg" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/maintenance/security/south)
-"ach" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/maintenance/security/south)
-"aci" = (
-/obj/structure/pipes/standard/manifold/hidden/green{
-	dir = 1
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/security)
-"acj" = (
-/obj/structure/pipes/standard/simple/hidden/green,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/security)
-"ack" = (
-/obj/structure/pipes/standard/simple/hidden/green{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/security)
-"acl" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/caves/east)
-"acm" = (
-/obj/structure/pipes/vents/pump{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/security)
-"acn" = (
-/obj/structure/pipes/standard/simple/hidden/green,
-/obj/structure/disposalpipe/segment,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/shiva/multi_tiles,
-/area/varadero/interior/hall_SE)
-"aco" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/shiva/red/west,
-/area/varadero/interior/security)
-"acp" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/shiva/red/west,
-/area/varadero/interior/security)
-"acq" = (
-/obj/effect/landmark/static_comms/net_survivor,
-/turf/open/floor/shiva/blue,
-/area/varadero/interior/administration)
-"acr" = (
-/obj/structure/pipes/standard/simple/hidden/green,
-/obj/structure/disposalpipe/junction,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/shiva/multi_tiles,
-/area/varadero/interior/hall_SE)
-"acs" = (
-/obj/structure/pipes/standard/simple/hidden/green{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/security)
-"act" = (
-/obj/structure/pipes/standard/manifold/hidden/green,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/security)
-"acu" = (
-/obj/structure/machinery/light/small{
-	dir = 1
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/maintenance/security/south)
-"acv" = (
-/obj/structure/pipes/standard/simple/hidden/green{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/maintenance)
-"acw" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/special_gear,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/administration)
-"acx" = (
-/obj/structure/pipes/vents/pump,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
-/turf/open/floor/carpet,
-/area/varadero/interior/security)
-"acy" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
-/turf/open/floor/wood,
-/area/varadero/interior/security)
-"acz" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/special_gear,
-/turf/open/floor/wood,
-/area/varadero/interior/security)
-"acA" = (
-/obj/structure/pipes/standard/simple/hidden/green{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/shiva/wred,
-/area/varadero/interior/medical)
-"acB" = (
-/obj/structure/pipes/standard/simple/hidden/green,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/maintenance)
-"acC" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior/maintenance)
-"acD" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/shiva/multi_tiles,
-/area/varadero/interior/hall_NW)
-"acE" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/medical)
-"acF" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/maintenance)
-"acG" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/special_gear,
-/turf/open/floor/wood,
-/area/varadero/interior/court)
-"acH" = (
-/obj/structure/pipes/standard/simple/hidden/green,
-/obj/structure/disposalpipe/segment,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/shiva/multi_tiles,
-/area/varadero/interior/hall_N)
-"acI" = (
-/obj/structure/pipes/standard/simple/hidden/green{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/medical)
-"acJ" = (
-/obj/effect/landmark/static_comms/net_survivor,
-/turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior/caves/north_research)
-"acK" = (
-/obj/structure/closet,
-/turf/open/floor/shiva/yellow,
-/area/varadero/interior/electrical)
-"acL" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/pipes/standard/simple/hidden/green{
-	dir = 4
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
-/turf/open/floor/shiva/multi_tiles,
-/area/varadero/interior/hall_N)
-"acM" = (
-/obj/effect/landmark/static_comms/net_survivor,
-/turf/open/floor/carpet,
-/area/varadero/interior/library)
-"acN" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/cargo)
-"acO" = (
-/obj/structure/surface/table/reinforced/prison,
-/obj/item/storage/box/beakers,
-/obj/item/reagent_container/glass/beaker/bluespace,
-/turf/open/floor/shiva/multi_tiles/southeast,
-/area/varadero/interior/medical)
-"acP" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/hall_N)
-"acQ" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/exterior/comms4)
-"acR" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/maintenance/north)
-"acS" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/shiva/floor3,
-/area/varadero/interior/cargo)
-"acT" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/shiva/yellow/west,
-/area/varadero/interior/cargo)
-"acU" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/shiva/multi_tiles,
-/area/varadero/interior/cargo)
-"acV" = (
-/obj/structure/platform/metal/kutjevo_smooth{
-	climb_delay = 1
-	},
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/exterior/comms4)
-"acW" = (
-/obj/structure/pipes/standard/simple/hidden/green,
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/shiva/north,
-/area/varadero/interior/cargo)
-"acX" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/shiva/north,
-/area/varadero/interior/cargo)
-"acY" = (
-/obj/structure/closet,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/maintenance/north)
-"acZ" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/freezerfloor,
-/area/varadero/interior/cargo)
-"ada" = (
-/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
-/turf/open/floor/asteroidfloor/north,
-/area/varadero/interior/cargo)
-"adb" = (
-/obj/item/device/flashlight/lamp/tripod,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior_protected/caves/swcaves)
-"adc" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior_protected/caves)
-"add" = (
-/obj/structure/pipes/standard/simple/hidden/green{
-	dir = 4
-	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior_protected/maintenance/south)
-"ade" = (
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
 	},
@@ -813,20 +541,36 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/plating/icefloor/asteroidplating,
 /area/varadero/interior_protected/maintenance/south)
-"adf" = (
+"acb" = (
 /obj/structure/blocker/forcefield/multitile_vehicles,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/plating/icefloor/asteroidplating,
 /area/varadero/interior_protected/maintenance/south)
-"adg" = (
+"acc" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/sand_white/layer1,
+/area/varadero/interior_protected/caves/digsite)
+"acd" = (
+/obj/structure/closet,
+/turf/open/floor/shiva/greenfull/west,
+/area/varadero/interior/hall_SE)
+"ace" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/gm/dirt,
+/area/varadero/interior_protected/caves/digsite)
+"acf" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_door_hull,
+/turf/open/auto_turf/sand_white/layer1,
+/area/varadero/interior_protected/caves/digsite)
+"acg" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/dirt,
 /area/varadero/interior/caves/east)
-"adh" = (
+"ach" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/exterior/monsoon)
-"adi" = (
+"aci" = (
 /obj/structure/prop/invuln/overhead_pipe{
 	dir = 4;
 	pixel_x = 12;
@@ -835,45 +579,92 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/plating/icefloor/asteroidplating,
 /area/varadero/interior_protected/maintenance/south)
-"adj" = (
+"acj" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/dirt,
 /area/varadero/interior_protected/caves)
-"adk" = (
+"ack" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_wall_hull,
+/turf/open/auto_turf/sand_white/layer1,
+/area/varadero/interior_protected/caves/swcaves)
+"acl" = (
 /obj/structure/prop/rock/brown,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior_protected/caves)
-"adl" = (
+"acm" = (
 /obj/structure/pipes/standard/simple/hidden/green,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/plating/icefloor/asteroidplating,
 /area/varadero/interior_protected/maintenance/south)
-"adm" = (
+"acn" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/shiva/snow_mat,
+/area/varadero/interior/security)
+"aco" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/plating/icefloor/asteroidplating,
 /area/varadero/interior_protected/caves)
-"adn" = (
+"acp" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/security)
+"acq" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/security)
+"acr" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/maintenance/security/south)
+"acs" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/maintenance/security/south)
+"act" = (
+/obj/structure/pipes/standard/manifold/hidden/green{
+	dir = 1
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/security)
+"acu" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/dirt,
 /area/varadero/exterior/monsoon)
-"ado" = (
+"acv" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/shiva,
 /area/varadero/interior/disposals)
-"adp" = (
+"acw" = (
+/obj/structure/pipes/standard/simple/hidden/green,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/security)
+"acx" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/shiva/yellow/north,
 /area/varadero/interior/hall_SE)
-"adq" = (
+"acy" = (
+/obj/structure/pipes/standard/simple/hidden/green{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/security)
+"acz" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/caves/east)
+"acA" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/shiva/multi_tiles,
 /area/varadero/interior/hall_NW)
-"adr" = (
+"acB" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/shiva/multi_tiles,
 /area/varadero/interior/hall_SE)
-"ads" = (
+"acC" = (
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
 	},
@@ -883,14 +674,21 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/shiva/multi_tiles,
 /area/varadero/interior/hall_SE)
-"adt" = (
+"acD" = (
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
 	},
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/shiva/multi_tiles,
 /area/varadero/interior/hall_NW)
-"adu" = (
+"acE" = (
+/obj/structure/pipes/vents/pump{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/security)
+"acF" = (
 /obj/effect/landmark/lv624/fog_blocker{
 	time_to_dispel = 25000
 	},
@@ -898,36 +696,240 @@
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/dirt,
 /area/varadero/exterior/monsoon)
-"adv" = (
+"acG" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/plating/icefloor/asteroidplating,
 /area/varadero/interior/caves/north_research)
-"adw" = (
-/turf/closed/wall/r_wall,
-/area/varadero/interior/cargo)
-"adx" = (
+"acH" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/floor/shiva/multi_tiles,
 /area/varadero/interior/research)
-"ady" = (
+"acI" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/dirt,
 /area/varadero/exterior/monsoon)
-"adz" = (
+"acJ" = (
+/obj/structure/pipes/standard/simple/hidden/green,
+/obj/structure/disposalpipe/segment,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/shiva/multi_tiles,
+/area/varadero/interior/hall_SE)
+"acK" = (
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/auto_turf/sand_white/layer1,
 /area/varadero/interior/caves/north_research)
-"adA" = (
+"acL" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/shiva/red/west,
+/area/varadero/interior/security)
+"acM" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/shiva/red/west,
+/area/varadero/interior/security)
+"acN" = (
+/obj/effect/landmark/static_comms/net_survivor,
+/turf/open/floor/shiva/blue,
+/area/varadero/interior/administration)
+"acO" = (
+/obj/structure/surface/table/reinforced/prison,
+/obj/item/storage/box/beakers,
+/obj/item/reagent_container/glass/beaker/bluespace,
+/turf/open/floor/shiva/multi_tiles/southeast,
+/area/varadero/interior/medical)
+"acP" = (
 /obj/item/tool/warning_cone,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/dirt,
 /area/varadero/exterior/monsoon)
-"adB" = (
+"acQ" = (
+/obj/structure/pipes/standard/simple/hidden/green,
+/obj/structure/disposalpipe/junction,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/shiva/multi_tiles,
+/area/varadero/interior/hall_SE)
+"acR" = (
+/obj/structure/pipes/standard/simple/hidden/green{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/security)
+"acS" = (
+/obj/structure/pipes/standard/manifold/hidden/green,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/security)
+"acT" = (
+/obj/structure/machinery/light/small{
+	dir = 1
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/maintenance/security/south)
+"acU" = (
 /obj/effect/overlay/palmtree_r,
 /obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
 /turf/open/gm/dirt,
 /area/varadero/exterior/monsoon)
+"acV" = (
+/obj/structure/pipes/standard/simple/hidden/green{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/maintenance)
+"acW" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/special_gear,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/administration)
+"acX" = (
+/obj/structure/pipes/vents/pump,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/ammo_supplies,
+/turf/open/floor/carpet,
+/area/varadero/interior/security)
+"acY" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/firearms,
+/turf/open/floor/wood,
+/area/varadero/interior/security)
+"acZ" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/special_gear,
+/turf/open/floor/wood,
+/area/varadero/interior/security)
+"ada" = (
+/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
+	icon_state = "sparsegrass_3"
+	},
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/gm/dirt,
+/area/varadero/exterior/monsoon)
+"adb" = (
+/obj/structure/pipes/standard/simple/hidden/green{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/shiva/wred,
+/area/varadero/interior/medical)
+"adc" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/maintenance/security/north)
+"add" = (
+/obj/structure/pipes/standard/simple/hidden/green,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/maintenance)
+"ade" = (
+/obj/structure/flora/bush/ausbushes/var3/fullgrass,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/auto_turf/sand_white/layer1,
+/area/varadero/interior/caves/east)
+"adf" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/auto_turf/sand_white/layer1,
+/area/varadero/interior/maintenance)
+"adg" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/shiva/multi_tiles,
+/area/varadero/interior/hall_NW)
+"adh" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/gm/dirt/desert1,
+/area/varadero/exterior/monsoon)
+"adi" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/medical)
+"adj" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/maintenance)
+"adk" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/special_gear,
+/turf/open/floor/wood,
+/area/varadero/interior/court)
+"adl" = (
+/obj/structure/pipes/standard/simple/hidden/green,
+/obj/structure/disposalpipe/segment,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/shiva/multi_tiles,
+/area/varadero/interior/hall_N)
+"adm" = (
+/obj/structure/pipes/standard/simple/hidden/green{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/medical)
+"adn" = (
+/obj/effect/landmark/static_comms/net_survivor,
+/turf/open/auto_turf/sand_white/layer1,
+/area/varadero/interior/caves/north_research)
+"ado" = (
+/obj/structure/closet,
+/turf/open/floor/shiva/yellow,
+/area/varadero/interior/electrical)
+"adp" = (
+/obj/structure/pipes/standard/simple/hidden/green,
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/comms2)
+"adq" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/structure/pipes/standard/simple/hidden/green{
+	dir = 4
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/medical_supplies,
+/turf/open/floor/shiva/multi_tiles,
+/area/varadero/interior/hall_N)
+"adr" = (
+/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/turf/open/gm/dirt,
+/area/varadero/exterior/eastbeach)
+"ads" = (
+/obj/effect/landmark/static_comms/net_survivor,
+/turf/open/floor/carpet,
+/area/varadero/interior/library)
+"adt" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/cargo)
+"adu" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/hall_N)
+"adv" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/exterior/comms4)
+"adw" = (
+/turf/closed/wall/r_wall,
+/area/varadero/interior/cargo)
+"adx" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/interior/maintenance/north)
+"ady" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/shiva/floor3,
+/area/varadero/interior/cargo)
+"adz" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/shiva/yellow/west,
+/area/varadero/interior/cargo)
+"adA" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/shiva/multi_tiles,
+/area/varadero/interior/cargo)
+"adB" = (
+/obj/structure/platform/metal/kutjevo_smooth{
+	climb_delay = 1
+	},
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/plating/icefloor/asteroidplating,
+/area/varadero/exterior/comms4)
 "adC" = (
 /obj/item/clipboard{
 	pixel_x = 4;
@@ -936,34 +938,32 @@
 /turf/open/floor/carpet,
 /area/varadero/interior/research)
 "adD" = (
-/obj/structure/flora/bush/ausbushes/var3/sparsegrass{
-	icon_state = "sparsegrass_3"
-	},
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/gm/dirt,
-/area/varadero/exterior/monsoon)
-"adE" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/maintenance/security/north)
-"adF" = (
-/obj/structure/flora/bush/ausbushes/var3/fullgrass,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/auto_turf/sand_white/layer1,
-/area/varadero/interior/caves/east)
-"adG" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/gm/dirt/desert1,
-/area/varadero/exterior/monsoon)
-"adH" = (
 /obj/structure/pipes/standard/simple/hidden/green,
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/shiva/north,
+/area/varadero/interior/cargo)
+"adE" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/shiva/north,
+/area/varadero/interior/cargo)
+"adF" = (
+/obj/structure/closet,
 /turf/open/floor/plating/icefloor/asteroidplating,
-/area/varadero/interior/comms2)
+/area/varadero/interior/maintenance/north)
+"adG" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/freezerfloor,
+/area/varadero/interior/cargo)
+"adH" = (
+/obj/effect/landmark/item_pool_spawner/survivor_mode/construction_supplies,
+/turf/open/floor/asteroidfloor/north,
+/area/varadero/interior/cargo)
 "adI" = (
-/obj/effect/landmark/structure_spawner/setup/survive/xeno_weed_node,
-/turf/open/gm/dirt,
-/area/varadero/exterior/eastbeach)
+/obj/docking_port/stationary/marine_dropship/multiz/lz1{
+	name = "LZ1: Pontoon Dock"
+	},
+/turf/open_space,
+/area/sky)
 "adJ" = (
 /obj/docking_port/stationary/marine_dropship/multiz/lz2{
 	name = "LZ2: Palm Airfield"
@@ -31663,7 +31663,7 @@ xCn
 xCn
 xCn
 xCn
-adz
+acK
 xCn
 xCn
 xCn
@@ -31841,7 +31841,7 @@ xCn
 xCn
 tSQ
 xCn
-adz
+acK
 xCn
 xCn
 xCn
@@ -31864,7 +31864,7 @@ pGs
 pGs
 geo
 geo
-acc
+ack
 pGs
 pGs
 pGs
@@ -32014,12 +32014,12 @@ oPQ
 xCn
 xCn
 xCn
-adz
+acK
 xCn
 qRi
 oPQ
 xCn
-adz
+acK
 xCn
 xCn
 xCn
@@ -32033,10 +32033,10 @@ xCn
 oVt
 xCn
 xCn
-adv
+acG
 xCn
 cBI
-abD
+abB
 rgz
 rgz
 jQa
@@ -32046,8 +32046,8 @@ pGs
 jQa
 jQa
 jQa
-acc
-acc
+ack
+ack
 pGs
 pGs
 gxQ
@@ -32210,7 +32210,7 @@ xCn
 xCn
 xCn
 xCn
-adz
+acK
 xCn
 xCn
 xCn
@@ -32373,7 +32373,7 @@ oPQ
 xCn
 xCn
 xCn
-adz
+acK
 xCn
 xCn
 xCn
@@ -32405,7 +32405,7 @@ hdh
 jQa
 jQa
 qwE
-abD
+abB
 gxQ
 jQa
 jQa
@@ -32428,7 +32428,7 @@ geo
 jQa
 jQa
 jQa
-abD
+abB
 jQa
 jQa
 pGs
@@ -32544,7 +32544,7 @@ xCn
 xCn
 xCn
 xCn
-adz
+acK
 oPQ
 oPQ
 oPQ
@@ -32552,7 +32552,7 @@ xCn
 xCn
 oVt
 xCn
-adz
+acK
 oPQ
 xCn
 xCn
@@ -32593,7 +32593,7 @@ jQa
 jQa
 geo
 geo
-abD
+abB
 abA
 jQa
 geo
@@ -32722,14 +32722,14 @@ pGs
 pGs
 pGs
 pGs
-adz
+acK
 xCn
 xCn
 xbc
 xCn
 oPQ
 oPQ
-adv
+acG
 xCn
 xCn
 xCn
@@ -32773,14 +32773,14 @@ jQa
 jQa
 jQa
 jQa
-abD
+abB
 jQa
 jQa
 abA
 jQa
 geo
 jQa
-abD
+abB
 jYZ
 jQa
 geo
@@ -32949,7 +32949,7 @@ pGc
 geo
 jQa
 jQa
-abD
+abB
 jQa
 jQa
 jQa
@@ -33140,8 +33140,8 @@ jQa
 jQa
 gxQ
 pGs
-acc
-acc
+ack
+ack
 jQa
 jQa
 jQa
@@ -33319,7 +33319,7 @@ neq
 vYW
 vYW
 vYW
-adc
+abQ
 hto
 pGs
 pGs
@@ -33514,7 +33514,7 @@ abL
 jQa
 geo
 geo
-abD
+abB
 jQa
 jQa
 jQa
@@ -33709,7 +33709,7 @@ jQa
 jQa
 jQa
 geo
-abD
+abB
 jQa
 jQa
 pGs
@@ -34593,7 +34593,7 @@ vYW
 ixl
 hto
 vYW
-adm
+aco
 uQa
 vYW
 vYW
@@ -34717,7 +34717,7 @@ pxC
 ifB
 ifB
 ifB
-acQ
+adv
 efw
 efw
 qMY
@@ -34778,7 +34778,7 @@ uQa
 uQa
 uQa
 vYW
-adk
+acl
 vYW
 vYW
 vYW
@@ -35247,7 +35247,7 @@ tER
 sNy
 sNy
 rUo
-acV
+adB
 dYM
 wLq
 sNy
@@ -35438,7 +35438,7 @@ sNy
 sNy
 sNy
 qJp
-acV
+adB
 leB
 pGs
 rCN
@@ -35530,7 +35530,7 @@ pGs
 pGs
 pGs
 jQa
-abD
+abB
 jQa
 jQa
 jQa
@@ -35694,7 +35694,7 @@ pGs
 pGs
 neq
 vYW
-adc
+abQ
 vYW
 vYW
 vYW
@@ -35712,7 +35712,7 @@ pGs
 pGs
 jQa
 jQa
-abD
+abB
 jQa
 jQa
 jQa
@@ -36082,7 +36082,7 @@ jQa
 jQa
 jQa
 jQa
-abD
+abB
 geo
 pGs
 pGs
@@ -36227,7 +36227,7 @@ pGs
 pGs
 pGs
 vYW
-adj
+acj
 vYW
 uQa
 uQa
@@ -36264,7 +36264,7 @@ geo
 jQa
 jQa
 jQa
-abN
+abO
 jQa
 jQa
 pGs
@@ -36371,7 +36371,7 @@ oPQ
 xCn
 xCn
 xCn
-acJ
+adn
 pGs
 pGs
 uHY
@@ -36401,7 +36401,7 @@ pGs
 fay
 sDM
 iCy
-adx
+acH
 dlv
 fay
 pGs
@@ -36524,8 +36524,8 @@ bRo
 ykc
 kVp
 tjS
-acT
-acT
+adz
+adz
 tjS
 tjS
 iUx
@@ -36533,7 +36533,7 @@ gXh
 uXZ
 kVp
 aDF
-acT
+adz
 tjS
 tjS
 aDF
@@ -36606,7 +36606,7 @@ pGs
 pGs
 vYW
 vYW
-adc
+abQ
 vYW
 vYW
 pGs
@@ -36699,7 +36699,7 @@ pPl
 ykc
 dro
 eBL
-acZ
+adG
 eBL
 aBp
 pfR
@@ -36815,7 +36815,7 @@ jQa
 jQa
 jQa
 jQa
-abD
+abB
 jYZ
 jQa
 jQa
@@ -36896,7 +36896,7 @@ wGl
 dpZ
 sou
 myo
-acU
+adA
 sGY
 sGY
 sGY
@@ -37129,7 +37129,7 @@ oPQ
 bCi
 sDM
 wAx
-adx
+acH
 dlv
 rNm
 tDo
@@ -37329,7 +37329,7 @@ uQa
 alL
 vYW
 cmr
-adc
+abQ
 vYW
 vYW
 neq
@@ -37338,7 +37338,7 @@ vYW
 vYW
 vYW
 vYW
-adc
+abQ
 vYW
 vYW
 hto
@@ -37422,7 +37422,7 @@ huF
 coP
 lMB
 vUZ
-ada
+adH
 wjB
 eVn
 isK
@@ -37444,7 +37444,7 @@ ykc
 iZx
 xVC
 wGl
-acS
+ady
 fgS
 wGl
 ykc
@@ -37493,7 +37493,7 @@ pGs
 fay
 rjZ
 iCy
-adx
+acH
 dlv
 fay
 pGs
@@ -37501,7 +37501,7 @@ luZ
 vYW
 neq
 vYW
-adc
+abQ
 uQa
 vYW
 vYW
@@ -37630,7 +37630,7 @@ saC
 saC
 sDZ
 ykc
-acN
+adt
 gKw
 vLt
 miU
@@ -37791,13 +37791,13 @@ wjB
 sGY
 enU
 enU
-acU
+adA
 oJB
 dFd
 oJB
 oJB
 oJB
-acX
+adE
 sfs
 sGY
 sGY
@@ -38166,7 +38166,7 @@ gwB
 bMk
 bMk
 bMk
-acW
+adD
 cKZ
 msx
 xCU
@@ -38233,7 +38233,7 @@ tSR
 tDo
 vYW
 vYW
-adc
+abQ
 vYW
 jAI
 uQa
@@ -38252,7 +38252,7 @@ vYW
 vYW
 uQa
 uQa
-adc
+abQ
 vYW
 vYW
 vYW
@@ -38437,7 +38437,7 @@ vYW
 vYW
 vYW
 vYW
-adc
+abQ
 vYW
 vYW
 vYW
@@ -38586,7 +38586,7 @@ kuX
 kuX
 kuX
 kuX
-adt
+acD
 kuX
 kuX
 kuX
@@ -38739,7 +38739,7 @@ oZw
 kzJ
 oZw
 kzJ
-acH
+adl
 lVP
 lVP
 lVP
@@ -38771,7 +38771,7 @@ lVP
 hCZ
 lVP
 fHs
-adq
+acA
 uOL
 kGM
 oEU
@@ -38803,7 +38803,7 @@ vYW
 vYW
 uQa
 uQa
-adc
+abQ
 vYW
 jQa
 jQa
@@ -38904,7 +38904,7 @@ wIm
 xqP
 uXZ
 qKb
-acP
+adu
 uww
 hvO
 tPz
@@ -38926,7 +38926,7 @@ kuX
 kuX
 kuX
 kuX
-acD
+adg
 kuX
 kuX
 kuX
@@ -38991,7 +38991,7 @@ jQa
 rgz
 rgz
 rgz
-abD
+abB
 abA
 jQa
 abL
@@ -39169,7 +39169,7 @@ uQa
 uQa
 vYW
 vYW
-abD
+abB
 rgz
 rgz
 jQa
@@ -39466,7 +39466,7 @@ rHv
 nxW
 wlQ
 saq
-acI
+adm
 maN
 faq
 qNI
@@ -39506,9 +39506,9 @@ pGs
 pGs
 neq
 vYW
-adc
+abQ
 vYW
-adc
+abQ
 neq
 neq
 vYW
@@ -39538,8 +39538,8 @@ jQa
 jQa
 jQa
 pGs
-abO
-abO
+abP
+abP
 pGs
 pGs
 pGs
@@ -39694,7 +39694,7 @@ vYW
 vYW
 vYW
 vYW
-adj
+acj
 vYW
 vYW
 vYW
@@ -39987,7 +39987,7 @@ weG
 leU
 pIe
 hyr
-acR
+adx
 weG
 hyr
 omj
@@ -40014,10 +40014,10 @@ vsP
 cAX
 kDF
 nZd
-acE
+adi
 maN
 maN
-acE
+adi
 maN
 maN
 qcN
@@ -40044,8 +40044,8 @@ pjH
 nqN
 ykw
 pRP
-ads
-adr
+acC
+acB
 cNu
 upO
 gUP
@@ -40095,7 +40095,7 @@ pGs
 jQa
 jQa
 jQa
-abD
+abB
 jQa
 jQa
 pGs
@@ -40441,7 +40441,7 @@ vYW
 vYW
 vYW
 vYW
-adc
+abQ
 vYW
 pGs
 pGs
@@ -40708,9 +40708,9 @@ lFl
 lFl
 lFl
 huF
-acY
+adF
 hyr
-acR
+adx
 weG
 hyr
 hyr
@@ -40735,7 +40735,7 @@ eul
 bLB
 xWY
 hvO
-acL
+adq
 rHv
 nxW
 qDv
@@ -40753,10 +40753,10 @@ spd
 lBf
 nxW
 nkd
-acA
+adb
 nxW
 qqA
-acv
+acV
 qqA
 ykw
 ibP
@@ -40790,7 +40790,7 @@ vYW
 neq
 vYW
 vYW
-adc
+abQ
 vYW
 vYW
 vYW
@@ -40956,7 +40956,7 @@ ykw
 pRX
 uXw
 sIU
-adp
+acx
 gTC
 tIT
 fUZ
@@ -40968,7 +40968,7 @@ fuS
 oAE
 vYW
 vYW
-adc
+abQ
 vYW
 vYW
 neq
@@ -41171,7 +41171,7 @@ hto
 vYW
 vYW
 vYW
-adc
+abQ
 vYW
 pGs
 pGs
@@ -41265,7 +41265,7 @@ bgE
 erK
 qAp
 bgE
-acR
+adx
 qtr
 weG
 gnm
@@ -41370,7 +41370,7 @@ pGs
 jQa
 jQa
 jQa
-abD
+abB
 jQa
 jQa
 fjg
@@ -41506,7 +41506,7 @@ pRP
 kyG
 wTM
 dgP
-ado
+acv
 mBG
 lvV
 nVn
@@ -41887,7 +41887,7 @@ ksX
 ksX
 ksX
 kcE
-abJ
+abC
 ksX
 cDc
 cto
@@ -42208,7 +42208,7 @@ qcN
 qBn
 qqA
 eBf
-acB
+add
 kIK
 kIK
 ueP
@@ -42240,7 +42240,7 @@ jFg
 tTN
 gTC
 kQb
-adl
+acm
 mUP
 mUP
 mUP
@@ -42360,7 +42360,7 @@ qAp
 pJp
 omj
 weG
-acR
+adx
 hyr
 epQ
 cpA
@@ -42427,7 +42427,7 @@ fuj
 cto
 ghs
 cto
-adi
+aci
 cto
 nuv
 cto
@@ -42618,7 +42618,7 @@ ksX
 ksX
 ksX
 mSu
-adf
+acb
 hbi
 ksX
 mCF
@@ -42765,7 +42765,7 @@ oTJ
 qvo
 pWm
 bNC
-acq
+acN
 xgG
 qvo
 qvo
@@ -43297,7 +43297,7 @@ sgy
 peA
 qVl
 qcN
-acC
+adf
 qqA
 aQc
 qvo
@@ -43529,11 +43529,11 @@ iFb
 owM
 xxk
 cto
-add
+abT
 cto
 cto
 vTe
-abJ
+abC
 cto
 cto
 cto
@@ -43553,7 +43553,7 @@ mCF
 aby
 mCF
 jQa
-adb
+abD
 jQa
 jQa
 jQa
@@ -43719,7 +43719,7 @@ cto
 cto
 xxk
 cto
-abJ
+abC
 vTe
 sgl
 cto
@@ -43829,7 +43829,7 @@ pXL
 oMs
 xWY
 hvO
-acL
+adq
 rHv
 nnw
 jCE
@@ -43850,7 +43850,7 @@ xgG
 xJx
 oiM
 rzM
-acw
+acW
 kaY
 jDO
 uEz
@@ -44021,7 +44021,7 @@ wdh
 lEM
 rNo
 qcN
-acE
+adi
 rsM
 gwW
 qcN
@@ -44565,7 +44565,7 @@ xNY
 qqA
 qqA
 aQc
-acF
+adj
 kWZ
 rVZ
 aQc
@@ -44620,7 +44620,7 @@ mCF
 mCF
 mnL
 cto
-abJ
+abC
 etv
 cto
 ksX
@@ -44636,15 +44636,15 @@ pGs
 pGs
 pGs
 ksX
-abG
-abI
-abG
+abJ
+abN
+abJ
 ksX
-abE
-abE
+abG
+abG
 abt
 abt
-abB
+abE
 pGs
 pGs
 pGs
@@ -44809,8 +44809,8 @@ xxk
 mCF
 pGs
 pGs
-abQ
-abQ
+abS
+abS
 mCF
 wBc
 hoC
@@ -44826,7 +44826,7 @@ hoC
 mCF
 aOg
 wBc
-abB
+abE
 pGs
 pGs
 pGs
@@ -44991,8 +44991,8 @@ xxk
 mCF
 aOg
 aOg
-abB
-abC
+abE
+abF
 aOg
 aOg
 mCF
@@ -45000,8 +45000,8 @@ mCF
 pGs
 pGs
 ksX
-abJ
-abJ
+abC
+abC
 cto
 ksX
 hoC
@@ -45167,14 +45167,14 @@ pGs
 owM
 cto
 cto
-add
+abT
 xxk
 xxk
 aby
 aOg
 aOg
 dda
-abC
+abF
 hiE
 mCF
 abz
@@ -45356,7 +45356,7 @@ mCF
 aOg
 xGV
 gCh
-abC
+abF
 mCF
 mCF
 aOg
@@ -45538,7 +45538,7 @@ mCF
 mCF
 aOg
 hiE
-abE
+abG
 aOg
 aOg
 mCF
@@ -45718,9 +45718,9 @@ tcX
 ksX
 vOo
 aOg
-abT
+abV
 aOg
-abE
+abG
 aOg
 abz
 mCF
@@ -45902,7 +45902,7 @@ mCF
 aOg
 aOg
 mCF
-abF
+abI
 mCF
 mCF
 mCF
@@ -46622,7 +46622,7 @@ mCF
 mCF
 owM
 mxB
-abJ
+abC
 etv
 cto
 ksX
@@ -47003,7 +47003,7 @@ pGs
 ksX
 kgC
 qYd
-abJ
+abC
 cto
 cto
 cto
@@ -47098,7 +47098,7 @@ djh
 jzZ
 jzZ
 gyw
-acM
+ads
 jzZ
 jzZ
 sia
@@ -47175,8 +47175,8 @@ cba
 mCF
 mCF
 jdm
-abB
-abB
+abE
+abE
 mCF
 mCF
 aOg
@@ -47356,10 +47356,10 @@ xxk
 ksX
 aOg
 mCF
-abB
-abC
-abC
-abB
+abE
+abF
+abF
+abE
 mCF
 aOg
 aOg
@@ -47533,7 +47533,7 @@ aOg
 iHE
 xxk
 cto
-add
+abT
 cto
 xxk
 mCF
@@ -47658,7 +47658,7 @@ cMf
 khb
 urd
 ara
-acG
+adk
 iGm
 nZk
 hPD
@@ -47723,7 +47723,7 @@ aOg
 phA
 aOg
 aOg
-abP
+abR
 mCF
 aby
 aOg
@@ -48087,7 +48087,7 @@ mCF
 aby
 mCF
 mCF
-abF
+abI
 mCF
 aby
 mCF
@@ -48443,7 +48443,7 @@ cto
 cto
 cto
 cto
-add
+abT
 mxB
 ksX
 pGs
@@ -48459,7 +48459,7 @@ mCF
 mCF
 ksX
 cto
-abJ
+abC
 cto
 ksX
 mCF
@@ -48625,7 +48625,7 @@ oeO
 cto
 ubJ
 cto
-ade
+aca
 owk
 ksX
 pGs
@@ -49353,7 +49353,7 @@ tEJ
 gbG
 upL
 fky
-add
+abT
 cto
 ksX
 pGs
@@ -49368,7 +49368,7 @@ aOg
 mCF
 hoC
 pGs
-abJ
+abC
 cto
 cto
 iDn
@@ -49498,10 +49498,10 @@ oGc
 oGc
 kyr
 eVU
-acr
+acQ
 oGc
 oGc
-acn
+acJ
 bNi
 lEc
 tSg
@@ -49915,7 +49915,7 @@ jdm
 mCF
 cba
 xxk
-abM
+abH
 cto
 ksX
 mCF
@@ -50053,7 +50053,7 @@ qDw
 wVf
 mMd
 gUX
-acg
+acr
 qYw
 lBn
 lBn
@@ -50224,12 +50224,12 @@ vqY
 oaR
 xvF
 gwG
-acs
+acR
 krP
 xvF
 gwG
 xOo
-ace
+acp
 xOo
 nHA
 xvF
@@ -50266,7 +50266,7 @@ xZv
 mPT
 cto
 cto
-abJ
+abC
 cto
 cto
 toU
@@ -50284,7 +50284,7 @@ cto
 rgg
 mCF
 mCF
-abC
+abF
 abt
 abt
 pGs
@@ -50418,7 +50418,7 @@ wVf
 pSu
 gUX
 eVy
-ach
+acs
 eVy
 eVy
 xTD
@@ -50442,7 +50442,7 @@ uMu
 uLY
 pEE
 tEJ
-abY
+acd
 bkM
 pKs
 bkM
@@ -50582,13 +50582,13 @@ fEZ
 pGs
 wVf
 swj
-acz
+acZ
 idw
-acx
+acX
 gyX
 eTb
 mnc
-act
+acS
 krP
 wVf
 wVf
@@ -50607,7 +50607,7 @@ orx
 aOh
 cNK
 tUA
-acg
+acr
 eVy
 gUX
 pYn
@@ -50765,7 +50765,7 @@ pGs
 wVf
 unw
 idw
-acy
+acY
 idw
 idw
 wVf
@@ -50774,8 +50774,8 @@ xMq
 fqY
 wVf
 qPk
-aco
-ace
+acL
+acp
 uFJ
 eMD
 wVf
@@ -50815,7 +50815,7 @@ tXF
 uhD
 bkM
 rmr
-add
+abT
 cto
 iFb
 pGs
@@ -50971,7 +50971,7 @@ xMq
 vnU
 xvF
 gUX
-ach
+acs
 tlc
 ygy
 qTL
@@ -51134,7 +51134,7 @@ wVf
 wVf
 wVf
 hJl
-ack
+acy
 krP
 xvF
 gwG
@@ -51188,9 +51188,9 @@ iFb
 iFb
 iFb
 ksX
-abG
-abG
-abH
+abJ
+abJ
+abM
 ksX
 ksX
 ksX
@@ -51361,7 +51361,7 @@ ncX
 bkM
 bkM
 xag
-add
+abT
 cto
 iaM
 cto
@@ -51548,16 +51548,16 @@ vTe
 iaM
 mxB
 cto
-abJ
+abC
 xxk
 wNz
 xxk
 cto
-abJ
+abC
 cto
 cto
 cto
-abM
+abH
 xxk
 xxk
 cto
@@ -51680,7 +51680,7 @@ dos
 idw
 wVf
 ivX
-acs
+acR
 krP
 wVf
 wVf
@@ -51742,8 +51742,8 @@ cto
 cto
 fLu
 cto
-abJ
-abJ
+abC
+abC
 cto
 ksX
 hoC
@@ -51866,23 +51866,23 @@ xMq
 oVr
 uFJ
 uFJ
-acp
+acM
 xOo
 uFJ
 rsL
 uFJ
 kMN
-acm
+acE
 irj
 rsL
 diW
 pJn
-ace
+acp
 rwh
 wVf
 vLU
 pJn
-ace
+acp
 wku
 cKC
 xOo
@@ -52064,7 +52064,7 @@ hoG
 xvF
 vLU
 eye
-acf
+acq
 wku
 xOo
 qEa
@@ -52221,7 +52221,7 @@ gWu
 xvF
 etE
 swi
-acy
+acY
 izy
 hJw
 wVf
@@ -52422,7 +52422,7 @@ uFJ
 eHB
 wVf
 dQr
-ack
+acy
 bPL
 tUd
 wVf
@@ -52599,7 +52599,7 @@ pGs
 pGs
 wVf
 jtI
-ace
+acp
 uoO
 mnc
 kCT
@@ -52836,7 +52836,7 @@ mCF
 iDn
 xxk
 sgl
-abJ
+abC
 cto
 cto
 cto
@@ -53115,7 +53115,7 @@ leO
 rKL
 mSf
 kCA
-acK
+ado
 wOO
 thp
 thp
@@ -53135,7 +53135,7 @@ jqw
 kbQ
 pGs
 ouy
-acu
+acT
 oZv
 cNK
 cNK
@@ -53159,7 +53159,7 @@ aFM
 wVf
 wVf
 pRy
-acd
+acn
 mIG
 xvF
 eVy
@@ -53501,7 +53501,7 @@ ofC
 nZP
 eVy
 gUX
-acg
+acr
 eVy
 eJD
 jsg
@@ -53697,10 +53697,10 @@ wVf
 wVf
 xOo
 xOo
-aci
+act
 mnc
 mnc
-acj
+acw
 xMq
 kYn
 wVf
@@ -53873,7 +53873,7 @@ pGs
 pGs
 wVf
 sBN
-ace
+acp
 xOo
 xOo
 aRL
@@ -53883,7 +53883,7 @@ vrO
 vAg
 wVf
 gwG
-aci
+act
 iPI
 fLn
 jhv
@@ -54606,7 +54606,7 @@ kbQ
 qIF
 sgk
 kbQ
-acl
+acz
 kbQ
 pGs
 aaW
@@ -55741,7 +55741,7 @@ mCF
 pGs
 pGs
 pGs
-abF
+abI
 abt
 abt
 abt
@@ -55899,10 +55899,10 @@ ouy
 pGs
 qIF
 kbQ
-adg
+acg
 ofC
 kbQ
-abZ
+abY
 kbQ
 kbQ
 kbQ
@@ -56089,11 +56089,11 @@ kbQ
 kbQ
 kbQ
 kbQ
-abZ
+abY
 mCF
 wOR
 mCF
-abS
+abU
 mCF
 mCF
 aOg
@@ -56202,13 +56202,13 @@ cFw
 cFw
 jks
 jks
-adI
+adr
 nwq
 gjm
 uti
 sPD
 hdV
-adH
+adp
 pDW
 pDW
 eVH
@@ -56282,7 +56282,7 @@ abt
 abt
 abt
 abt
-abE
+abG
 pGs
 pGs
 pGs
@@ -56399,13 +56399,13 @@ axs
 iQS
 iQS
 mnC
-adE
-adE
+adc
+adc
 mnC
 mnC
 gWu
 gWu
-adE
+adc
 mnC
 mnC
 eer
@@ -56444,20 +56444,20 @@ wlW
 kbQ
 kbQ
 kbQ
+abY
+kbQ
+kbQ
+kbQ
+pGs
+pGs
+pGs
+pGs
+pGs
 abZ
-kbQ
-kbQ
-kbQ
-pGs
-pGs
-pGs
-pGs
-pGs
-abW
-abB
-abU
 abE
-abF
+abW
+abG
+abI
 pGs
 pGs
 mCF
@@ -56636,7 +56636,7 @@ pGs
 pGs
 pGs
 pGs
-abV
+abX
 iHE
 aOg
 mCF
@@ -56791,7 +56791,7 @@ kbQ
 kbQ
 tVj
 kbQ
-abZ
+abY
 liq
 kbQ
 sgk
@@ -56807,7 +56807,7 @@ kbQ
 kbQ
 kbQ
 kbQ
-abZ
+abY
 kbQ
 jqw
 pGs
@@ -56950,20 +56950,20 @@ huF
 huF
 jqw
 kbQ
-adF
+ade
 kbQ
 qIF
 qIF
 kbQ
 kbQ
 kbQ
-adg
+acg
 kbQ
 qIF
 kbQ
 kbQ
 qfu
-abZ
+abY
 kbQ
 qIF
 kbQ
@@ -56985,7 +56985,7 @@ kbQ
 sgk
 kbQ
 kbQ
-abZ
+abY
 qIF
 kbQ
 kbQ
@@ -57113,7 +57113,7 @@ cFw
 cFw
 cFw
 bGU
-adn
+acu
 bGU
 bGU
 pGs
@@ -57122,7 +57122,7 @@ xke
 rvD
 bGU
 rvD
-adh
+ach
 bGU
 rvD
 nJx
@@ -57132,11 +57132,11 @@ pGs
 pGs
 pGs
 kbQ
-abZ
+abY
 tTU
 kbQ
 sgk
-abZ
+abY
 kbQ
 kbQ
 kbQ
@@ -57150,7 +57150,7 @@ sgk
 kbQ
 kbQ
 qfu
-adg
+acg
 kbQ
 kbQ
 kbQ
@@ -57158,7 +57158,7 @@ qIF
 kbQ
 kbQ
 kbQ
-abZ
+abY
 kbQ
 kbQ
 kbQ
@@ -57328,7 +57328,7 @@ qAg
 kbQ
 sfj
 kbQ
-abZ
+abY
 kbQ
 dDn
 kbQ
@@ -57352,7 +57352,7 @@ kbQ
 kbQ
 kbQ
 kbQ
-abZ
+abY
 kbQ
 kbQ
 pGs
@@ -57472,7 +57472,7 @@ cFw
 agn
 tPK
 udp
-adI
+adr
 bGU
 bGU
 pmM
@@ -57708,7 +57708,7 @@ qIF
 kbQ
 kbQ
 sfj
-abZ
+abY
 kbQ
 kbQ
 kbQ
@@ -57843,24 +57843,24 @@ bGU
 trI
 bGU
 bLV
-adn
+acu
 elP
 bGU
 rvD
 bGU
-adn
+acu
 bGU
 bGU
 bGU
 rvD
 pYK
-adn
+acu
 bGU
 bGU
 bGU
 bGU
 elP
-adh
+ach
 bGU
 bGU
 pGs
@@ -57895,7 +57895,7 @@ kbQ
 qIF
 sgk
 kbQ
-abZ
+abY
 kbQ
 kbQ
 jqw
@@ -58225,7 +58225,7 @@ bGU
 bGU
 bGU
 bGU
-adh
+ach
 bGU
 rvD
 rvD
@@ -58396,7 +58396,7 @@ pGs
 rvD
 bGU
 bGU
-adh
+ach
 bGU
 bGU
 bGU
@@ -58404,7 +58404,7 @@ bGU
 pGs
 bGU
 bGU
-adn
+acu
 bGU
 bGU
 bGU
@@ -58412,7 +58412,7 @@ bGU
 bGU
 bLV
 bGU
-adB
+acU
 bGU
 rvD
 rvD
@@ -58599,7 +58599,7 @@ bGU
 bGU
 kyD
 uFq
-adA
+acP
 bGU
 kyD
 vNB
@@ -58753,7 +58753,7 @@ dRs
 dRs
 qvS
 kyp
-adn
+acu
 bGU
 bGU
 bGU
@@ -58774,7 +58774,7 @@ bGU
 bGU
 bGU
 bGU
-adn
+acu
 bGU
 bGU
 bGU
@@ -58786,7 +58786,7 @@ bGU
 bGU
 huE
 bGU
-ady
+acI
 bGU
 bGU
 kyD
@@ -58939,20 +58939,20 @@ bGU
 rvD
 bGU
 bGU
-adn
+acu
 bGU
 bGU
 bGU
 pGs
 pGs
 bGU
-adG
+adh
 bLV
 bGU
 bGU
 eKL
 bjC
-adh
+ach
 bGU
 bGU
 bGU
@@ -58973,7 +58973,7 @@ kyD
 bGU
 huE
 pYI
-adn
+acu
 bGU
 bGU
 huE
@@ -59123,7 +59123,7 @@ gPi
 jTR
 bGU
 bGU
-adh
+ach
 bGU
 bGU
 bGU
@@ -59161,7 +59161,7 @@ kyD
 huE
 huE
 bGU
-adn
+acu
 kyD
 bGU
 orr
@@ -59328,13 +59328,13 @@ bLV
 pYK
 bGU
 bGU
-adn
+acu
 tZl
 pGs
 feH
 bGU
 pZS
-adu
+acF
 bGU
 kyD
 bGU
@@ -59497,7 +59497,7 @@ bGU
 pGs
 pGs
 bGU
-adn
+acu
 bGU
 bGU
 bGU
@@ -59505,7 +59505,7 @@ rvD
 bGU
 bGU
 bGU
-adn
+acu
 bGU
 vNB
 prl
@@ -59541,7 +59541,7 @@ iFQ
 bsf
 hre
 bsf
-aca
+ace
 bsf
 hre
 bsf
@@ -59682,7 +59682,7 @@ bGU
 rvD
 bGU
 rvD
-adD
+ada
 bGU
 bGU
 bGU
@@ -59705,7 +59705,7 @@ gPi
 jTR
 bGU
 huE
-adn
+acu
 pYI
 pGs
 pGs
@@ -59723,7 +59723,7 @@ iFQ
 bsf
 puq
 hre
-acb
+acf
 bsf
 bsf
 puq
@@ -59897,7 +59897,7 @@ bLV
 bGU
 bGU
 bLV
-adh
+ach
 bGU
 bGU
 rvD
@@ -59905,9 +59905,9 @@ fBV
 hre
 hre
 hre
-aca
+ace
 bsf
-abX
+acc
 oWx
 oWx
 pDX
@@ -60084,10 +60084,10 @@ bGU
 rvD
 bGU
 iFQ
-abX
+acc
 hre
 bsf
-acb
+acf
 bsf
 bsf
 oXo
@@ -60264,12 +60264,12 @@ cYw
 bGU
 bGU
 rvD
-adh
+ach
 iFQ
 hre
 bsf
 bsf
-aca
+ace
 bsf
 bsf
 bsf
@@ -83649,7 +83649,7 @@ tem
 tem
 tem
 tem
-abR
+adI
 tem
 tem
 tem
