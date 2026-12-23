@@ -19,7 +19,7 @@ GLOBAL_LIST_EMPTY(deevolved_ckeys)
 		return
 	var/mob/living/carbon/human/user = hauled_mob?.resolve()
 	if(user)
-		to_chat(src, "Release what you are hauling before evolving!")
+		to_chat(src, "We must release what we are hauling before evolving!")
 		return
 
 	var/list/castes_available = evolution_choices()
@@ -64,7 +64,7 @@ GLOBAL_LIST_EMPTY(deevolved_ckeys)
 	if(QDELETED(src) || !client || !hive || evolving)
 		return
 	if(hauled_mob?.resolve())
-		to_chat(src, SPAN_WARNING("Release what you are hauling before evolving!"))
+		to_chat(src, SPAN_WARNING("We must release what we are hauling before evolving!"))
 		return
 	if(!(castepick in evolution_choices()))
 		to_chat(src, SPAN_WARNING("This caste is no longer available to us."))
@@ -303,7 +303,7 @@ GLOBAL_LIST_EMPTY(deevolved_ckeys)
 		to_chat(src, SPAN_WARNING("Мы слишком слабы, чтобы эволюционировать... Мы должны восстановить здоровье."))
 		return FALSE
 
-	if(fortify || crest_defense || stealth || HAS_TRAIT(src, TRAIT_ABILITY_ENCLOSED_PLATES) || HAS_TRAIT(src, TRAIT_ABILITY_REFLECTIVE_PLATES))
+	if(HAS_TRAIT(src, TRAIT_ABILITY_FORTIFY) || HAS_TRAIT(src, TRAIT_ABILITY_CREST) || HAS_TRAIT(src, TRAIT_ABILITY_INVIS) || HAS_TRAIT(src, TRAIT_ABILITY_ENCLOSED_PLATES) || HAS_TRAIT(src, TRAIT_ABILITY_REFLECTIVE_PLATES))
 		to_chat(src, SPAN_WARNING("Мы не можем эволюционировать."))
 		return FALSE
 
@@ -344,7 +344,7 @@ GLOBAL_LIST_EMPTY(deevolved_ckeys)
 	if(tier == 0 || tier == 4)
 		to_chat(src, SPAN_XENOWARNING("Мы не можем изменить форму."))
 		return
-	if(fortify || crest_defense || stealth || HAS_TRAIT(src, TRAIT_ABILITY_ENCLOSED_PLATES) || HAS_TRAIT(src, TRAIT_ABILITY_REFLECTIVE_PLATES))
+	if(HAS_TRAIT(src, TRAIT_ABILITY_FORTIFY) || HAS_TRAIT(src, TRAIT_ABILITY_CREST) || HAS_TRAIT(src, TRAIT_ABILITY_INVIS) || HAS_TRAIT(src, TRAIT_ABILITY_ENCLOSED_PLATES) || HAS_TRAIT(src, TRAIT_ABILITY_REFLECTIVE_PLATES))
 		to_chat(src, SPAN_XENOWARNING("Мы не можем изменить форму."))
 		return
 	if(lock_evolve)
@@ -446,7 +446,7 @@ GLOBAL_LIST_EMPTY(deevolved_ckeys)
 		return FALSE
 
 	if(hardcore)
-		to_chat(src, SPAN_WARNING("We can't deevolve."))
+		to_chat(src, SPAN_WARNING("We can't de-evolve."))
 		return FALSE
 
 	var/alleged_queens = hive.get_potential_queen_count()

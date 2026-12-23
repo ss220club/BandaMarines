@@ -834,7 +834,7 @@
 		"red" = "Необходима срочная помощь",
 		"orange" = "Необходима операция",
 		"purple" = "Заражён паразитом XX-121",
-		"none" = "Нет данных"
+		"none" = "Нет данных",
 	)
 	var/newcolor = tgui_input_list(user, "Укажите причину болезни пациента:", "Медголокарта", holocard_translations, associative_list = TRUE)
 	// SS220 EDIT ADDICTION
@@ -1469,7 +1469,7 @@
 		TRACKER_DSL = /datum/squad/marine/delta,
 		TRACKER_ESL = /datum/squad/marine/echo,
 		TRACKER_FSL = /datum/squad/marine/cryo,
-		TRACKER_ISL = /datum/squad/marine/intel
+		TRACKER_ISL = /datum/squad/marine/intel,
 	)
 
 	hud_used.locate_leader.overlays.Cut()
