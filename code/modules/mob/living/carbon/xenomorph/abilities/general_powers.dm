@@ -1303,14 +1303,14 @@
 	var/stab_overlay
 
 	if(blunt_stab)
-		stabbing_xeno.visible_message(SPAN_XENOWARNING("[capitalize(stabbing_xeno.declent_ru(NOMINATIVE))] бьёт хвостом по [target_carbon] [limb ? declent_ru_initial(limb.display_name, DATIVE, limb.display_name) : "груди"] [target.declent_ru(GENITIVE)], сильно повреждая её!"), SPAN_XENOWARNING("Мы бьём хвостом по [target_carbon] [limb ? declent_ru_initial(limb.display_name, DATIVE, limb.display_name) : "груди"] [target.declent_ru(GENITIVE)], сильно повреждая её!")) // SS220 EDIT ADDICTION
+		stabbing_xeno.visible_message(SPAN_XENOWARNING("[capitalize(stabbing_xeno.declent_ru(NOMINATIVE))] бьёт хвостом по [target_carbon] [limb ? declent_ru_initial(limb.display_name, DATIVE, limb.display_name) : "груди"] [target_carbon.declent_ru(GENITIVE)], сильно повреждая её!"), SPAN_XENOWARNING("Мы бьём хвостом по [target_carbon] [limb ? declent_ru_initial(limb.display_name, DATIVE, limb.display_name) : "груди"] [target_carbon.declent_ru(GENITIVE)], сильно повреждая её!")) // SS220 EDIT ADDICTION
 		if(prob(1))
 			playsound(target_carbon, 'sound/effects/comical_bonk.ogg', 50, TRUE)
 		else
 			playsound(target_carbon, "punch", 50, TRUE)
 		stab_overlay = "slam"
 	else
-		stabbing_xeno.visible_message(SPAN_XENOWARNING("[capitalize(stabbing_xeno.declent_ru(NOMINATIVE))] пронзает [target_carbon] [limb ? declent_ru_initial(limb.display_name, ACCUSATIVE, limb.display_name) : "грудь"] [target.declent_ru(GENITIVE)] своим острым, как бритва, хвостом!"), SPAN_XENOWARNING("Мы пронзаем [target_carbon] [limb ? declent_ru_initial(limb.display_name, ACCUSATIVE, limb.display_name) : "грудь"] [target.declent_ru(GENITIVE)] своим острым, как бритва, хвостом!")) // SS220 EDIT ADDICTION
+		stabbing_xeno.visible_message(SPAN_XENOWARNING("[capitalize(stabbing_xeno.declent_ru(NOMINATIVE))] пронзает [target_carbon] [limb ? declent_ru_initial(limb.display_name, ACCUSATIVE, limb.display_name) : "грудь"] [target_carbon.declent_ru(GENITIVE)] своим острым, как бритва, хвостом!"), SPAN_XENOWARNING("Мы пронзаем [target_carbon] [limb ? declent_ru_initial(limb.display_name, ACCUSATIVE, limb.display_name) : "грудь"] [target_carbon.declent_ru(GENITIVE)] своим острым, как бритва, хвостом!")) // SS220 EDIT ADDICTION
 		playsound(target_carbon, "alien_bite", 50, TRUE)
 		stab_overlay = "tail"
 	log_attack("[key_name(stabbing_xeno)] tailstabbed [key_name(target_carbon)] at [get_area_name(stabbing_xeno)]")
