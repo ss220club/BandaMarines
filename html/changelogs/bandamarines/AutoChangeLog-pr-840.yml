@@ -1,0 +1,4 @@
+author: "Zvezdablya"
+delete-after: True
+changes:
+  - bugfix: "исправлена работа способности `tail_stab` у ксеноморфов."
